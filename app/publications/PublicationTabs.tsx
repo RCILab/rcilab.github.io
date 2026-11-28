@@ -31,6 +31,15 @@ const NOTE_STATUS: Record<string, string> = {
   "In Revision": "revision",
 };
 
+// In Progress papers are grouped by status in this order. Within a group the data order
+// is kept (stable sort), and inProgressPublications is kept newest-first.
+const IN_PROGRESS_ORDER = ["In Preparation", "Under Review", "In Revision"];
+
+function inProgressRank(paper: Publication) {
+  const rank = IN_PROGRESS_ORDER.indexOf(paper.note ?? "");
+  return rank === -1 ? IN_PROGRESS_ORDER.length : rank;
+}
+
 const TAB_STATE_KEY = "rcilab-publication-tabs";
 
 function PublicationEntry({ paper, showYear = false }: { paper: Publication; showYear?: boolean }) {
@@ -181,9 +190,9 @@ export function PublicationTabs({
     window.addEventListener("pagehide", save);
     return () => window.removeEventListener("pagehide", save);
   }, [activeKind, activeScope, activePatentStatus]);
-  const activeInProgress = inProgressPublications.filter((paper) =>
-    matchesSelection(paper, activeKind, activeScope),
-  );
+  const activeInProgress = inProgressPublications
+    .filter((paper) => matchesSelection(paper, activeKind, activeScope))
+    .sort((a, b) => inProgressRank(a) - inProgressRank(b));
   const activePublications = publications.filter((paper) =>
     activeKind !== "Patent" && matchesSelection(paper, activeKind, activeScope),
   );

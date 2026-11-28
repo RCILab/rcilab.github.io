@@ -548,25 +548,10 @@ export const inProgressPublications: Publication[] = [
   {
     year: "2026",
     type: "International Journal",
-    venue: "Aerospace Science and Technology",
-    title: "From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses",
-    note: "In Preparation",
-  },
-  {
-    year: "2026",
-    type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
     title: "Title Withheld (Object Navigation)",
     authors: "Sungsan Park, Young-Sik Shin†, Sanghyun Kim†",
     note: "In Preparation",
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "Engineering Applications of Artificial Intelligence",
-    title: "Amortized Trajectory Operators for Environment-Aware Manipulator Collision Avoidance",
-    authors: "Dongjo Kim, Sanghyun Kim, Jeongsu Lee†",
-    note: "Under Review",
   },
   {
     year: "2026",
@@ -596,6 +581,14 @@ export const inProgressPublications: Publication[] = [
   {
     year: "2026",
     type: "International Journal",
+    venue: "Engineering Applications of Artificial Intelligence",
+    title: "Amortized Trajectory Operators for Environment-Aware Manipulator Collision Avoidance",
+    authors: "Dongjo Kim, Sanghyun Kim, Jeongsu Lee†",
+    note: "Under Review",
+  },
+  {
+    year: "2026",
+    type: "International Journal",
     venue: "International Journal of Control, Automation, and Systems",
     title: "Linear or Bilinear: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control",
     authors: "Kangmin Lee, Sanghyun Kim†",
@@ -620,6 +613,13 @@ export const inProgressPublications: Publication[] = [
     venue: "Simulation Modelling Practice and Theory",
     title: "Fidelity Is Not Identification: Structure-Aware Calibration of Robot Digital Twins",
     authors: "Suhwan Park, Jihwan Lee, Jiyong Park, Sanghyun Kim†",
+    note: "In Preparation",
+  },
+  {
+    year: "2026",
+    type: "International Journal",
+    venue: "Aerospace Science and Technology",
+    title: "From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses",
     note: "In Preparation",
   },
   {
