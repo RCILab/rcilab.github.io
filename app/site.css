@@ -249,6 +249,7 @@ a.research-feature-media:hover img { transform: scale(1.035); opacity: .83; }
 .award-certificate { display: flex; align-items: flex-end; gap: 16px; margin: 18px 0 0; }
 .award-certificate > a { flex: none; width: 120px; border: 1px solid var(--line); background: white; box-shadow: 0 8px 22px rgba(12, 31, 58, .08); transition: transform .2s ease, box-shadow .2s ease; }
 .award-certificate > a:hover, .award-certificate > a:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(12, 31, 58, .14); }
+.award-certificate-landscape > a { width: 170px; }
 .award-certificate img { width: 100%; height: auto; }
 .award-certificate figcaption { margin-top: 0; }
 .archive-note { margin: 40px 0 0; padding: 20px; background: var(--cloud); color: var(--muted); font-size: 13px; }

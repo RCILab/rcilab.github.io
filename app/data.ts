@@ -163,6 +163,13 @@ export const researchAreas: ResearchArea[] = [
 
 export const newsItems: NewsItem[] = [
   {
+    date: "2026.12",
+    category: "Award",
+    title: "Sanghyun Kim received the JMST Outstanding Contribution Award.",
+    detail: "In recognition of outstanding contribution to the Journal of Mechanical Science and Technology (JMST) as an Associate Editor.",
+    href: "/certificates/2026-jmst-outstanding-contribution.pdf",
+  },
+  {
     date: "2026.11",
     category: "Publication",
     title: "Our PR-MPPI paper by Seulchan Lee has been accepted to IEEE Robotics and Automation Letters.",
@@ -1461,10 +1468,23 @@ export type Award = {
   title: string;
   org: string;
   detail?: string;
-  certificate?: { image: string; pdf: string };
+  /** width/height = the image's pixel size; defaults to a portrait A4 scan (1240×1753). */
+  certificate?: { image: string; pdf: string; width?: number; height?: number };
 };
 
 export const awards: Award[] = [
+  {
+    year: "2026",
+    title: "Outstanding Contribution Award",
+    org: "Journal of Mechanical Science and Technology (JMST)",
+    detail: "Associate Editor",
+    certificate: {
+      image: "/certificates/2026-jmst-outstanding-contribution.jpg",
+      pdf: "/certificates/2026-jmst-outstanding-contribution.pdf",
+      width: 1754,
+      height: 1241,
+    },
+  },
   {
     year: "2026",
     title: "우수논문상",
@@ -1484,6 +1504,18 @@ export const awards: Award[] = [
     year: "2025",
     title: "산업통상자원부 장관상",
     org: "2025 산학 프로젝트 챌린지",
+  },
+  {
+    year: "2025",
+    title: "Outstanding Contribution Award",
+    org: "Journal of Mechanical Science and Technology (JMST)",
+    detail: "Associate Editor (November)",
+  },
+  {
+    year: "2025",
+    title: "Outstanding Contribution Award",
+    org: "Journal of Mechanical Science and Technology (JMST)",
+    detail: "Associate Editor (May)",
   },
   {
     year: "2024",
