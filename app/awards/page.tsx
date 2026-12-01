@@ -13,11 +13,13 @@ function CertificateFigure({ title, certificate }: { title: string; certificate:
       <a href={image} target="_blank" rel="noreferrer" aria-label={`View ${title} certificate`}>
         <Image src={image} alt={`${title} certificate`} width={width} height={height} sizes={landscape ? "170px" : "120px"} />
       </a>
-      <figcaption className="paper-links">
-        <a href={pdf} download>
-          Certificate PDF ↓
-        </a>
-      </figcaption>
+      {pdf && (
+        <figcaption className="paper-links">
+          <a href={pdf} download>
+            Certificate PDF ↓
+          </a>
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -40,6 +42,8 @@ export default function AwardsPage() {
               <div>
                 <h2>{award.title}</h2>
                 <p>{award.detail ? `${award.org} · ${award.detail}` : award.org}</p>
+                {award.recipients && <p className="award-recipients">{award.recipients}</p>}
+                {award.work && <p className="award-work">“{award.work}”</p>}
                 {award.certificate && <CertificateFigure title={award.title} certificate={award.certificate} />}
               </div>
             </article>

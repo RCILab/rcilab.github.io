@@ -1467,9 +1467,17 @@ export type Award = {
   year: string;
   title: string;
   org: string;
+  /** Short context shown after the organization, e.g. role or team name. */
   detail?: string;
-  /** width/height = the image's pixel size; defaults to a portrait A4 scan (1240×1753). */
-  certificate?: { image: string; pdf: string; width?: number; height?: number };
+  /** Who received the award, as printed on the certificate. */
+  recipients?: string;
+  /** Title of the awarded paper, poster, or project. */
+  work?: string;
+  /**
+   * image = certificate scan or award photo; pdf = downloadable original (omit for photo-only awards).
+   * width/height = the image's pixel size; defaults to a portrait A4 scan (1240×1753).
+   */
+  certificate?: { image: string; pdf?: string; width?: number; height?: number };
 };
 
 export const awards: Award[] = [
@@ -1478,6 +1486,7 @@ export const awards: Award[] = [
     title: "Outstanding Contribution Award",
     org: "Journal of Mechanical Science and Technology (JMST)",
     detail: "Associate Editor",
+    recipients: "Sanghyun Kim",
     certificate: {
       image: "/certificates/2026-jmst-outstanding-contribution.jpg",
       pdf: "/certificates/2026-jmst-outstanding-contribution.pdf",
@@ -1489,7 +1498,8 @@ export const awards: Award[] = [
     year: "2026",
     title: "우수논문상",
     org: "대한기계학회 2026년 춘계학술대회",
-    detail: "시간 계층 구조의 DAG 최적화 기법을 이용한 전방향 공중 작업 로봇의 렌치 가용 전신 경로 계획 (박다움, 박보형, 김상현†)",
+    recipients: "박다움, 박보형, 김상현",
+    work: "시간 계층 구조의 DAG 최적화 기법을 이용한 전방향 공중 작업 로봇의 렌치 가용 전신 경로 계획",
     certificate: {
       image: "/certificates/2026-ksme-best-paper.jpg",
       pdf: "/certificates/2026-ksme-best-paper.pdf",
@@ -1499,33 +1509,76 @@ export const awards: Award[] = [
     year: "2026",
     title: "우수상",
     org: "휴머노이드 실증 챌린지 (한국로봇산업진흥원)",
+    certificate: {
+      image: "/certificates/2026-humanoid-challenge.jpg",
+      width: 1662,
+      height: 1203,
+    },
   },
   {
     year: "2025",
-    title: "산업통상자원부 장관상",
+    title: "산업통상부 장관상",
     org: "2025 산학 프로젝트 챌린지",
+    detail: "Team F1",
+    recipients: "박수환, 양준열, 강은애 (지도교수 김상현)",
+    certificate: {
+      image: "/certificates/2025-industry-academia-challenge.jpg",
+      pdf: "/certificates/2025-industry-academia-challenge.pdf",
+      width: 1242,
+      height: 1755,
+    },
   },
   {
     year: "2025",
     title: "Outstanding Contribution Award",
     org: "Journal of Mechanical Science and Technology (JMST)",
     detail: "Associate Editor (November)",
+    recipients: "Sanghyun Kim",
+    certificate: {
+      image: "/certificates/2025-jmst-outstanding-contribution-nov.jpg",
+      pdf: "/certificates/2025-jmst-outstanding-contribution-nov.pdf",
+      width: 1754,
+      height: 1241,
+    },
   },
   {
     year: "2025",
     title: "Outstanding Contribution Award",
     org: "Journal of Mechanical Science and Technology (JMST)",
     detail: "Associate Editor (May)",
+    recipients: "Sanghyun Kim",
+    certificate: {
+      image: "/certificates/2025-jmst-outstanding-contribution-may.jpg",
+      pdf: "/certificates/2025-jmst-outstanding-contribution-may.pdf",
+      width: 1754,
+      height: 1241,
+    },
   },
   {
     year: "2024",
     title: "Best Poster Award",
     org: "11th Asian Conference on Multibody Dynamics (ACMD 2024)",
+    recipients: "Hakjun Kim, Sanghyun Kim, Jinseong Park",
+    work: "Enhanced Online Parameter Estimation of Unknown Objects via Sparse Identification of Unmodeled Dynamics",
+    certificate: {
+      image: "/certificates/2024-acmd-best-poster.jpg",
+      pdf: "/certificates/2024-acmd-best-poster.pdf",
+      width: 1241,
+      height: 1754,
+    },
   },
   {
     year: "2023",
     title: "Best Paper Award (2nd Place)",
     org: "Intelligent Service Robotics",
+    recipients: "Keunwoo Jang, Sanghyun Kim, Suhan Park, Junhyung Kim, Jaeheung Park",
+    work: "Weighted Hierarchical Quadratic Programming: Assigning Individual Joint Weights for Each Task Priority",
+    certificate: {
+      image: "/certificates/2023-isr-best-paper.jpg",
+      pdf: "/certificates/2023-isr-best-paper.pdf",
+      width: 1753,
+      height: 1240,
+    },
   },
   {
     year: "2022",
@@ -1536,11 +1589,15 @@ export const awards: Award[] = [
     year: "2019",
     title: "Best Conference Paper Award",
     org: "IEEE International Conference on Advanced Robotics and Mechatronics",
+    recipients: "Sanghyun Kim, Keunwoo Jang, Suhan Park, Yisoo Lee, Sang Yup Lee, Jaeheung Park",
+    work: "Whole-Body Control for Nonholonomic Mobile Manipulator Using Hierarchical Quadratic Programming and Continuous Task Transition",
   },
   {
     year: "2018",
     title: "Best Journal Paper Award",
     org: "로봇학회 논문지",
+    recipients: "장근우, 김상현, 박수한, 박재흥",
+    work: "작업 전이 알고리즘을 이용한 로봇의 동작 제약 극복을 위한 통합 프레임워크",
   },
 ];
 

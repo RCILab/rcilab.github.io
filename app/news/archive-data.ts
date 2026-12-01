@@ -16,7 +16,7 @@ export const archiveNewsByYear: ArchiveYear[] = [
       { date: "2025.11", category: "Award", title: "Prof. Sanghyun Kim received the JMST Outstanding Contribution Award." },
       { date: "2025.11", category: "Lab", title: "The Robros IGRIS-C humanoid robot arrived at RCI Lab." },
       { date: "2025.11", category: "Award", title: "Taehyun Jung received the Best Oral Presentation Award at the Undergraduate Research Festival.", detail: "ROS2-Based Dynamic Costmap Extension and Real-Time Avoidance Navigation in Radiation Environments" },
-      { date: "2025.11", category: "Award", title: "RCI Lab received the Minister of Trade, Industry and Energy Award at the 2025 Industry–Academia Project Challenge." },
+      { date: "2025.11", category: "Award", title: "RCI Lab received the Minister of Trade, Industry and Resources Award at the 2025 Industry–Academia Project Challenge." },
       { date: "2025.10", category: "Lab", title: "RCI Lab transferred RGB–LiDAR segmentation software to MetaMotionX." },
       { date: "2025.10", category: "Grant", title: "RCI Lab joined a Ministry of Trade, Industry and Energy project on a lightweight high-DOF humanoid robot hand." },
       { date: "2025.10", category: "Publication", title: "Two papers on rough-terrain navigation and high-fidelity simulation were accepted to the Transactions of the KSME A." },

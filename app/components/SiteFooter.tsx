@@ -18,6 +18,7 @@ export function SiteFooter() {
           <NavigationLink href="/research">Research</NavigationLink>
           <NavigationLink href="/publications">Publications</NavigationLink>
           <NavigationLink href="/grants">Grants</NavigationLink>
+          <NavigationLink href="/awards">Awards</NavigationLink>
           <NavigationLink href="/news">News</NavigationLink>
           <NavigationLink href="/picture">Pictures</NavigationLink>
         </div>
