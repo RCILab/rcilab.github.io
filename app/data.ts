@@ -173,7 +173,7 @@ export const newsItems: NewsItem[] = [
     date: "2026.11",
     category: "Publication",
     title: "Our PR-MPPI paper by Seulchan Lee has been accepted to IEEE Robotics and Automation Letters.",
-    detail: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†, “Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators,” IEEE Robotics and Automation Letters, 2026.",
+    detail: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†, “Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators,” IEEE Robotics and Automation Letters, 2026.",
     href: "https://rcilab.khu.ac.kr/prmppi/",
   },
   {
@@ -720,7 +720,7 @@ export const publications: Publication[] = [
     year: "2026",
     type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
-    title: "Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators",
+    title: "Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators",
     authors: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†",
     note: "Accepted",
     links: [
