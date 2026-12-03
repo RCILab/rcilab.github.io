@@ -493,7 +493,7 @@ export const inProgressPublications: Publication[] = [
     type: "International Conference",
     venue: "Robotics: Science and Systems",
     title: "Title Withheld (Finsler Motion Generation)",
-    authors: "Minhyeong Kang, Hyunjun You, Jiayi Wang, Shilong Sun, Sanghyun Kim†",
+    authors: "Minhyeong Kang, Jiayi Wang, Shilong Sun, Sanghyun Kim†",
     note: "In Preparation",
   },
   {
