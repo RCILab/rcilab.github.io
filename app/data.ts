@@ -447,7 +447,6 @@ export const graduateStudents: Member[] = [
   { name: "Hyunjun You", program: "Integrated M.S./Ph.D.", joined: "2026-2", focus: "AI-based Control, Humanoid Robots", email: "shaun1 at khu.ac.kr", image: "/members/hyungjun-you.jpg" },
   { name: "Jihwan Lee", program: "Integrated M.S./Ph.D.", joined: "2027-1", focus: "AI-based Control, Humanoid Robots", email: "dlwlghks02 at khu.ac.kr", image: "/members/jihwan-lee.jpg" },
   { name: "Yoonhyuck Jung", program: "Integrated M.S./Ph.D.", joined: "2027-1", focus: "Optimal Control", email: "wjddbsgur501 at khu.ac.kr", image: "/members/yoonhyuck-jung.jpg" },
-  { name: "Jaerak Son", program: "M.S.", joined: "2025-1", focus: "Digital Twin, Multi-Robot Systems", email: "sjr9017 at gmail.com", image: "/members/jaerak-son.png" },
   { name: "Eunbin Jung", program: "M.S.", joined: "2025-2", focus: "Mobile Manipulators, HRI", email: "enbang0209 at gmail.com", image: "/members/eunbin-jung.png" },
   { name: "Hyunho Cho", program: "M.S.", joined: "2026-1", focus: "AI-based Control", email: "chohh7391 at gmail.com", image: "/members/hyunho-cho.jpg" },
   { name: "Bohyeong Pak", program: "M.S.", joined: "2026-1", focus: "AI-based Control", email: "bhe1004 at khu.ac.kr", image: "/members/bohyeong-pak.png" },
@@ -469,6 +468,8 @@ export const alumni = [
   { name: "Joonyeol Yang", degree: "M.S.", joined: "2023-2", affiliation: "HL Robotics" },
   { name: "Jiwon Yoon", degree: "M.S.", joined: "2024-2", affiliation: "Magenta Robotics" },
   { name: "Eunae Kang", degree: "M.S.", joined: "2024-2", affiliation: "Blue Robin" },
+  { name: "Jiho Hong", degree: "M.S.", joined: "2025-1", affiliation: "RCI Lab, Kyung Hee University (Ph.D.)" },
+  { name: "Jaerak Son", degree: "M.S.", joined: "2025-1", affiliation: "Fitin" },
 ];
 
 export const inProgressPublications: Publication[] = [
