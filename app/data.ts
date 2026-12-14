@@ -164,6 +164,11 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Lab",
+    title: "Jihwan Lee, Yoonhyuck Jung (integrated M.S./Ph.D.), Jiyong Park, and MinSeo Kim (M.S.) will join RCI Lab in Spring 2027.",
+  },
+  {
+    date: "2026.12",
     category: "Award",
     title: "Sanghyun Kim received the JMST Outstanding Contribution Award.",
     detail: "In recognition of outstanding contribution to the Journal of Mechanical Science and Technology (JMST) as an Associate Editor.",
