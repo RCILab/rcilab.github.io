@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RICRA 2026 프로그램</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/rci-lab-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500&family=Source+Serif+4:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1426);--ink:light-dark(#0e1d3d,#e5edf8);--mute:light-dark(#56657f,#9fb0c8);--line:light-dark(#d8e1ec,#223658);--tint:light-dark(#eef6fb,#0f1f3c);--acc:light-dark(#17698f,#6cd0f5);--navy:#071633;--sky:#6cd0f5;--mid:#2c7fbd}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Lato,"Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto;position:relative}
+.serif{font-family:"Source Serif 4","Noto Serif KR",Georgia,serif}
+
+/* hero */
+header{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+header svg.art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask-image:linear-gradient(to right,transparent 25%,#000 70%);mask-image:linear-gradient(to right,transparent 25%,#000 70%)}
+.lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;font-size:14px;color:#b9c8de}
+.lab b{color:#fff;font-weight:700;font-size:16px;display:block}
+h1{margin:clamp(28px,5vw,56px) 0 6px;font-size:clamp(40px,6.4vw,58px);line-height:1.05;font-weight:900;letter-spacing:-.01em;color:#fff}
+h1 span{font-weight:300;color:var(--sky)}
+.full{margin:0;color:#b9c8de;font-size:15px}
+.when{margin:18px 0 0;font-size:clamp(17px,2.2vw,21px);color:#fff}
+.when b{font-weight:900}
+.draft{display:inline-block;margin-top:12px;font-size:13px;color:#cfe9f7;border:1px solid rgba(108,208,245,.45);border-radius:999px;padding:3px 12px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.acts a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;font-weight:700;text-decoration:none;color:#071633;background:#6cd0f5}
+.acts a+a{background:transparent;color:#e5f5fd;border:1px solid rgba(108,208,245,.55)}
+.acts a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* day bar */
+.day{margin-top:clamp(28px,4vw,44px)}
+.lbl,.bar{display:flex}
+.lbl div{font-size:13px;font-weight:700;color:#d9ecf8;padding:0 2px 6px;white-space:nowrap;overflow:hidden}
+.lbl .s{display:none}
+.bar{height:46px;border-radius:10px;overflow:hidden;gap:2px}
+.bar div{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;overflow:hidden;white-space:nowrap}
+.k-talk{background:var(--sky);color:var(--navy)}
+.k-post{background:var(--mid);color:#fff}
+.k-brk{background:#25365a}
+.k-open,.k-close{background:#e7eef8;color:var(--navy)}
+.k-etc{background:#8193b0;color:var(--navy)}
+.day{position:relative}
+.ticks{position:relative;height:22px;margin-top:6px;font-size:13px;color:#b9c8de;font-variant-numeric:tabular-nums}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}
+.ticks span.end{transform:translateX(-100%);color:var(--sky);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:#d9ecf8}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+
+/* program */
+h2{font-size:clamp(28px,3.6vw,38px);line-height:1.1;margin:0 0 6px;color:var(--ink)}
+.lead{margin:0 0 22px;color:var(--mute);max-width:70ch}
+.row{display:grid;grid-template-columns:8.2em minmax(0,1fr);gap:4px 18px;padding:14px 4px;border-top:1px solid var(--line)}
+.row time,.t time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--ink)}
+.row h3{margin:0;font-size:18px;line-height:1.35}
+.row p{margin:2px 0 0;color:var(--mute)}
+.row.brk{padding-block:8px;color:var(--mute)}
+.row.brk time{color:var(--mute);font-weight:400}
+.row.pre{color:var(--mute)}
+.row.dinner{background:var(--navy);color:#fff;border-radius:14px;border:0;padding:18px 16px;margin-top:10px}
+.row.dinner time,.row.dinner h3{color:#fff}.row.dinner p{color:#b9c8de}
+.sess{background:var(--tint);border-radius:16px;padding:18px clamp(14px,2.4vw,26px) 8px;margin:10px 0}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:6px}
+.sh h3{margin:0;font-size:clamp(19px,2.3vw,23px);line-height:1.25}
+.sh h3 small{display:block;font-size:14px;font-weight:700;color:var(--acc);margin-bottom:2px}
+.sh p{margin:0;color:var(--mute);font-size:14px}
+.part{font-size:14px;font-weight:700;color:var(--acc);margin:12px 0 2px}
+.t{display:grid;grid-template-columns:3.4em 4.6em minmax(0,1fr);gap:2px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.t .nm{font-weight:700}
+.t .ti{font-size:17px;line-height:1.4}
+.t .ti.tbd{font-family:inherit;color:var(--mute);font-size:16px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;margin-top:4px;font-size:14px;color:var(--mute)}
+.post{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:2px 14px;padding:12px 0 10px;border-top:1px solid var(--line)}
+.post b{display:block}
+.post span{color:var(--mute);font-size:15px}
+
+/* guidelines */
+.guide{border-top:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.cols h3{margin:0 0 6px;font-size:19px;color:var(--acc)}
+.cols p,.cols li{margin:0 0 6px}
+.cols ul{margin:0;padding-left:1.1em}
+.dates div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.dates b{font-variant-numeric:tabular-nums}
+.dates .on{color:var(--acc);font-weight:700}
+footer{background:var(--navy);color:#b9c8de;font-size:14px}
+footer b{color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+
+@media(max-width:600px){
+ header svg.art{opacity:.45}
+ .lbl .l{display:none}.lbl .s{display:inline}
+ .bar div{font-size:0}
+ .row{grid-template-columns:minmax(0,1fr);gap:0}
+ .t{grid-template-columns:3.2em minmax(0,1fr)}
+ .t .bd{grid-column:2}
+ .post{grid-template-columns:3.2em minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header class="band">
+ <svg class="art" id="art" viewBox="0 0 800 520" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"></svg>
+ <div class="wrap">
+  <div class="lab"><div><b>Robot Control and Intelligence Laboratory</b>Dept. of Mechanical Engineering, Kyung Hee University</div></div>
+  <h1>RICRA <span>2026</span> Program</h1>
+  <p class="full">RCI Internal Conference on Robotics and Automation</p>
+  <p class="when"><b>2026년 12월 30일 (수) 12:00–18:00</b> · 경희대학교 · 장소 추후 공지</p>
+  <span class="draft">초안 · 발표 제목은 가제이며 12월 29일 프로그램 공지 때 확정</span>
+  <div class="acts"><a href="/ricra2026/vote/">시상 투표</a><a href="/ricra2026/RICRA2026_program.pdf">A4 프로그램 (PDF)</a></div>
+  <div class="day" aria-label="하루 일정 한눈에 보기">
+   <div class="lbl" id="lbl"></div>
+   <div class="bar" id="bar"></div>
+   <div class="ticks" id="ticks"></div>
+   <div class="key"><span><i class="k-talk"></i>발표</span><span><i class="k-post"></i>포스터 세션</span><span><i class="k-brk" style="outline:1px solid rgba(255,255,255,.35)"></i>휴식 10분</span><span><i class="k-etc"></i>단체 사진·이동</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="band">
+  <div class="wrap">
+   <h2>Technical program</h2>
+   <p class="lead">개회 직후 신입생·학부연구생이 이후 세션에 나오는 핵심 개념을 짧게 소개함(자유 발표). 세션 1–3은 2026년에 논문을 낸 구성원을 연구 주제별로 나눈 것으로, 하이라이트 발표(1인 3분: 포스터 내용 + 2026년 회고) 뒤에 같은 발표자들이 포스터 앞에서 발표함.</p>
+   <div id="prog"></div>
+  </div>
+ </section>
+
+ <section class="band guide">
+  <div class="wrap cols">
+   <div>
+    <h3>하이라이트 발표</h3>
+    <ul>
+     <li>1인 3분, 세션당 20분. 3분이 되면 다음 발표로 넘어감.</li>
+     <li>구성: 포스터 핵심 내용 1–2장 + 2026년 회고 1장(올해의 사진 한 장과 한 줄).</li>
+     <li>슬라이드는 12월 28일까지 제출. 한 파일로 합쳐 발표자 교대 시간 없이 진행.</li>
+     <li>튜토리얼(신입생·학부연구생)은 자유 발표: 맡은 개념을 1인 10분(질문 포함) 동안 소개. 포스터 없음.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>포스터 세션</h3>
+    <ul>
+     <li>세션 1–3 발표자 1인당 A0 한 장, ICRA 형식.</li>
+     <li>해당 세션 발표자는 포스터 앞에서 설명하고, 나머지 구성원은 자유롭게 돌며 질문.</li>
+     <li>포스터는 12:00 전에 모두 부착하고 폐회 후 정리.</li>
+     <li>시상: 튜토리얼에서 Best Talk, 세션 1–3에서 각각 Best Poster를 현장 투표로 뽑음. 본인 발표 제외, 17:00 시상 직전 마감. <a href="/ricra2026/vote/">투표 페이지</a></li>
+    </ul>
+   </div>
+   <div class="dates">
+    <h3>주요 일정</h3>
+    <div><span>포스터·슬라이드 제출</span><b>12월 28일 (월)</b></div>
+    <div><span>프로그램 확정 공지</span><b>12월 29일 (화)</b></div>
+    <div><span>장소</span><b>추후 공지</b></div>
+    <div class="on"><span>학회 및 저녁 식사</span><b>12월 30일 (수)</b></div>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap"><span>Organized by <b>Robot Control &amp; Intelligence Laboratory</b>, Dept. of Mechanical Engineering, Kyung Hee University</span><span>RICRA 2026</span></div>
+</footer>
+
+<script>
+{
+const S = [
+ {name:'Constrained Optimal Control & Motion Planning', ko:'제약 최적 제어·모션 플래닝', p:[
+  ['박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Estimation','IEEE RAL',1,''],
+  ['이슬찬','Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators','IEEE RAL',1,'Manifold-Constrained MPPI (IJCAS) · VAE-MPPI (JKROS)'],
+  ['박수환','HiP-MPPI: Hierarchical Projection for Prioritized Constraint Handling in Model Predictive Path Integral Control','ICRA 2027',0,'Fidelity Is Not Identification (SIMPAT) · 대한기계학회 춘계'],
+  ['이강민','Bilinear by Default: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control','IJCAS',0,'로봇과 인간 기고 (체화 지능 기반 휴머노이드 기술 동향)'],
+  ['강민형','Walking on a Geometry of Its Own: Finsler Motion Generation for Asymmetric Robots','RSS 2027',0,'RMRRT (IEEE TRO) · CAMP-MPPI (ICRA 2027)'],
+  ['박다움','Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators','IEEE TASE',0,'Wrench-Feasible Whole-Body Planning (ICRA 2026 LBR) · 대한기계학회 춘계 우수논문상']
+ ]},
+ {name:'Autonomous Navigation & Field Robotics', ko:'자율주행·필드 로보틱스', p:[
+  ['박성산','TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds','ICRA 2027',0,'POSSE (IEEE RAL) · Socially Aware Navigation Review (AIR)'],
+  ['정은빈','From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses','AST',0,''],
+  ['정태현','Precision-Driven Active Sensing for Robotic Radiation Source-Strength Estimation under Exposure Constraints','JCDE',0,'Seek, Don’t Avoid (SSRR 2026, 공저)'],
+  ['손재락','유계 참조 보상과 조향률 제약을 통한 이중 조향 이동로봇의 정밀 도킹 성능 개선','ICROS 논문지',1,'ICROS 2026 · 대한기계학회 춘계'],
+  ['조민재','Quad Drive 기반 AGV의 배치 구조별 역기구학 해석 및 주행 제어 로직 구현','대한기계학회 춘계',1,'INTACT (Autonomous Robots, 공저)']
+ ]},
+ {name:'Manipulation, VLA & AI-based Robot Applications', ko:'조작·VLA·AI 기반 응용', p:[
+  ['박보형','FIRe: Force Informed Residual Policy for Contact-Rich Manipulation with VLA','IEEE RAL',0,'Koopman-Accelerated Model-Based Diffusion (ICRA 2027) · 대한기계학회 종합'],
+  ['홍지호','FACE: Contact-Aware Imitation Learning Through Contact Factorization','ICRA 2027',0,'Instance-Enriched Semantic Maps for VLN (EAAI)'],
+  ['조현호','LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation','IEEE Access',0,'INTACT (Autonomous Robots) · 특허 등록 10-3033149'],
+  ['박찬진','Refine-and-Score 2D Perception and Multi-Prior-Guided 3D Localization for Robotic Tomato Harvesting','ICRA 2027 (공저)',0,''],
+  ['유현준','','',-1,'Finsler Motion Generation (RSS 2027, 공저) · 로봇과 인간 기고 (공저)']
+ ]},
+];
+const T = [
+ ['김민서','Convex Set의 개념 정리','세션 1'],
+ ['정윤혁','MPPI의 개념 정리','세션 1'],
+ ['박지용','Diffusion Policy의 개념 정리','세션 1, 3'],
+ ['이지환','Impedance·Admittance 제어의 최신 동향','세션 3'],
+ ['이주찬','Momentum Observer의 최신 동향','세션 3']
+];
+const TALK = 3, BLOCK = 20, TUT = 10, POST = 45, BRK = 10;
+const segs = [{k:'pre',m:30,t:'포스터 부착·등록',d:'세션 순서대로 포스터 부착'},{k:'open',m:15,t:'개회',d:'개회사 · 2026 RCI Lab 돌아보기 · 진행 안내 — 김상현 교수'},{k:'tut',m:T.length*TUT},{k:'brk',m:BRK,t:'휴식'}];
+S.forEach((s,i)=>{
+ segs.push({k:'talk',m:BLOCK,s:i});
+ segs.push({k:'post',m:POST,s:i});
+ segs.push({k:'brk',m:BRK,t:'휴식'});
+});
+segs.push({k:'close',m:20,t:'시상 및 폐회',d:'Best Talk · Best Poster 시상(현장 투표) · 총평과 2027년 계획 — 김상현 교수'});
+segs.push({k:'etc',m:10,t:'단체 사진',d:'전원 참석'});
+segs.push({k:'etc',m:30,t:'포스터 정리 · 식당 이동',d:'일정이 밀릴 때를 위한 여유 시간 포함'});
+let clock = 11*60+30;
+segs.forEach(g=>{g.a=clock;clock+=g.m;g.b=clock});
+const hm = m=>Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
+const esc = v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* day bar: 12:00-18:00 */
+const day = segs.filter(g=>g.k!=='pre');
+const T0 = day[0].a, TOT = day[day.length-1].b - T0;
+const pct = m=>(m/TOT*100).toFixed(3)+'%';
+const inner = {talk:'발표',tut:'튜토리얼',post:'포스터',open:'개회',close:'시상'};
+document.getElementById('bar').innerHTML = day.map(g=>`<div class="k-${g.k==='tut'?'talk':g.k}" style="width:${pct(g.m)}" title="${hm(g.a)}–${hm(g.b)}">${inner[g.k]||''}</div>`).join('');
+const groups = [];
+day.forEach(g=>{
+ const key = g.s!==undefined ? 's'+g.s : g.k==='brk' ? 'brk'+g.a : g.k==='etc' ? 'close' : g.k;
+ const last = groups[groups.length-1];
+ if(last && last.key===key) last.m+=g.m; else groups.push({key,m:g.m,g});
+});
+document.getElementById('lbl').innerHTML = groups.map(x=>{
+ let l='', s='';
+ if(x.g.s!==undefined){l='Session '+(x.g.s+1);s='S'+(x.g.s+1)}
+ else if(x.g.k==='tut'){l='Tutorial';s='T'}
+ return `<div style="width:${pct(x.m)}"><span class="l">${l}</span><span class="s">${s}</span></div>`;
+}).join('');
+let tk='';
+for(let h=12;h<=18;h++){const m=h*60-T0;tk+=`<span${h===18?' class="end"':''} style="left:${pct(m)}">${h===18?'18:00 저녁':h+':00'}</span>`}
+document.getElementById('ticks').innerHTML = tk;
+
+/* program list */
+let html='';
+segs.forEach(g=>{
+ const tm = `<time>${hm(g.a)}–${hm(g.b)}</time>`;
+ if(g.k==='tut'){
+  html+=`<div class="sess" id="tutorial"><div class="sh"><h3><small>Tutorial · 신입생·학부연구생 자유 발표</small>Key Concepts</h3><p>${hm(g.a)}–${hm(g.b)} · 1인 10분(질문 포함) · 포스터 없음</p></div>`;
+  T.forEach((p,j)=>{html+=`<div class="t"><time>${hm(g.a+j*TUT)}</time><div class="nm">${esc(p[0])}</div><div class="bd"><div class="ti serif">${esc(p[1])}</div></div></div>`});
+  html+='</div>';
+  return;
+ }
+ if(g.k==='talk'){
+  const s=S[g.s];
+  const post=segs.find(x=>x.k==='post'&&x.s===g.s);
+  html+=`<div class="sess" id="session-${g.s+1}"><div class="sh"><h3><small>Session ${g.s+1} · ${esc(s.ko)}</small>${esc(s.name)}</h3><p>발표 ${hm(g.a)}–${hm(g.b)} · 포스터 ${hm(post.a)}–${hm(post.b)} · ${s.p.length}명</p></div><div class="part">하이라이트 발표</div>`;
+  s.p.forEach((p,j)=>{
+   const [nm,ti,ven,st,rel]=p;
+   const title = ti?`<div class="ti serif">${esc(ti)}</div>`:`<div class="ti tbd">발표 제목 본인 작성 (올해 진행한 연구 + 2026년 회고)</div>`;
+   const meta = '';
+   html+=`<div class="t"><time>${hm(g.a+j*TALK)}</time><div class="nm">${esc(nm)}</div><div class="bd">${title}${meta}</div></div>`;
+  });
+  return;
+ }
+ if(g.k==='post'){
+  const s=S[g.s];
+  html+=`<div class="post"><time>${hm(g.a)}</time><div><b>Poster Session ${g.s+1} · ${POST}분</b><span>${s.p.map(p=>esc(p[0])).join(', ')} 포스터 앞 발표 · 나머지 구성원 자유 관람</span></div></div></div>`;
+  return;
+ }
+ const cls = g.k==='brk'?'row brk':g.k==='pre'?'row pre':'row';
+ html+=`<div class="${cls}">${tm}<div><h3>${esc(g.t)}</h3>${g.d?`<p>${esc(g.d)}</p>`:''}</div></div>`;
+});
+html+=`<div class="row dinner"><time>18:00–</time><div><h3>저녁 식사</h3><p>장소 추후 공지</p></div></div>`;
+document.getElementById('prog').innerHTML = html;
+
+/* trajectory art */
+const svg=document.getElementById('art');
+let seed=20261230;
+const r=()=>(seed=seed*16807%2147483647)/2147483647;
+const ox=560, oy=540, gx=700, gy=120;
+let paths='';
+for(let i=0;i<110;i++){
+ const ex=gx+(r()-0.45)*560, ey=gy+(r()-0.5)*300-40;
+ const cx=ox+(r()-0.35)*260, cy=330+(r()-0.5)*220;
+ const op=(0.10+r()*0.32).toFixed(2), w=(0.5+r()*0.9).toFixed(2);
+ paths+=`<path d="M${ox+(r()-0.5)*60} ${oy} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" stroke="#6cd0f5" stroke-opacity="${op}" stroke-width="${w}" fill="none"/>`;
+}
+paths+=`<circle cx="610" cy="300" r="62" fill="none" stroke="#6cd0f5" stroke-opacity=".12" stroke-width="10"/><circle cx="760" cy="380" r="40" fill="none" stroke="#6cd0f5" stroke-opacity=".1" stroke-width="8"/>`;
+paths+=`<path d="M545 540 Q600 300 ${gx} ${gy}" stroke="#fff" stroke-width="2.6" fill="none"/><circle cx="${gx}" cy="${gy}" r="13" fill="none" stroke="#fff" stroke-width="2.4"/><circle cx="${gx}" cy="${gy}" r="3.5" fill="#fff"/>`;
+svg.innerHTML=paths;
+}
+</script>
+</body>
+</html>
