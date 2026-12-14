@@ -444,6 +444,8 @@ export const graduateStudents: Member[] = [
   { name: "Kangmin Lee", program: "Integrated M.S./Ph.D.", joined: "2026-1", focus: "Autonomous Mobile Robots, Optimal Control", email: "khukmin99 at khu.ac.kr", image: "/members/kangmin-lee.jpg" },
   { name: "Jinhwan Lim", program: "Integrated M.S./Ph.D.", joined: "2026-2", focus: "Robot Manipulation", email: "limjinhwan77 at khu.ac.kr", image: "/members/jinhwan-lim.jpg" },
   { name: "Hyunjun You", program: "Integrated M.S./Ph.D.", joined: "2026-2", focus: "AI-based Control, Humanoid Robots", email: "shaun1 at khu.ac.kr", image: "/members/hyungjun-you.jpg" },
+  { name: "Jihwan Lee", program: "Integrated M.S./Ph.D.", joined: "2027-1", focus: "AI-based Control, Humanoid Robots", email: "dlwlghks02 at khu.ac.kr", image: "/members/jihwan-lee.jpg" },
+  { name: "Yoonhyuck Jung", program: "Integrated M.S./Ph.D.", joined: "2027-1", focus: "Optimal Control", email: "wjddbsgur501 at khu.ac.kr", image: "/members/yoonhyuck-jung.jpg" },
   { name: "Jiho Hong", program: "M.S.", joined: "2025-1", focus: "Imitation Learning", email: "jihojihyuk at khu.ac.kr", image: "/members/jiho-hong.png" },
   { name: "Jaerak Son", program: "M.S.", joined: "2025-1", focus: "Digital Twin, Multi-Robot Systems", email: "sjr9017 at gmail.com", image: "/members/jaerak-son.png" },
   { name: "Eunbin Jung", program: "M.S.", joined: "2025-2", focus: "Mobile Manipulators, HRI", email: "enbang0209 at gmail.com", image: "/members/eunbin-jung.png" },
@@ -453,14 +455,12 @@ export const graduateStudents: Member[] = [
   { name: "Chanjin Park", program: "M.S.", joined: "2026-1", focus: "AI-based Control", email: "chanjin4099 at khu.ac.kr", image: "/members/chanjin-park.jpg" },
   { name: "Taehyun Jung", program: "M.S.", joined: "2026-1", focus: "Digital Twin-based Control", email: "jth8090 at khu.ac.kr", image: "/members/taehyun-jung.jpg" },
   { name: "Minjae Jo", program: "M.S.", joined: "2026-1", focus: "Dual-Arm Manipulation", email: "alswo0300 at khu.ac.kr", image: "/members/minjae-jo.jpg" },
+  { name: "Jiyong Park", program: "M.S.", joined: "2027-1", focus: "AI-based Control", email: "qkrwldyd0919 at khu.ac.kr", image: "/members/jiyong-park.jpg" },
+  { name: "MinSeo Kim", program: "M.S.", joined: "2027-1", focus: "AI-based Control", email: "rlaalstj0123 at khu.ac.kr", image: "/members/minseo-kim.jpg" },
 ];
 
 export const researchInterns: Member[] = [
-  { name: "Jiyong Park", program: "Research Intern", focus: "AI-based Control", email: "qkrwldyd0919 at khu.ac.kr", image: "/members/jiyong-park.jpg" },
-  { name: "Jihwan Lee", program: "Research Intern", focus: "AI-based Control, Humanoid Robots", email: "dlwlghks02 at khu.ac.kr", image: "/members/jihwan-lee.jpg" },
   { name: "Juchan Lee", program: "Research Intern", focus: "AI-based Control, Optimal Control", email: "oryise12 at khu.ac.kr", image: "/members/juchan-lee.jpg" },
-  { name: "Yoonhyuck Jung", program: "Research Intern", focus: "Optimal Control", email: "wjddbsgur501 at khu.ac.kr", image: "/members/yoonhyuck-jung.jpg" },
-  { name: "MinSeo Kim", program: "Research Intern", focus: "AI-based Control", email: "rlaalstj0123 at khu.ac.kr", image: "/members/minseo-kim.jpg" },
 ];
 
 export const alumni = [
