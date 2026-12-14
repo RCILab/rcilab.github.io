@@ -469,7 +469,7 @@ export const alumni = [
   { name: "Jiwon Yoon", degree: "M.S.", joined: "2024-2", affiliation: "Magenta Robotics" },
   { name: "Eunae Kang", degree: "M.S.", joined: "2024-2", affiliation: "Blue Robin" },
   { name: "Jiho Hong", degree: "M.S.", joined: "2025-1", affiliation: "RCI Lab, Kyung Hee University (Ph.D.)" },
-  { name: "Jaerak Son", degree: "M.S.", joined: "2025-1", affiliation: "Fitin" },
+  { name: "Jaerak Son", degree: "M.S.", joined: "2025-1", affiliation: "PIT IN" },
 ];
 
 export const inProgressPublications: Publication[] = [
