@@ -12,9 +12,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
 <style>
 /* RICRA 2026 Best Poster 수상자 발표 (프로토타입)
-   → / Space / Enter / PageDown / 클릭 = 다음,  ← / PageUp / Backspace = 이전,  F = 전체화면,  Home/End
+   → / Space / Enter / PageDown / 클릭 = 다음,  ← / PageUp / Backspace = 이전,  F = 전체화면,  M = 음소거,  Home/End
    상태: 봉투마다 far(멀리) → here(도착) → open(개봉) → tray(아래 보관) → fin(마지막 모음).
    모든 움직임은 CSS 전환이라 ←를 누르면 같은 동작이 거꾸로 재생됨.
+   음악: 첫 입력(Enter/클릭)에 배경음악이 시작되고 표지에 머묾, 다음 입력부터 진행. 곡은 끝을 겹쳐 이어지며 무한 반복, M = 음소거.
    수상자: 관리자 화면에서 투표 마감 → '수상자 발표'를 누르면 그 결과가 이 브라우저에 저장되고 이 화면이 읽음. */
 @property --bob  {syntax:'<length>'; inherits:true; initial-value:0px}
 @property --sway {syntax:'<angle>';  inherits:true; initial-value:0deg}
@@ -226,7 +227,7 @@ body.idle #hud,body.idle #fs{opacity:0}
   <img src="/ricra2026/assets/RICRA2026_logo_dark.svg" alt="RICRA 2026">
   <p class="aw">Best Poster Awards</p>
   <h1>수상자 발표</h1>
-  <p class="go">클릭하거나 → 키를 누르면 시작</p>
+  <p class="go" id="goHint">Enter를 누르거나 클릭하면 음악 시작</p>
  </section>
  <section id="finale" aria-live="polite">
   <p class="aw">RICRA 2026 · Best Poster Awards</p>
@@ -236,7 +237,7 @@ body.idle #hud,body.idle #fs{opacity:0}
  <div id="units"></div>
  <canvas id="fx" aria-hidden="true"></canvas>
 
- <div id="hud"><span>RICRA 2026 · BEST POSTER AWARDS</span><span class="pips" id="pips"></span><span>← → 이동 · F 전체화면</span></div>
+ <div id="hud"><span>RICRA 2026 · BEST POSTER AWARDS</span><span class="pips" id="pips"></span><span>← → 이동 · F 전체화면 · <b id="mKey">M 음소거</b></span></div>
  <button type="button" id="fs">전체화면</button>
 </div>
 
@@ -307,7 +308,7 @@ const FROM = [
 
 const SESS = loadData();
 const N = SESS.length, LAST = N ? 2 * N + 1 : 0;
-if (!N) { const g = $('#title .go'); g.classList.add('empty'); g.innerHTML = '발표할 결과가 없음<br>관리자 화면에서 투표를 마감한 뒤 ‘수상자 발표’로 여세요'; }
+if (!N) { const g = $('#goHint'); g.classList.add('empty'); g.innerHTML = '발표할 결과가 없음<br>관리자 화면에서 투표를 마감한 뒤 ‘수상자 발표’로 여세요'; }
 
 $('#units').innerHTML = SESS.map((c, i) => {
   const ws = c.w;
@@ -374,7 +375,46 @@ function go(n, instant) {
   step = n;
   history.replaceState(null, '', location.pathname + (n ? '?step=' + n : ''));
 }
-const next = () => go(step + 1), prev = () => go(step - 1);
+/* ---------- 배경음악: 끝 3초를 다음 반복의 시작과 겹쳐(크로스페이드) 무한 반복 ---------- */
+const music = (() => {
+  const SRC = '/ricra2026/assets/awards-music.m4a', VOL = .85, HEAD = .37, XF = 3;   /* 앞 0.37초 무음은 건너뜀 */
+  const data = fetch(SRC).then(r => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).catch(() => null);   /* 미리 받아 둠 */
+  let ctx, master, buf, muted = false, started = false;
+  function queue(t) {
+    const span = buf.duration - HEAD, src = ctx.createBufferSource(), g = ctx.createGain();
+    src.buffer = buf; src.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(1, t + XF);
+    g.gain.setValueAtTime(1, t + span - XF); g.gain.linearRampToValueAtTime(0, t + span);
+    src.start(t, HEAD); src.stop(t + span + .05);
+    const nt = t + span - XF;                                   /* 이번 곡이 시작될 때 다음 반복을 미리 예약 */
+    setTimeout(() => queue(nt), Math.max(0, (t - ctx.currentTime) * 1000));
+  }
+  async function start() {
+    if (started) return; started = true;
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();   /* 사용자 입력 안에서 만들어야 소리가 남 */
+      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      const raw = await data; if (!raw) throw new Error('no file');
+      buf = await ctx.decodeAudioData(raw.slice(0));
+      if (ctx.state === 'suspended') await ctx.resume();
+      master.gain.setValueAtTime(0, ctx.currentTime); master.gain.linearRampToValueAtTime(muted ? 0 : VOL, ctx.currentTime + 1.5);
+      queue(ctx.currentTime + .05);
+    } catch (e) { console.warn('music', e); }
+  }
+  function toggle() {
+    muted = !muted; $('#mKey').textContent = muted ? 'M 소리 켜기' : 'M 음소거';
+    if (ctx && master) { const t = ctx.currentTime; master.gain.cancelScheduledValues(t); master.gain.setValueAtTime(master.gain.value, t); master.gain.linearRampToValueAtTime(muted ? 0 : VOL, t + .4); }
+  }
+  return {start, toggle, get started() { return started; }};
+})();
+function firstInput() {   /* 처음 누르면 음악부터. 표지에서는 넘어가지 않음 */
+  if (music.started) return false;
+  music.start();
+  if (N) $('#goHint').textContent = '한 번 더 누르면 발표 시작';
+  return step === 0;
+}
+const next = () => { if (firstInput()) return; go(step + 1); },
+      prev = () => { if (firstInput()) return; go(step - 1); };
 addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const k = e.key;
@@ -383,6 +423,7 @@ addEventListener('keydown', e => {
   else if (k === 'Home') go(0);
   else if (k === 'End') go(LAST);
   else if (k === 'f' || k === 'F') toggleFs();
+  else if (k === 'm' || k === 'M') music.toggle();
 });
 stage.addEventListener('click', e => { if (!e.target.closest('#fs')) next(); });
 function toggleFs() {
