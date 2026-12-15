@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;900&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" rel="stylesheet">
 <style>
 /* RICRA 2026 Best Poster 수상자 발표 (프로토타입)
    → / Space / Enter / PageDown / 클릭 = 다음,  ← / PageUp / Backspace = 이전,  F = 전체화면,  M = 음소거,  Home/End
@@ -21,6 +22,7 @@
 @property --sway {syntax:'<angle>';  inherits:true; initial-value:0deg}
 :root{
  --navy950:#06152f;--navy900:#08204a;--accent:#78d7ff;
+ --sans:Pretendard,'Noto Sans KR',system-ui,sans-serif;
  --ink:#10223d;--muted:#6b6250;--bronze:#9a6a1e;--gold:#c9a25a;--gold2:#e8cf96;
  --W:min(44vw,66vh);            /* 봉투 너비 */
  --H:calc(var(--W)*.64);        /* 봉투 높이 */
@@ -36,9 +38,14 @@ body.idle,body.idle *{cursor:none!important}
 
 /* ---------- 무대 ---------- */
 #stage{position:fixed;inset:0;overflow:hidden;
- background:radial-gradient(115% 85% at 50% 46%,#0e2d60 0%,#08204a 38%,#06152f 68%,#020814 100%)}
-#kv{position:absolute;inset:0;width:100%;height:100%;opacity:.32;
+ background:radial-gradient(115% 85% at 50% 46%,#0d2752 0%,#071b3f 40%,#05122a 70%,#020814 100%)}
+#kv{position:absolute;inset:0;width:100%;height:100%;opacity:.24;
  -webkit-mask:radial-gradient(80% 75% at 62% 40%,#000 25%,transparent 78%);mask:radial-gradient(80% 75% at 62% 40%,#000 25%,transparent 78%)}
+/* 중앙 금빛 광원: 늘 켜져 있고 천천히 숨 쉬듯 밝아졌다 어두워짐 */
+#warm{position:absolute;left:50%;top:47%;width:150vmin;height:150vmin;margin:-75vmin 0 0 -75vmin;pointer-events:none;border-radius:50%;
+ background:radial-gradient(ellipse 60% 42% at 50% 50%,rgba(206,150,62,.42) 0%,rgba(170,115,42,.2) 32%,rgba(120,82,30,.07) 60%,transparent 100%);
+ animation:warm 7s ease-in-out infinite alternate}
+@keyframes warm{from{opacity:.82;scale:1}to{opacity:1;scale:1.06}}
 #dust,#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #fx{z-index:20}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(95% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
@@ -56,14 +63,35 @@ body.idle,body.idle *{cursor:none!important}
 #stage[data-mode=fin] #glow{opacity:.75;scale:1.5 .9;transition:opacity 1.2s .6s,scale 1.6s .6s}
 
 /* ---------- 표지 · 마지막 ---------- */
-.aw{margin:0;font:900 clamp(12px,1.25vw,22px)/1 Lato,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:var(--gold2)}
+.aw{margin:0;font:600 clamp(12px,1.15vw,20px)/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;color:var(--gold2)}
 #title{position:absolute;left:50%;top:50%;width:min(80vw,1000px);translate:-50% -50%;text-align:center;
  transition:opacity .9s,translate 1.2s cubic-bezier(.5,0,.2,1),filter .9s}
-#title img{display:block;width:min(52vw,74vh);margin:0 auto 4.5vh}
-#title h1{margin:2.4vh 0 0;font:900 min(5.6vw,8.6vh)/1.1 'Noto Serif KR',serif;letter-spacing:.14em;
- background:linear-gradient(100deg,#b98a3a 10%,#f6e3b0 45%,#c9a25a 60%,#9a6a1e 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 표지: 기존 구성(로고 · 영문 소제목 · 수상자 발표) 유지, 금빛 광원 위에서 더 화려하게 */
+#title img{display:block;width:min(56vw,80vh);margin:0 auto 5vh;filter:drop-shadow(0 8px 30px rgba(0,0,0,.35))}
+#title .aw{display:flex;align-items:center;justify-content:center;gap:1.3em}
+#title .aw i{display:block;width:min(7vw,12vh);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#title .aw i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+#title h1{margin:2.8vh 0 0;padding-left:.16em;font:900 min(5.9vw,9.2vh)/1.12 'Noto Serif KR',serif;letter-spacing:.16em;
+ background:linear-gradient(100deg,#b98a3a 0%,#e9cf8c 22%,#f6e3b0 34%,#c9a25a 52%,#f1dca4 70%,#9a6a1e 100%) 0 0/220% 100%;
+ -webkit-background-clip:text;background-clip:text;color:transparent;filter:blur(0) drop-shadow(0 0 36px rgba(206,150,62,.24))}
+@keyframes sheen{to{background-position:100% 0}}
+#title .orn{display:flex;align-items:center;justify-content:center;gap:14px;margin:3.8vh auto 0}
+#title .orn i{display:block;width:min(10vw,17vh);height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#title .orn i:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+#title .orn b{width:7px;height:7px;rotate:45deg;border:1px solid var(--gold);transition:background .8s,box-shadow .8s}
+#title.armed .orn b{background:var(--gold2);box-shadow:0 0 14px 3px rgba(232,207,150,.55)}   /* 음악이 켜졌다는 표시 */
+/* 처음 열릴 때 한 번: 로고 → 소제목(양쪽 선이 뻗음) → 제목(자간이 좁혀지며 선명해짐) → 장식 */
+#title img{animation:inUp 1s .15s both}
+#title .aw{animation:inUp 1s .55s both}
+#title .aw i{animation:grow 1.3s .7s cubic-bezier(.2,.7,.2,1) both}
+#title h1{animation:inTitle 1.6s .85s cubic-bezier(.2,.7,.2,1) both,sheen 9s 2.5s ease-in-out infinite alternate}
+#title .orn{animation:grow 1.2s 1.6s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inUp{from{opacity:0;translate:0 16px}}
+@keyframes grow{from{opacity:0;scale:0 1}}
+@keyframes inTitle{from{opacity:0;letter-spacing:.42em;padding-left:.42em;filter:blur(10px) drop-shadow(0 0 36px rgba(206,150,62,0))}}
+#title .go:empty{display:none}
 #title .go.empty{animation:none;color:rgba(232,207,150,.9);line-height:1.7}
-#title .go{margin:7vh 0 0;font:500 clamp(12px,1.05vw,18px)/1 'Noto Sans KR',sans-serif;letter-spacing:.12em;color:rgba(198,211,229,.75);animation:breathe 2.6s ease-in-out infinite}
+#title .go{margin:3.4vh 0 0;font:500 clamp(11px,.95vw,16px)/1 var(--sans);letter-spacing:.1em;color:rgba(198,211,229,.62);animation:breathe 2.6s ease-in-out infinite}
 @keyframes breathe{50%{opacity:.35}}
 #stage:not([data-mode=title]) #title{opacity:0;translate:-50% -64%;filter:blur(6px);pointer-events:none}
 #finale{position:absolute;left:50%;top:22vh;width:90vw;translate:-50% -50%;text-align:center;opacity:0;
@@ -121,11 +149,6 @@ body.idle,body.idle *{cursor:none!important}
 .u[data-s=open] .flash{animation:flash .8s ease-out}
 @keyframes flash{0%{opacity:0;scale:.6}18%{opacity:1}100%{opacity:0;scale:2.6}}
 .u[data-s=here] .seal{cursor:pointer}
-.hint{position:absolute;left:0;right:0;top:calc(100% + 4.2vh);margin:0;text-align:center;
- font:500 clamp(12px,1.05vw,18px)/1 'Noto Sans KR',sans-serif;letter-spacing:.14em;color:rgba(232,207,150,.85);
- opacity:0;transition:opacity .3s;pointer-events:none}
-.u[data-s=here] .hint{opacity:1;transition:opacity 1s 2.6s}
-.back .u[data-s=here] .hint{transition-delay:1.9s}
 
 /* ---------- 편지 카드 ---------- */
 .lt-rise{left:50%;top:50%;width:0;height:0;z-index:2}
@@ -205,29 +228,32 @@ body.idle,body.idle *{cursor:none!important}
 
 /* ---------- 화면 정보 ---------- */
 #hud{position:absolute;left:3vw;right:3vw;bottom:2.6vh;display:flex;justify-content:space-between;align-items:center;z-index:30;
- font:700 clamp(10px,.8vw,14px)/1 Lato,'Noto Sans KR',sans-serif;letter-spacing:.2em;color:rgba(198,211,229,.55);transition:opacity .6s}
+ font:600 clamp(10px,.8vw,14px)/1 var(--sans);letter-spacing:.2em;color:rgba(198,211,229,.55);transition:opacity .6s}
+#hud b{font-weight:inherit}
 .pips{display:flex;gap:10px}
 .pips i{width:26px;height:3px;background:rgba(198,211,229,.25);transition:background .6s}
 .pips i.on{background:var(--gold)}
 body.idle #hud,body.idle #fs{opacity:0}
 #fs{position:absolute;right:3vw;top:3vh;z-index:30;padding:8px 14px;border:1px solid rgba(198,211,229,.3);background:transparent;color:rgba(198,211,229,.75);
- font:700 12px/1 'Noto Sans KR',sans-serif;letter-spacing:.1em;cursor:pointer;transition:opacity .6s}
+ font:600 12px/1 var(--sans);letter-spacing:.1em;cursor:pointer;transition:opacity .6s}
 #fs:hover{border-color:var(--gold);color:var(--gold2)}
-@media (prefers-reduced-motion:reduce){#glow::after,.bob{animation:none}}
+@media (prefers-reduced-motion:reduce){#glow::after,.bob,#warm,#title *{animation:none!important}}
 </style>
 </head>
 <body>
 <div id="stage" data-mode="title">
  <svg id="kv" viewBox="0 0 1240 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+ <div id="warm"></div>
  <canvas id="dust" aria-hidden="true"></canvas>
  <div id="glow"></div>
  <div id="vig"></div>
 
  <section id="title">
   <img src="/ricra2026/assets/RICRA2026_logo_dark.svg" alt="RICRA 2026">
-  <p class="aw">Best Poster Awards</p>
+  <p class="aw"><i></i>Best Poster Awards<i></i></p>
   <h1>수상자 발표</h1>
-  <p class="go" id="goHint">Enter를 누르거나 클릭하면 음악 시작</p>
+  <div class="orn" aria-hidden="true"><i></i><b></b><i></i></div>
+  <p class="go" id="goHint"></p>
  </section>
  <section id="finale" aria-live="polite">
   <p class="aw">RICRA 2026 · Best Poster Awards</p>
@@ -340,7 +366,6 @@ $('#units').innerHTML = SESS.map((c, i) => {
   <div class="flap"><div class="ff"><svg viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,0 50,35.8 100,0" fill="none" stroke="#9a6a1e" stroke-opacity=".55" stroke-width="1.2" vector-effect="non-scaling-stroke"/></svg></div><div class="fb"></div></div>
   <div class="seal" role="button" aria-label="Session ${c.no} 봉투 열기"><div class="half l">${SEAL}</div><div class="half r">${SEAL}</div><span class="flash"></span><span class="ring"></span></div>
  </div></div></div>
- <p class="hint">엠블럼을 눌러 개봉</p>
 </div>`;
 }).join('');
 const units = [...document.querySelectorAll('.u')];
@@ -410,7 +435,7 @@ const music = (() => {
 function firstInput() {   /* 처음 누르면 음악부터. 표지에서는 넘어가지 않음 */
   if (music.started) return false;
   music.start();
-  if (N) $('#goHint').textContent = '한 번 더 누르면 발표 시작';
+  $('#title').classList.add('armed');
   return step === 0;
 }
 const next = () => { if (firstInput()) return; go(step + 1); },
@@ -445,7 +470,8 @@ function size() {
   dc.setTransform(DPR, 0, 0, DPR, 0, 0); fc.setTransform(DPR, 0, 0, DPR, 0, 0);
 }
 size(); addEventListener('resize', size);
-const motes = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), r: .5 + Math.random() * 1.6, v: .00004 + Math.random() * .00012, p: Math.random() * 6.3}));
+const cx = () => .5 + (Math.random() + Math.random() + Math.random() - 1.5) * .42;   /* 가운데로 몰린 분포 */
+const motes = Array.from({length: 110}, () => ({x: cx(), y: Math.random(), r: .5 + Math.random() * 1.6, v: .00004 + Math.random() * .00012, p: Math.random() * 6.3}));
 const bits = [];
 const COLORS = ['#c9a25a', '#e8cf96', '#9a6a1e', '#f6e3b0', '#fffaf0', '#78d7ff'];
 function burst(x, y, n) {
@@ -469,8 +495,8 @@ function frame(t) {
   const dt = Math.min(48, t - last) / 16.67; last = t;
   dc.clearRect(0, 0, Wd, Hd);
   for (const m of motes) {
-    if (!still) { m.y -= m.v * dt * 16.67; m.p += .01 * dt; if (m.y < -.02) { m.y = 1.02; m.x = Math.random(); } }
-    const a = .18 + .22 * Math.sin(m.p * 2);
+    if (!still) { m.y -= m.v * dt * 16.67; m.p += .01 * dt; if (m.y < -.02) { m.y = 1.02; m.x = cx(); } }
+    const q = Math.min(1, Math.hypot((m.x - .5) * 1.6, (m.y - .47) * 1.2)), a = (.2 + .26 * Math.sin(m.p * 2)) * (1 - .6 * q);
     dc.fillStyle = `rgba(232,207,150,${a.toFixed(3)})`;
     dc.beginPath(); dc.arc(m.x * Wd + Math.sin(m.p) * 12, m.y * Hd, m.r, 0, 6.283); dc.fill();
   }
