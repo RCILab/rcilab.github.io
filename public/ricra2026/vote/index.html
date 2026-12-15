@@ -83,7 +83,21 @@ button.ghost:hover:not(:disabled){background:var(--tint);border-color:var(--navy
 button.ghost:disabled{background:#fff;color:#a4b0c0}
 #next{min-width:160px}
 
-/* step 2: ballot */
+/* step 2: session list */
+.flash{margin:0 0 16px;padding:11px 14px;background:#eef6f1;box-shadow:inset 4px 0 0 var(--ok);font-size:15px;font-weight:700;color:var(--ok)}
+.sess{display:grid;gap:12px}
+.ses{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 22px;width:100%;min-height:0;padding:16px 18px;border:1px solid var(--rule);background:#fff;color:var(--ink);text-align:left;font-weight:400;font-size:16px}
+.ses:hover:not(:disabled){background:#faf5ea;border-color:var(--bronze);color:var(--ink)}
+.ses.done{box-shadow:inset 4px 0 0 var(--ok)}
+.ses .sl{display:block;font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.ses .st{display:block;margin-top:3px;font-size:17px;line-height:1.35;font-weight:900;color:var(--navy900)}
+.ses .sm{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
+.ses .sv{font-size:14.5px;font-weight:900;color:var(--navy900);white-space:nowrap}
+.ses .sv.ok{color:var(--ok)}
+.ses .sv small{display:block;font-size:13px;font-weight:700;color:var(--muted);text-align:right}
+.back2{margin-top:22px;padding-top:18px;border-top:1px solid var(--hair)}
+
+/* step 3: ballot */
 .voter{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;margin:0 0 18px;font-size:15px;color:var(--muted)}
 .voter b{color:var(--navy900);font-weight:900}
 .card{margin:0 0 26px}
@@ -114,24 +128,36 @@ button.ghost:disabled{background:#fff;color:#a4b0c0}
 .bar .msg{flex:1;margin:0}
 .bar .ghost{padding:0 16px}
 
-/* admin (#admin) */
-#admin{margin-top:40px;border-top:2px solid var(--navy900);padding-top:18px}
-#admin h2{margin:0 0 12px;font-size:18px;font-weight:900;color:var(--navy900)}
-.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
-.tools input{width:auto;flex:1 1 180px;min-height:46px;font-size:16px}
-.tools button{min-height:46px;padding:0 16px;font-size:15px}
-#amsg{font-size:13px;color:var(--muted)}
-.tally{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;margin-top:12px}
-.tally h3{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--navy900)}
-.tally h3 em{font-style:normal;font-weight:700;color:var(--hl);margin-left:6px;font-size:13px}
-.row{display:grid;grid-template-columns:7.2em minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:14px;padding:4px 0}
-.row .b{height:10px;background:var(--hair)}
-.row .b i{display:block;height:100%;background:var(--mist)}
-.row.top .b i{background:var(--hl)}
-.row.top{font-weight:900;color:var(--navy900)}
-.row span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.big{font:900 28px/1 Lato,sans-serif;color:var(--navy900)}
-@media(prefers-reduced-motion:no-preference){.row .b i{transition:width .4s}}
+/* admin panel (이름 '관리자' + 관리자 코드) */
+.astat{font-weight:900}
+.astat.live{color:var(--ok)}
+.astat.shut{color:var(--err)}
+.wins{display:grid;gap:12px}
+.win{border:1px solid var(--rule);padding:16px 18px}
+.win .sl{display:block;font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
+.wst{margin:6px 0 0;font-size:15px;font-weight:700;line-height:1.4;color:var(--navy900)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-top:12px}
+.tb{height:8px;background:var(--hair)}
+.tb i{display:block;height:100%;background:var(--navy900)}
+.tp{min-width:3.4em;font:900 20px/1 Lato,sans-serif;color:var(--navy900);font-variant-numeric:tabular-nums;text-align:right}
+.wh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.wc{font:900 16px/1 Lato,sans-serif;color:var(--navy900);font-variant-numeric:tabular-nums;white-space:nowrap}
+.go.adm{justify-content:flex-start}
+.go.adm .msg{flex-basis:100%;margin-right:0}
+.go.adm #reset{margin-left:auto}
+button.warn{background:#fff;color:var(--err);border-color:#e3b3ad}
+.ask{margin-top:16px;padding:14px 16px;border:1.5px solid var(--err);background:#fdf3f2}
+.ask p{margin:0 0 12px;font-weight:700;line-height:1.5;color:var(--err)}
+.ask div{display:flex;gap:10px;justify-content:flex-end}
+#askYes{background:var(--err);border-color:var(--err)}
+#askYes:hover{background:#8f1e17;border-color:#8f1e17}
+button.warn:hover:not(:disabled){background:#fbeceb;border-color:var(--err);color:var(--err)}
+.rv{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin:0 0 16px;padding:18px 20px;background:var(--navy950);color:#fff}
+.rv p{margin:0;display:grid;gap:4px}
+.rv b{font-size:19px;font-weight:900}
+.rv a{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;background:#c9a25a;color:var(--navy950);font-weight:900;letter-spacing:.04em;text-decoration:none;border:1.5px solid #c9a25a}
+.rv a:hover{background:#e8cf96;border-color:#e8cf96}
+.rv a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
 @media(max-width:600px){
  #kvTop{display:none}
@@ -144,6 +170,10 @@ button.ghost:disabled{background:#fff;color:#a4b0c0}
  .bar .wrap{flex-wrap:wrap}
  .bar .msg{flex-basis:100%;order:-1;font-size:14px}
  .bar #submit{flex:1}
+ .ses{grid-template-columns:minmax(0,1fr);padding:14px}
+ .ses .sv{white-space:normal}
+ .ses .sv small{display:inline;margin-left:6px;text-align:left}
+ .go.adm #reset,.go.adm #toggle{flex:1 1 calc(50% - 6px);margin-left:0}
 }
 </style>
 </head>
@@ -155,8 +185,8 @@ button.ghost:disabled{background:#fff;color:#a4b0c0}
  <div class="wrap in">
   <div class="top"><span class="tag">Awards Voting</span><a class="back" href="/ricra2026/">← 프로그램 보기</a></div>
   <p class="logo"><a href="/ricra2026/" title="RICRA 2026 프로그램으로 돌아가기"><img src="/ricra2026/assets/RICRA2026_logo_dark.svg" alt="RICRA 2026 홈" width="818" height="201"></a></p>
-  <h1>시상 투표 <span>· Best Talk &amp; Best Poster</span></h1>
-  <p>2026년 12월 30일 (수) · 튜토리얼과 세션 1–3에서 가장 좋았던 발표를 하나씩 고름</p>
+  <h1>시상 투표 <span>· Best Poster</span></h1>
+  <p>2026년 12월 30일 (수) · 세션 1–3에서 가장 좋았던 포스터 발표를 하나씩 고름</p>
   <div class="status" id="chip"><i></i><span>연결 중…</span></div>
  </div>
 </header>
@@ -164,251 +194,314 @@ button.ghost:disabled{background:#fff;color:#a4b0c0}
 <main class="wrap">
  <ol class="steps" aria-label="투표 단계">
   <li id="st1" class="on"><b>1</b>참여 확인</li>
-  <li id="st2"><b>2</b>투표</li>
+  <li id="st2"><b>2</b>세션 선택</li>
+  <li id="st3"><b>3</b>투표</li>
  </ol>
 
  <section class="panel" id="step1" aria-labelledby="h1t">
   <h2 id="h1t">이름과 참가 코드를 입력하세요</h2>
-  <p class="lead">확인 후 다음 화면에서 세션마다 한 명씩 고릅니다.</p>
+  <p class="lead">확인 후 투표할 세션을 고릅니다.</p>
   <div class="fields">
    <label class="f"><span>내 이름</span><select id="me"><option value="">선택하세요</option></select></label>
-   <label class="f"><span>참가 코드</span><input type="text" id="code" inputmode="numeric" autocomplete="off" placeholder="현장에서 안내"></label>
+   <label class="f"><span id="codeLbl">참가 코드</span><input type="text" id="code" inputmode="numeric" autocomplete="off" placeholder="현장에서 안내"></label>
   </div>
-  <p class="hint">참가 코드는 행사 당일 현장에서 안내함. 본인 발표에는 투표할 수 없고, 17:00 시상 전까지 다시 제출하면 마지막 제출로 바뀜.</p>
+  <p class="hint">참가 코드는 행사 당일 현장에서 안내. 같은 세션에 다시 제출하면 마지막 제출로 바뀜. 본인 발표에는 투표할 수 없음.</p>
   <div class="go"><span class="msg" id="msg1"></span><button type="button" id="next" disabled>다음 →</button></div>
  </section>
 
  <section class="panel" id="step2" hidden aria-labelledby="h2t">
-  <h2 id="h2t">세션마다 한 명씩 고르세요</h2>
-  <div class="voter"><span>투표자 <b id="voter"></b></span><span id="count2"></span></div>
-  <form id="ballot" autocomplete="off"></form>
-  <p class="note">투표는 이름당 한 표로 저장되고, 집계에는 득표수만 나옴. 투표지는 주최 측 Google 스프레드시트에 이름과 함께 저장되므로 완전한 익명 투표는 아님.</p>
+  <h2 id="h2t">투표할 세션을 고르세요</h2>
+  <div class="voter"><span>투표자 <b class="who"></b></span><span id="prog"></span></div>
+  <p class="flash" id="flash" hidden></p>
+  <div class="sess" id="sess"></div>
+  <div class="back2"><button type="button" class="ghost" id="prev1">← 이름 다시 선택</button></div>
  </section>
 
- <section id="admin" hidden>
-  <h2>집계 (관리자)</h2>
-  <div class="tools">
-   <input type="password" id="key" placeholder="관리자 키" autocomplete="off">
-   <button type="button" id="load" class="ghost">불러오기</button>
-   <span><span class="big" id="count">–</span> 명 투표</span>
-   <button type="button" id="toggle" class="ghost" disabled>투표 마감</button>
-   <button type="button" id="copy" class="ghost" disabled>결과 복사</button>
-   <span id="amsg"></span>
-  </div>
-  <div class="tally" id="tally"></div>
+ <section class="panel" id="step3" hidden aria-labelledby="h3t">
+  <h2 id="h3t">가장 좋았던 포스터를 고르세요</h2>
+  <div class="voter"><span>투표자 <b class="who"></b></span><span id="where"></span></div>
+  <form id="ballot" autocomplete="off"></form>
+ </section>
+
+ <section class="panel" id="stepA" hidden aria-labelledby="hAt">
+  <h2 id="hAt">투표 현황 · 세션별 투표율</h2>
+  <div class="voter"><span>관리자</span><span class="astat" id="astat"></span></div>
+  <div class="rv" id="rv" hidden><p><b>투표가 마감되었습니다</b></p><a href="reveal.html" target="_blank" id="rvGo">수상자 발표 →</a></div>
+  <div class="wins" id="wins"></div>
+  <div class="go adm"><span class="msg" id="amsg"></span><button type="button" class="ghost" id="aout">← 나가기</button><button type="button" class="ghost" id="arefresh">새로고침</button><button type="button" class="warn" id="reset">투표 초기화</button><button type="button" id="toggle">투표 마감</button></div>
+  <div class="ask" id="ask" hidden role="alertdialog" aria-labelledby="askText"><p id="askText"></p><div><button type="button" class="ghost" id="askNo">취소</button><button type="button" id="askYes">확인</button></div></div>
  </section>
 </main>
 
 <div class="bar" id="bar" hidden><div class="wrap">
- <button type="button" id="prev" class="ghost">← 이전</button>
- <span class="msg" id="msg">세션마다 한 명씩 선택</span>
- <button type="button" id="submit" disabled>투표 제출</button>
+ <button type="button" id="prev" class="ghost">← 세션 목록</button>
+ <span class="msg" id="msg">한 명을 고르세요</span>
+ <button type="button" id="submit" disabled>제출</button>
 </div></div>
 
 <script src="/ricra2026/assets/kv.js"></script>
 <script>
 ricraKV(document.getElementById('kv'), document.getElementById('kvTop'));
 {
-/* Google Apps Script 웹 앱 주소(.../exec). 비어 있으면 '준비 중'으로 표시됨.
-   요청: GET → {open}, GET ?action=check&me&code → {ok|error} (없으면 통과),
-         POST {me, code, tut, s1, s2, s3} → {ok|error}, GET ?action=tally&key, POST {action:'setOpen', open, key} */
-const API = '';
+/* Google Apps Script 웹 앱 주소(.../exec). 비어 있으면 '준비 중'으로 표시됨. 서버 코드: website/vote_backend/Code.gs
+   요청(POST 본문은 JSON 문자열):
+     GET                                         → {open}
+     POST {action:'check', me, code}             → 투표자 {ok, votes:{s1:'P12',…}} · 관리자 {ok, admin:true} · 실패 {ok:false, error}
+     POST {action:'vote', me, code, cat, pick}   → {ok|error}  같은 이름·같은 세션은 마지막 제출로 덮어씀
+     POST {action:'result', code}                → {ok, open, counts:{s1:{P11:n,…},…}}   관리자 코드
+     POST {action:'setOpen', open, code}         → {ok, open}                            관리자 코드
+     POST {action:'reset', code}                 → {ok, open:true}  투표 기록 전부 삭제 후 다시 열기, 관리자 코드 */
+const API = 'https://script.google.com/macros/s/AKfycby8hcq41fm_Bu1DQ1hQKJLqkgsZql3VrvXCZytOE2HqspJic3_SyCRpWe7Fvfj8dyXJ/exec';
 
 const CATS = [
- {k:'tut', name:'튜토리얼 · Key Concepts', award:'Best Talk', poster:false, c:[
-  ['T1','정윤혁','MPPI의 개념 정리'],
-  ['T2','박지용','Diffusion Policy의 개념 정리'],
-  ['T3','이지환','Impedance·Admittance 제어의 최신 동향'],
-  ['T4','이주찬','Momentum Observer의 최신 동향']]},
- {k:'s1', name:'세션 1 · Constrained Optimal Control & Motion Planning', award:'Best Poster', poster:true, c:[
-  ['P01','박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Estimation'],
-  ['P02','이슬찬','Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators'],
-  ['P03','박수환','HiP-MPPI: Hierarchical Projection for Prioritized Constraint Handling in Model Predictive Path Integral Control'],
-  ['P04','이강민','Linear or Bilinear: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control'],
-  ['P05','강민형','Walking on a Geometry of Its Own: Finsler Motion Generation for Asymmetric Robots'],
-  ['P06','박다움','Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators']]},
- {k:'s2', name:'세션 2 · Autonomous Navigation & Field Robotics', award:'Best Poster', poster:true, c:[
-  ['P07','박성산','TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds'],
-  ['P08','정은빈','From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses'],
-  ['P09','정태현','Precision-Driven Active Sensing for Robotic Radiation Source-Strength Estimation under Exposure Constraints'],
-  ['P10','손재락','유계 참조 보상과 조향률 제약을 통한 이중 조향 이동로봇의 정밀 도킹 성능 개선'],
-  ['P11','조민재','Quad Drive 기반 AGV의 배치 구조별 역기구학 해석 및 주행 제어 로직 구현']]},
- {k:'s3', name:'세션 3 · Manipulation, VLA & AI-based Robot Applications', award:'Best Poster', poster:true, c:[
-  ['P12','박보형','FIRe: Force Informed Residual Policy for Contact-Rich Manipulation with VLA'],
-  ['P13','홍지호','FACE: Contact-Aware Imitation Learning Through Contact Factorization'],
-  ['P14','조현호','LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation'],
-  ['P15','박찬진','Refine-and-Score 2D Perception and Multi-Prior-Guided 3D Localization for Robotic Tomato Harvesting'],
-  ['P16','유현준','제목 추후 공지'],
-  ['P17','임진환','제목 추후 공지']]}
+ {k:'s1', no:1, title:'Constrained Optimal Control & Motion Planning', c:[
+  ['P11','박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Estimation'],
+  ['P12','이슬찬','Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators'],
+  ['P13','박수환','HiP-MPPI: Hierarchical Projection for Prioritized Constraint Handling in Model Predictive Path Integral Control'],
+  ['P14','이강민','Linear or Bilinear: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control'],
+  ['P15','강민형','Walking on a Geometry of Its Own: Finsler Motion Generation for Asymmetric Robots'],
+  ['P16','박다움','Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators']]},
+ {k:'s2', no:2, title:'Autonomous Navigation & Field Robotics', c:[
+  ['P21','박성산','TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds'],
+  ['P22','정은빈','From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses'],
+  ['P23','정태현','Precision-Driven Active Sensing for Robotic Radiation Source-Strength Estimation under Exposure Constraints'],
+  ['P24','손재락','유계 참조 보상과 조향률 제약을 통한 이중 조향 이동로봇의 정밀 도킹 성능 개선'],
+  ['P25','조민재','Quad Drive 기반 AGV의 배치 구조별 역기구학 해석 및 주행 제어 로직 구현']]},
+ {k:'s3', no:3, title:'Manipulation, VLA & AI-based Robot Applications', c:[
+  ['P31','박보형','DIVAS: Diffeomorphic Imitation via Augmentation from a Single Demonstration'],
+  ['P32','홍지호','FACE: Contact-Aware Imitation Learning Through Contact Factorization'],
+  ['P33','조현호','LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation'],
+  ['P34','박찬진','Vision-Language-Guided Harvestability Assessment and Amodal 3D Localization of Greenhouse Tomatoes'],
+  ['P35','유현준','제목 추후 공지'],
+  ['P36','임진환','A VLA Model for Crop-Harvesting Robots in Unstructured Environments']]}
 ];
-const OTHERS = ['김민서','이다한','김상현'];   /* 발표하지 않는 투표자 */
-const KEYS = CATS.map(c => c.k);
-const NAME = {};
-CATS.forEach(c => c.c.forEach(x => NAME[x[0]] = x[1]));
+const OTHERS = ['정윤혁','박지용','이지환','이주찬','김민서','이다한','김상현'];   /* 포스터 발표가 없는 투표자(튜토리얼 발표자 포함) */
+const ADMIN = '관리자';
+const BY = {}; CATS.forEach(c => BY[c.k] = c);
+const NAME = {}; CATS.forEach(c => c.c.forEach(x => NAME[x[0]] = x[1]));
 const roster = [...new Set(CATS.flatMap(c => c.c.map(x => x[1])).concat(OTHERS))].sort((a,b) => a.localeCompare(b,'ko'));
-const ERR = {closed:'투표가 마감됨', code:'참가 코드가 맞지 않음', me:'이름을 다시 선택하세요', pick:'세션마다 한 명씩 골라 주세요', self:'본인 발표는 고를 수 없음', key:'관리자 키가 맞지 않음', bad:'요청 형식 오류'};
+const ERR = {closed:'투표가 마감됨', code:'코드가 맞지 않음', me:'이름을 다시 선택하세요', pick:'한 명을 골라 주세요', self:'본인 발표는 고를 수 없음', cat:'세션을 다시 고르세요', bad:'요청 형식 오류', busy:'사람이 몰림. 잠시 후 다시 시도'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const store = {
   get(k){ try { return localStorage.getItem('ricra26-'+k) || ''; } catch (e) { return ''; } },
   set(k,v){ try { localStorage.setItem('ricra26-'+k, v); } catch (e) {} }
 };
+const who = n => n === '김상현' ? n + ' 교수' : n;
+const range = c => `${c.c[0][0]} – ${c.c[c.c.length-1][0]}`;
 
-let me = store.get('me'), pick = {}, open = true, ready = !!API, busy = false, tallyData = null, step = 1;
-try { pick = JSON.parse(store.get('pick') || '{}') || {}; } catch (e) { pick = {}; }
+let me = store.get('me'), done = {}, cur = '', pick = '', open = true, ready = !!API, busy = false, step = 1, timer = null;
+const loadDone = () => { try { done = JSON.parse(store.get('done-' + me) || '{}') || {}; } catch (e) { done = {}; } };
+const saveDone = () => store.set('done-' + me, JSON.stringify(done));
 
 const sel = $('#me'), codeEl = $('#code');
-sel.insertAdjacentHTML('beforeend', roster.map(n => `<option value="${esc(n)}">${esc(n)}${n==='김상현'?' 교수':''}</option>`).join(''));
+sel.insertAdjacentHTML('beforeend', roster.map(n => `<option value="${esc(n)}">${esc(who(n))}</option>`).join('')
+  + `<option disabled>──────────</option><option value="${ADMIN}">${ADMIN}</option>`);
 if (me && roster.includes(me)) sel.value = me; else me = '';
 codeEl.value = store.get('code');
+loadDone();
 
+/* step 2: 세션 목록 */
+function renderSessions() {
+  const n = CATS.filter(c => done[c.k]).length;
+  $('#prog').textContent = `${n} / ${CATS.length} 세션 투표함`;
+  $('#sess').innerHTML = CATS.map(c => {
+    const d = done[c.k];
+    const sv = d ? `<span class="sv ok">제출함 · ${esc(d)} ${esc(NAME[d] || '')}<small>다시 고르기 →</small></span>`
+                 : `<span class="sv">투표하기 →</span>`;
+    return `<button type="button" class="ses${d ? ' done' : ''}" data-k="${c.k}">
+      <span><span class="sl">Session ${c.no} · Best Poster</span><span class="st">${esc(c.title)}</span><span class="sm">Posters ${range(c)} · ${c.c.length}명</span></span>${sv}</button>`;
+  }).join('');
+}
+
+/* step 3: 한 세션의 투표지 */
 function renderBallot() {
-  $('#ballot').innerHTML = CATS.map(c => `
-  <section class="card${c.poster?' poster':''}">
-   <header><span class="aw">${esc(c.award)}</span><h3>${esc(c.name)}</h3></header>
+  const c = BY[cur];
+  if (!c) { $('#ballot').innerHTML = ''; return; }
+  $('#where').textContent = `Session ${c.no}`;
+  $('#ballot').innerHTML = `
+  <section class="card poster">
+   <header><span class="aw">Best Poster · Session ${c.no}</span><h3>${esc(c.title)}</h3></header>
    <div class="opts">${c.c.map(([no,nm,tt]) => {
      const self = nm === me;
-     return `<label class="opt"><input type="radio" name="${c.k}" value="${no}"${pick[c.k]===no?' checked':''}${self||!open?' disabled':''}>
+     return `<label class="opt"><input type="radio" name="pick" value="${no}"${pick===no?' checked':''}${self||!open?' disabled':''}>
       <span class="no">${no}</span><span class="nm">${esc(nm)}${self?'<small>본인</small>':''}</span><span class="tt">${esc(tt)}</span></label>`;
    }).join('')}</div>
-  </section>`).join('');
+  </section>`;
   update();
 }
 
 function setStep(n, quiet) {
   step = n;
-  $('#step1').hidden = n !== 1; $('#step2').hidden = n !== 2; $('#bar').hidden = n !== 2;
-  $('#st1').className = n === 1 ? 'on' : 'done'; $('#st2').className = n === 2 ? 'on' : '';
-  if (n === 2) { $('#voter').textContent = me + (me === '김상현' ? ' 교수' : ''); renderBallot(); }
+  [1,2,3].forEach(k => { $('#step'+k).hidden = n !== k; $('#st'+k).className = n === k ? 'on' : (typeof n === 'number' && n > k) ? 'done' : ''; });
+  $('#stepA').hidden = n !== 'A';
+  $('.steps').hidden = n === 'A';
+  $('#bar').hidden = n !== 3;
+  document.querySelectorAll('.who').forEach(b => b.textContent = who(me));
+  if (n !== 2) $('#flash').hidden = true;
+  if (n === 2) renderSessions();
+  if (n === 3) renderBallot();
+  clearTimeout(timer);
+  if (n === 'A') loadResult();
   update();
   if (quiet) return;
   window.scrollTo({top: 0});
-  if (n === 2) { $('#h2t').tabIndex = -1; $('#h2t').focus({preventScroll: true}); }
+  const h = $('#h' + n + 't'); h.tabIndex = -1; h.focus({preventScroll: true});
 }
 
 function update(keepMsg) {
-  const n = KEYS.filter(k => pick[k]).length;
-  $('#next').disabled = busy || !me || !codeEl.value.trim();
-  $('#submit').disabled = busy || !ready || !open || !me || !codeEl.value.trim() || n < KEYS.length;
-  $('#count2').textContent = `${n} / ${KEYS.length} 선택`;
+  const adm = me === ADMIN, code = codeEl.value.trim();
+  $('#codeLbl').textContent = adm ? '관리자 코드' : '참가 코드';
+  $('#next').textContent = adm ? '관리자 화면 →' : '다음 →';
+  $('#next').disabled = busy || !me || !code || (!open && !adm);
+  $('#submit').disabled = busy || !ready || !open || !me || adm || !code || !pick || NAME[pick] === me;
   if (keepMsg) return;
   const m1 = $('#msg1'); m1.className = 'msg';
-  m1.textContent = !me ? '먼저 내 이름을 고르세요' : !codeEl.value.trim() ? '참가 코드를 넣으세요' : '';
+  m1.textContent = !me ? '먼저 내 이름을 고르세요' : !code ? (adm ? '관리자 코드를 넣으세요' : '참가 코드를 넣으세요') : (!open && !adm) ? '투표가 마감됨' : '';
   const m = $('#msg'); m.className = 'msg';
   if (!ready) m.textContent = '투표 준비 중 · 아직 제출할 수 없음';
   else if (!open) m.textContent = '투표가 마감됨';
-  else m.textContent = n < KEYS.length ? `${n} / ${KEYS.length} 선택 · 세션마다 한 명씩` : '모두 선택함 · 제출하세요';
+  else if (!pick) m.textContent = '한 명을 고르세요';
+  else m.textContent = `${pick} ${NAME[pick]} 선택됨` + (done[cur] && done[cur] !== pick ? ` · 이전 제출 ${done[cur]}` : '');
 }
 function say(text, cls) { const m = $('#msg'); m.textContent = text; m.className = 'msg ' + (cls || ''); update(true); }
 function say1(text, cls) { const m = $('#msg1'); m.textContent = text; m.className = 'msg ' + (cls || ''); update(true); }
+function sayA(text, cls) { const m = $('#amsg'); m.textContent = text; m.className = 'msg ' + (cls || ''); }
+function flash(text) { const f = $('#flash'); f.textContent = text; f.hidden = false; }
+function askFirst(text, yes) {   /* 페이지 안 확인 상자: 앱 내 브라우저는 기본 확인 창을 막는 경우가 있음 */
+  return new Promise(res => {
+    const box = $('#ask'); $('#askText').textContent = text; $('#askYes').textContent = yes; box.hidden = false;
+    box.scrollIntoView({block: 'nearest'}); $('#askNo').focus();
+    const done = v => { box.hidden = true; $('#askYes').onclick = $('#askNo').onclick = null; res(v); };
+    $('#askYes').onclick = () => done(true); $('#askNo').onclick = () => done(false);
+  });
+}
 function setChip(text, closed) { const c = $('#chip'); c.classList.toggle('closed', !!closed); c.querySelector('span').textContent = text; }
+function showOpen() { setChip(!ready ? '투표 준비 중' : open ? '투표 진행 중 · 17:00 시상 직전 마감' : '투표 마감됨', !ready || !open); }
 
-async function call(method, body, query) {
-  const url = API + (query ? '?' + new URLSearchParams(query) : '');
-  const res = await fetch(url, method === 'POST' ? {method:'POST', body:JSON.stringify(body)} : {});
+async function call(body) {
+  const res = await fetch(API, body ? {method:'POST', body:JSON.stringify(body)} : {});
   return res.json();
 }
 
 sel.addEventListener('change', () => {
-  me = sel.value; store.set('me', me);
-  KEYS.forEach(k => { if (pick[k] && NAME[pick[k]] === me) delete pick[k]; });
-  store.set('pick', JSON.stringify(pick));
-  update();
+  const was = me; me = sel.value;
+  if (me === ADMIN || was === ADMIN) codeEl.value = me === ADMIN ? '' : store.get('code');   /* 관리자 코드는 저장하지 않음 */
+  if (me !== ADMIN) store.set('me', me);
+  loadDone(); update();
 });
-codeEl.addEventListener('input', () => { store.set('code', codeEl.value.trim()); update(); });
+codeEl.addEventListener('input', () => { if (me !== ADMIN) store.set('code', codeEl.value.trim()); update(); });
 codeEl.addEventListener('keydown', e => { if (e.key === 'Enter' && !$('#next').disabled) $('#next').click(); });
-$('#ballot').addEventListener('change', e => {
-  if (e.target.type === 'radio') { pick[e.target.name] = e.target.value; store.set('pick', JSON.stringify(pick)); update(); }
-});
 
 $('#next').addEventListener('click', async () => {
   if (ready) {
     busy = true; say1('확인 중…'); update(true);
     try {
-      const r = await call('GET', null, {action:'check', me, code: codeEl.value.trim()});
+      const r = await call({action:'check', me, code: codeEl.value.trim()});
       busy = false;
-      if (r && r.ok === false) { say1(ERR[r.error] || '확인하지 못함', 'err'); return; }
+      if (!r || !r.ok) {
+        if (r && r.error === 'closed') { open = false; showOpen(); }
+        say1(ERR[r && r.error] || '확인하지 못함', 'err'); return;
+      }
+      if (me !== ADMIN && r.votes && typeof r.votes === 'object') { done = {}; CATS.forEach(c => { if (r.votes[c.k]) done[c.k] = r.votes[c.k]; }); saveDone(); }
     } catch (err) { busy = false; say1('서버에 연결하지 못함. 잠시 후 다시 시도', 'err'); return; }
   }
-  setStep(2);
+  setStep(me === ADMIN ? 'A' : 2);
 });
-$('#prev').addEventListener('click', () => setStep(1));
+$('#sess').addEventListener('click', e => {
+  const b = e.target.closest('.ses'); if (!b) return;
+  cur = b.dataset.k; pick = done[cur] && NAME[done[cur]] !== me ? done[cur] : '';
+  setStep(3);
+});
+$('#ballot').addEventListener('change', e => { if (e.target.name === 'pick') { pick = e.target.value; update(); } });
+$('#prev1').addEventListener('click', () => setStep(1));
+$('#prev').addEventListener('click', () => setStep(2));
 
 $('#submit').addEventListener('click', async () => {
-  if (KEYS.some(k => NAME[pick[k]] === me)) { say(ERR.self, 'err'); return; }
+  if (!pick) { say(ERR.pick, 'err'); return; }
+  if (NAME[pick] === me) { say(ERR.self, 'err'); return; }
   busy = true; say('저장 중…');
   try {
-    const body = {me, code: codeEl.value.trim()};
-    KEYS.forEach(k => body[k] = pick[k]);
-    const r = await call('POST', body);
+    const r = await call({action:'vote', me, code: codeEl.value.trim(), cat: cur, pick});
     busy = false;
-    if (r.ok) say('제출 완료 · 17:00 전까지 다시 제출하면 수정됨', 'ok');
-    else if (r.error === 'code' || r.error === 'me') { setStep(1); say1(ERR[r.error], 'err'); }
-    else { if (r.error === 'closed') { open = false; renderBallot(); } say(ERR[r.error] || '저장하지 못함', 'err'); }
+    if (r.ok) {
+      done[cur] = pick; saveDone();
+      setStep(2);
+      flash(`Session ${BY[cur].no} 투표 저장됨 · ${pick} ${NAME[pick]} · 다시 제출하면 마지막 제출로 바뀜`);
+      return;
+    }
+    if (r.error === 'code' || r.error === 'me') { setStep(1); say1(ERR[r.error], 'err'); return; }
+    if (r.error === 'closed') { open = false; showOpen(); renderBallot(); }
+    say(ERR[r.error] || '저장하지 못함', 'err');
   } catch (err) { busy = false; say('서버에 연결하지 못함. 잠시 후 다시 시도', 'err'); }
   update(true);
 });
 
-/* 관리자: 주소 끝에 #admin */
-function showAdmin() { $('#admin').hidden = location.hash !== '#admin'; }
-window.addEventListener('hashchange', showAdmin);
-showAdmin();
-let timer = null;
-function counts(c) {
-  const cnt = (tallyData && tallyData.counts && tallyData.counts[c.k]) || {};
-  return c.c.map(([no,nm]) => [no, nm, Number(cnt[no]) || 0]).sort((a,b) => b[2] - a[2] || a[0].localeCompare(b[0]));
+/* 관리자 화면: 세션별 투표율만 표시(결과는 수상자 발표 화면에서 공개), 투표 마감/다시 열기 */
+let lastCounts = null;
+const dropReveal = () => { try { localStorage.removeItem('ricra26-reveal'); } catch (e) {} };   /* 다시 열거나 초기화하면 지난 발표 결과는 버림 */
+function topOf(c, counts) {   /* 세션 하나의 1위 (동점이면 여러 명), 표가 없으면 빈 목록 */
+  const cnt = (counts && counts[c.k]) || {};
+  const rows = c.c.map(([no,nm,tt]) => [no, nm, tt, Number(cnt[no]) || 0]);
+  const tot = rows.reduce((a,x) => a + x[3], 0), max = Math.max(...rows.map(x => x[3]));
+  return {tot, top: max > 0 ? rows.filter(x => x[3] === max) : []};
 }
-function renderTally() {
-  $('#count').textContent = tallyData ? tallyData.voters : '–';
-  $('#tally').innerHTML = CATS.map(c => {
-    const rows = counts(c), max = Math.max(1, rows[0][2]);
-    return `<div><h3>${esc(c.name)}<em>${esc(c.award)}</em></h3>${rows.map(r =>
-      `<div class="row${tallyData && r[2] === rows[0][2] && r[2] > 0 ? ' top' : ''}"><span>${r[0]} ${esc(r[1])}</span><span class="b"><i style="width:${(r[2]/max*100).toFixed(1)}%"></i></span><span>${r[2]}</span></div>`).join('')}</div>`;
+function renderWins(counts) {
+  const st = $('#astat'); st.textContent = open ? '투표 진행 중' : '투표 마감됨'; st.className = 'astat ' + (open ? 'live' : 'shut');
+  $('#toggle').textContent = open ? '투표 마감' : '투표 다시 열기';
+  $('#toggle').className = open ? '' : 'ghost';
+  lastCounts = counts;
+  $('#rv').hidden = open || !counts;
+  $('#wins').innerHTML = CATS.map(c => {
+    /* 결과(누가 몇 표)는 보여주지 않고 투표율만. 1위는 '수상자 발표' 화면에서 공개 */
+    const {tot} = topOf(c, counts), pct = Math.min(100, Math.round(tot / roster.length * 100));
+    return `<section class="win"><div class="wh"><span class="sl">Session ${c.no} · Best Poster</span><span class="wc" title="투표 인원 / 전체 인원">${tot}/${roster.length}</span></div>`
+      + `<p class="wst">${esc(c.title)}</p><div class="tr"><div class="tb" role="img" aria-label="투표율 ${pct}%"><i style="width:${pct}%"></i></div><span class="tp">${pct}%</span></div></section>`;
   }).join('');
 }
-async function loadTally() {
-  const key = $('#key').value.trim();
-  if (!ready || !key) return;
-  try { sessionStorage.setItem('ricra26-key', key); } catch (e) {}
+async function loadResult() {
+  clearTimeout(timer);
+  if (step !== 'A') return;
+  if (!ready) { renderWins(null); sayA('서버 연결 전 · 연동하면 실시간으로 표시됨'); return; }
   try {
-    const r = await call('GET', null, {action:'tally', key});
-    if (!r.ok) { $('#amsg').textContent = ERR[r.error] || '불러오지 못함'; return; }
-    tallyData = r; open = r.open !== false;
-    $('#toggle').disabled = false; $('#copy').disabled = false;
-    $('#toggle').textContent = open ? '투표 마감' : '투표 다시 열기';
-    $('#amsg').textContent = '10초마다 갱신 · ' + new Date().toLocaleTimeString('ko-KR');
-    renderTally();
-    clearTimeout(timer); timer = setTimeout(loadTally, 10000);
-  } catch (e) { $('#amsg').textContent = '서버에 연결하지 못함'; }
+    const r = await call({action:'result', code: codeEl.value.trim()});
+    if (!r.ok) { if (r.error === 'code') { setStep(1); say1(ERR.code, 'err'); return; } sayA(ERR[r.error] || '불러오지 못함', 'err'); }
+    else { open = r.open !== false; showOpen(); renderWins(r.counts); sayA('10초마다 갱신 · ' + new Date().toLocaleTimeString('ko-KR')); }
+  } catch (e) { sayA('서버에 연결하지 못함', 'err'); }
+  if (step === 'A') timer = setTimeout(loadResult, 10000);
 }
-try { $('#key').value = sessionStorage.getItem('ricra26-key') || ''; } catch (e) {}
-$('#load').addEventListener('click', loadTally);
 $('#toggle').addEventListener('click', async () => {
+  if (!ready) { sayA('서버 연결 전이라 바꿀 수 없음', 'err'); return; }
+  if (open && !(await askFirst('투표를 마감할까요? 마감하면 더 이상 아무도 투표할 수 없습니다.', '마감'))) return;
   try {
-    const r = await call('POST', {action:'setOpen', open: !open, key: $('#key').value.trim()});
-    if (r.ok) { open = r.open; setChip(open ? '투표 진행 중 · 17:00 시상 직전 마감' : '투표 마감됨', !open); renderBallot(); loadTally(); }
-    else $('#amsg').textContent = ERR[r.error] || '변경하지 못함';
-  } catch (e) { $('#amsg').textContent = '서버에 연결하지 못함'; }
+    const r = await call({action:'setOpen', open: !open, code: codeEl.value.trim()});
+    if (r.ok) { open = r.open; if (open) dropReveal(); showOpen(); await loadResult(); sayA(open ? '투표를 다시 엶' : '투표 마감됨 · 더 이상 제출할 수 없음', 'ok'); } else sayA(ERR[r.error] || '바꾸지 못함', 'err');
+  } catch (e) { sayA('서버에 연결하지 못함', 'err'); }
 });
-$('#copy').addEventListener('click', async () => {
-  const text = CATS.map(c => `${c.award} · ${c.name}\n` + counts(c).map(r => `  ${r[0]} ${r[1]} ${r[2]}표`).join('\n')).join('\n\n') + `\n\n투표 인원 ${tallyData ? tallyData.voters : 0}명`;
-  try { await navigator.clipboard.writeText(text); $('#amsg').textContent = '복사됨'; }
-  catch (e) { $('#amsg').textContent = '복사가 막힘'; }
+$('#reset').addEventListener('click', async () => {
+  if (!ready) { sayA('서버 연결 전이라 초기화할 수 없음', 'err'); return; }
+  if (!(await askFirst('투표를 초기화할까요? 스프레드시트의 투표 기록이 모두 지워지고 투표가 다시 열립니다. 되돌릴 수 없습니다.', '초기화'))) return;
+  try {
+    const r = await call({action:'reset', code: codeEl.value.trim()});
+    if (r.ok) { open = r.open !== false; dropReveal(); showOpen(); await loadResult(); sayA('초기화됨 · 기록을 모두 지우고 투표를 다시 엶', 'ok'); } else sayA(ERR[r.error] || '초기화하지 못함', 'err');
+  } catch (e) { sayA('서버에 연결하지 못함', 'err'); }
 });
+$('#arefresh').addEventListener('click', loadResult);
+/* 수상자 발표: 마감 후 마지막으로 받은 결과를 이 브라우저에 저장하고 발표 화면(새 탭)이 읽음. 코드는 넘기지 않음 */
+$('#rvGo').addEventListener('click', e => {
+  if (open || !lastCounts) { e.preventDefault(); sayA('투표를 마감한 뒤에 열 수 있음', 'err'); return; }
+  const cats = CATS.map(c => ({k: c.k, no: c.no, title: c.title, w: topOf(c, lastCounts).top.map(x => [x[0], x[1], x[2]])}));
+  try { localStorage.setItem('ricra26-reveal', JSON.stringify({t: Date.now(), cats})); }
+  catch (err) { e.preventDefault(); sayA('이 브라우저에 결과를 저장하지 못함', 'err'); }
+});
+$('#aout').addEventListener('click', () => { codeEl.value = ''; setStep(1); update(); });
 
-renderBallot();
-renderTally();
 setStep(1, true);
-
+showOpen();
 (async () => {
-  if (!ready) { setChip('투표 준비 중', true); return; }
-  try {
-    const r = await call('GET');
-    open = r.open !== false;
-    setChip(open ? '투표 진행 중 · 17:00 시상 직전 마감' : '투표 마감됨', !open);
-    renderBallot();
-    if (location.hash === '#admin') loadTally();
-  } catch (e) { setChip('서버에 연결하지 못함', true); }
+  if (!ready) return;
+  try { const r = await call(); open = r.open !== false; showOpen(); if (step === 3) renderBallot(); else update(); }
+  catch (e) { setChip('서버에 연결하지 못함', true); }
 })();
 }
 </script>
