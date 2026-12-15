@@ -165,7 +165,7 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Lab",
-    title: "Jihwan Lee, Yoonhyuck Jung (integrated M.S./Ph.D.), Jiyong Park, and MinSeo Kim (M.S.) will join RCI Lab in Spring 2027.",
+    title: "Jihwan Lee, Yoonhyuck Jung (integrated M.S./Ph.D.), Jiyong Park, MinSeo Kim, and Dahan Lee (M.S.) will join RCI Lab in Spring 2027.",
   },
   {
     date: "2026.12",
@@ -461,6 +461,7 @@ export const graduateStudents: Member[] = [
   { name: "Minjae Jo", program: "M.S.", joined: "2026-1", focus: "Dual-Arm Manipulation", email: "alswo0300 at khu.ac.kr", image: "/members/minjae-jo.jpg" },
   { name: "Jiyong Park", program: "M.S.", joined: "2027-1", focus: "AI-based Control", email: "qkrwldyd0919 at khu.ac.kr", image: "/members/jiyong-park.jpg" },
   { name: "MinSeo Kim", program: "M.S.", joined: "2027-1", focus: "AI-based Control", email: "rlaalstj0123 at khu.ac.kr", image: "/members/minseo-kim.jpg" },
+  { name: "Dahan Lee", program: "M.S.", joined: "2027-1", focus: "Whole-body Control", email: "ekgks3451 at kitech.re.kr", image: "/members/dahan-lee.jpg" },
 ];
 
 export const researchInterns: Member[] = [
