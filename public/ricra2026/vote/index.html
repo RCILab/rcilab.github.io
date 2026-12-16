@@ -275,7 +275,7 @@ const CATS = [
   ['P35','유현준','제목 추후 공지'],
   ['P36','임진환','A VLA Model for Crop-Harvesting Robots in Unstructured Environments']]}
 ];
-const OTHERS = ['정윤혁','박지용','이지환','이주찬','김민서','이다한','김상현'];   /* 포스터 발표가 없는 투표자(튜토리얼 발표자 포함) */
+const OTHERS = ['정윤혁','박지용','이지환','이주찬','김민서','이다한'];   /* 포스터 발표가 없는 투표자(튜토리얼 발표자 포함). 교수님은 투표하지 않음 */
 const ADMIN = '관리자';
 const BY = {}; CATS.forEach(c => BY[c.k] = c);
 const NAME = {}; CATS.forEach(c => c.c.forEach(x => NAME[x[0]] = x[1]));
@@ -287,7 +287,6 @@ const store = {
   get(k){ try { return localStorage.getItem('ricra26-'+k) || ''; } catch (e) { return ''; } },
   set(k,v){ try { localStorage.setItem('ricra26-'+k, v); } catch (e) {} }
 };
-const who = n => n === '김상현' ? n + ' 교수' : n;
 const range = c => `${c.c[0][0]} – ${c.c[c.c.length-1][0]}`;
 
 let me = store.get('me'), done = {}, cur = '', pick = '', open = true, ready = !!API, busy = false, step = 1, timer = null;
@@ -295,7 +294,7 @@ const loadDone = () => { try { done = JSON.parse(store.get('done-' + me) || '{}'
 const saveDone = () => store.set('done-' + me, JSON.stringify(done));
 
 const sel = $('#me'), codeEl = $('#code');
-sel.insertAdjacentHTML('beforeend', roster.map(n => `<option value="${esc(n)}">${esc(who(n))}</option>`).join('')
+sel.insertAdjacentHTML('beforeend', roster.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('')
   + `<option disabled>──────────</option><option value="${ADMIN}">${ADMIN}</option>`);
 if (me && roster.includes(me)) sel.value = me; else me = '';
 codeEl.value = store.get('code');
@@ -337,7 +336,7 @@ function setStep(n, quiet) {
   $('#stepA').hidden = n !== 'A';
   $('.steps').hidden = n === 'A';
   $('#bar').hidden = n !== 3;
-  document.querySelectorAll('.who').forEach(b => b.textContent = who(me));
+  document.querySelectorAll('.who').forEach(b => b.textContent = me);
   if (n !== 2) $('#flash').hidden = true;
   if (n === 2) renderSessions();
   if (n === 3) renderBallot();
@@ -377,7 +376,7 @@ function askFirst(text, yes) {   /* 페이지 안 확인 상자: 앱 내 브라�
   });
 }
 function setChip(text, closed) { const c = $('#chip'); c.classList.toggle('closed', !!closed); c.querySelector('span').textContent = text; }
-function showOpen() { setChip(!ready ? '투표 준비 중' : open ? '투표 진행 중 · 17:00 시상 직전 마감' : '투표 마감됨', !ready || !open); }
+function showOpen() { setChip(!ready ? '투표 준비 중' : open ? '투표 진행 중 · 16:50 시상 직전 마감' : '투표 마감됨', !ready || !open); }
 
 async function call(body) {
   const res = await fetch(API, body ? {method:'POST', body:JSON.stringify(body)} : {});
