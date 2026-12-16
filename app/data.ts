@@ -726,6 +726,16 @@ export const publications: Publication[] = [
   {
     year: "2026",
     type: "International Journal",
+    venue: "IEEE Transactions on Automation Science and Engineering",
+    title: "Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators",
+    authors: "Daum Park, Sanghyun Kim†",
+    note: "Accepted",
+    jcr: "10.8%",
+    links: [{ label: "Project", href: "https://rcilab.khu.ac.kr/graft/" }],
+  },
+  {
+    year: "2026",
+    type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
     title: "Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators",
     authors: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†",
@@ -734,16 +744,6 @@ export const publications: Publication[] = [
       { label: "Project", href: "https://rcilab.khu.ac.kr/prmppi/" },
       { label: "arXiv", href: "https://arxiv.org/abs/2608.07573" },
     ],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "IEEE Transactions on Automation Science and Engineering",
-    title: "Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators",
-    authors: "Daum Park, Sanghyun Kim†",
-    note: "Accepted",
-    jcr: "10.8%",
-    links: [{ label: "Project", href: "https://rcilab.khu.ac.kr/graft/" }],
   },
   {
     year: "2026",
