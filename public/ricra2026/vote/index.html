@@ -89,6 +89,8 @@ button.ghost:disabled{background:#fff;color:#a4b0c0}
 .ses{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 22px;width:100%;min-height:0;padding:16px 18px;border:1px solid var(--rule);background:#fff;color:var(--ink);text-align:left;font-weight:400;font-size:16px}
 .ses:hover:not(:disabled){background:#faf5ea;border-color:var(--bronze);color:var(--ink)}
 .ses.done{box-shadow:inset 4px 0 0 var(--ok)}
+.ses.own{background:#f6f8fb;border-style:dashed;cursor:default}
+.ses.own .st,.ses.own .sv{color:var(--muted)}
 .ses .sl{display:block;font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:var(--bronze)}
 .ses .st{display:block;margin-top:3px;font-size:17px;line-height:1.35;font-weight:900;color:var(--navy900)}
 .ses .sm{display:block;margin-top:3px;font-size:14px;color:var(--muted)}
@@ -205,7 +207,7 @@ button.warn:hover:not(:disabled){background:#fbeceb;border-color:var(--err);colo
    <label class="f"><span>내 이름</span><select id="me"><option value="">선택하세요</option></select></label>
    <label class="f"><span id="codeLbl">참가 코드</span><input type="text" id="code" inputmode="numeric" autocomplete="off" placeholder="현장에서 안내"></label>
   </div>
-  <p class="hint">참가 코드는 행사 당일 현장에서 안내. 같은 세션에 다시 제출하면 마지막 제출로 바뀜. 본인 발표에는 투표할 수 없음.</p>
+  <p class="hint">참가 코드는 행사 당일 현장에서 안내. 같은 세션에 다시 제출하면 마지막 제출로 바뀜. 본인이 발표하는 세션에는 투표하지 않음.</p>
   <div class="go"><span class="msg" id="msg1"></span><button type="button" id="next" disabled>다음 →</button></div>
  </section>
 
@@ -280,7 +282,7 @@ const ADMIN = '관리자';
 const BY = {}; CATS.forEach(c => BY[c.k] = c);
 const NAME = {}; CATS.forEach(c => c.c.forEach(x => NAME[x[0]] = x[1]));
 const roster = [...new Set(CATS.flatMap(c => c.c.map(x => x[1])).concat(OTHERS))].sort((a,b) => a.localeCompare(b,'ko'));
-const ERR = {closed:'투표가 마감됨', code:'코드가 맞지 않음', me:'이름을 다시 선택하세요', pick:'한 명을 골라 주세요', self:'본인 발표는 고를 수 없음', cat:'세션을 다시 고르세요', bad:'요청 형식 오류', busy:'사람이 몰림. 잠시 후 다시 시도'};
+const ERR = {closed:'투표가 마감됨', code:'코드가 맞지 않음', me:'이름을 다시 선택하세요', pick:'한 명을 골라 주세요', self:'본인 발표는 고를 수 없음', own:'본인이 발표하는 세션에는 투표하지 않음', cat:'세션을 다시 고르세요', bad:'요청 형식 오류', busy:'사람이 몰림. 잠시 후 다시 시도'};
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const store = {
@@ -288,6 +290,8 @@ const store = {
   set(k,v){ try { localStorage.setItem('ricra26-'+k, v); } catch (e) {} }
 };
 const range = c => `${c.c[0][0]} – ${c.c[c.c.length-1][0]}`;
+/* 발표자는 본인 발표 세션 전체에 투표하지 않음: 같은 세션 발표자끼리는 경쟁자이고, 그 시간엔 자기 포스터 앞에 있음 (사용자 결정, 2026-12-16) */
+const own = (c, n = me) => c.c.some(x => x[1] === n);
 
 let me = store.get('me'), done = {}, cur = '', pick = '', open = true, ready = !!API, busy = false, step = 1, timer = null;
 const loadDone = () => { try { done = JSON.parse(store.get('done-' + me) || '{}') || {}; } catch (e) { done = {}; } };
@@ -302,9 +306,11 @@ loadDone();
 
 /* step 2: 세션 목록 */
 function renderSessions() {
-  const n = CATS.filter(c => done[c.k]).length;
-  $('#prog').textContent = `${n} / ${CATS.length} 세션 투표함`;
+  const mine = CATS.filter(c => !own(c)), n = mine.filter(c => done[c.k]).length;
+  $('#prog').textContent = `${n} / ${mine.length} 세션 투표함`;
   $('#sess').innerHTML = CATS.map(c => {
+    if (own(c)) return `<button type="button" class="ses own" disabled>
+      <span><span class="sl">Session ${c.no} · Best Poster</span><span class="st">${esc(c.title)}</span><span class="sm">Posters ${range(c)} · ${c.c.length}명</span></span><span class="sv">본인 발표 세션<small>투표하지 않음</small></span></button>`;
     const d = done[c.k];
     const sv = d ? `<span class="sv ok">제출함 · ${esc(d)} ${esc(NAME[d] || '')}<small>다시 고르기 →</small></span>`
                  : `<span class="sv">투표하기 →</span>`;
@@ -322,9 +328,8 @@ function renderBallot() {
   <section class="card poster">
    <header><span class="aw">Best Poster · Session ${c.no}</span><h3>${esc(c.title)}</h3></header>
    <div class="opts">${c.c.map(([no,nm,tt]) => {
-     const self = nm === me;
-     return `<label class="opt"><input type="radio" name="pick" value="${no}"${pick===no?' checked':''}${self||!open?' disabled':''}>
-      <span class="no">${no}</span><span class="nm">${esc(nm)}${self?'<small>본인</small>':''}</span><span class="tt">${esc(tt)}</span></label>`;
+     return `<label class="opt"><input type="radio" name="pick" value="${no}"${pick===no?' checked':''}${!open?' disabled':''}>
+      <span class="no">${no}</span><span class="nm">${esc(nm)}</span><span class="tt">${esc(tt)}</span></label>`;
    }).join('')}</div>
   </section>`;
   update();
@@ -353,7 +358,7 @@ function update(keepMsg) {
   $('#codeLbl').textContent = adm ? '관리자 코드' : '참가 코드';
   $('#next').textContent = adm ? '관리자 화면 →' : '다음 →';
   $('#next').disabled = busy || !me || !code || (!open && !adm);
-  $('#submit').disabled = busy || !ready || !open || !me || adm || !code || !pick || NAME[pick] === me;
+  $('#submit').disabled = busy || !ready || !open || !me || adm || !code || !pick || !BY[cur] || own(BY[cur]);
   if (keepMsg) return;
   const m1 = $('#msg1'); m1.className = 'msg';
   m1.textContent = !me ? '먼저 내 이름을 고르세요' : !code ? (adm ? '관리자 코드를 넣으세요' : '참가 코드를 넣으세요') : (!open && !adm) ? '투표가 마감됨' : '';
@@ -402,14 +407,14 @@ $('#next').addEventListener('click', async () => {
         if (r && r.error === 'closed') { open = false; showOpen(); }
         say1(ERR[r && r.error] || '확인하지 못함', 'err'); return;
       }
-      if (me !== ADMIN && r.votes && typeof r.votes === 'object') { done = {}; CATS.forEach(c => { if (r.votes[c.k]) done[c.k] = r.votes[c.k]; }); saveDone(); }
+      if (me !== ADMIN && r.votes && typeof r.votes === 'object') { done = {}; CATS.forEach(c => { if (r.votes[c.k] && !own(c)) done[c.k] = r.votes[c.k]; }); saveDone(); }
     } catch (err) { busy = false; say1('서버에 연결하지 못함. 잠시 후 다시 시도', 'err'); return; }
   }
   setStep(me === ADMIN ? 'A' : 2);
 });
 $('#sess').addEventListener('click', e => {
-  const b = e.target.closest('.ses'); if (!b) return;
-  cur = b.dataset.k; pick = done[cur] && NAME[done[cur]] !== me ? done[cur] : '';
+  const b = e.target.closest('.ses'); if (!b || b.disabled || !BY[b.dataset.k]) return;
+  cur = b.dataset.k; pick = done[cur] || '';
   setStep(3);
 });
 $('#ballot').addEventListener('change', e => { if (e.target.name === 'pick') { pick = e.target.value; update(); } });
@@ -418,7 +423,7 @@ $('#prev').addEventListener('click', () => setStep(2));
 
 $('#submit').addEventListener('click', async () => {
   if (!pick) { say(ERR.pick, 'err'); return; }
-  if (NAME[pick] === me) { say(ERR.self, 'err'); return; }
+  if (own(BY[cur])) { say(ERR.own, 'err'); return; }
   busy = true; say('저장 중…');
   try {
     const r = await call({action:'vote', me, code: codeEl.value.trim(), cat: cur, pick});
@@ -453,8 +458,8 @@ function renderWins(counts) {
   $('#rv').hidden = open || !counts;
   $('#wins').innerHTML = CATS.map(c => {
     /* 결과(누가 몇 표)는 보여주지 않고 투표율만. 1위는 '수상자 발표' 화면에서 공개 */
-    const {tot} = topOf(c, counts), pct = Math.min(100, Math.round(tot / roster.length * 100));
-    return `<section class="win"><div class="wh"><span class="sl">Session ${c.no} · Best Poster</span><span class="wc" title="투표 인원 / 전체 인원">${tot}/${roster.length}</span></div>`
+    const {tot} = topOf(c, counts), cap = roster.filter(n => !own(c, n)).length, pct = Math.min(100, Math.round(tot / cap * 100));   /* 그 세션 발표자는 빼고 셈 */
+    return `<section class="win"><div class="wh"><span class="sl">Session ${c.no} · Best Poster</span><span class="wc" title="투표 인원 / 투표할 수 있는 인원">${tot}/${cap}</span></div>`
       + `<p class="wst">${esc(c.title)}</p><div class="tr"><div class="tb" role="img" aria-label="투표율 ${pct}%"><i style="width:${pct}%"></i></div><span class="tp">${pct}%</span></div></section>`;
   }).join('');
 }
