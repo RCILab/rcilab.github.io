@@ -52,6 +52,10 @@ time{font-variant-numeric:tabular-nums lining-nums}
 .btn.ghost{color:var(--navy900);background:#fff}
 .btn:hover{background:var(--hl);border-color:var(--hl);color:#fff}
 .btn span{font-weight:400}
+.acts .vote{margin-left:auto}                    /* 시상 투표는 오른쪽 끝 */
+.btn.off{color:#7d8794;border-style:dashed;border-color:#b9c3d0;cursor:default}
+.btn.off:hover{background:#fff;color:#7d8794;border-color:#b9c3d0}
+.btn em{font-style:normal;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--hl)}
 
 /* at a glance: same colours as the program blocks below; scrolls sideways on narrow screens */
 .glance{padding-top:clamp(36px,4.6vw,52px)}
@@ -139,6 +143,9 @@ time{font-variant-numeric:tabular-nums lining-nums}
  .r>time,.sh>time,.ps>time{font-size:15px}
  .tk>time{font-size:14px}
  .tk .ti{font-size:15.5px}
+ .acts{flex-direction:column}                    /* 휴대폰: 세 버튼을 한 줄씩 */
+ .acts .btn{justify-content:space-between}
+ .acts .vote{margin-left:0}
 }
 </style>
 </head>
@@ -156,7 +163,12 @@ time{font-variant-numeric:tabular-nums lining-nums}
 <div class="wrap">
  <div class="dateline"><span class="d">2026년 12월 30일 (수)</span><span class="sep"></span><span class="p">12:00 – 18:00</span><span class="sep"></span><span class="loc">경희대학교 공대 265호 세미나실</span></div>
  <div class="sub">
-  <nav class="acts" aria-label="바로가기"><a class="btn" href="/ricra2026/vote/">시상 투표 <span>→</span></a><a class="btn ghost" href="/ricra2026/RICRA2026_program.pdf">A4 프로그램 PDF <span>↓</span></a></nav>
+  <nav class="acts" aria-label="바로가기">
+   <a class="btn ghost" href="/ricra2026/RICRA2026_program.pdf">프로그램 요약 PDF <span>↓</span></a>
+   <!-- 포스터 모음 PDF: 파일이 오면 이 span을 <a class="btn ghost" href="/ricra2026/RICRA2026_posters.pdf">포스터 모음 PDF <span>↓</span></a> 로 바꿈 -->
+   <span class="btn ghost off" aria-disabled="true">포스터 모음 PDF <em>준비 중</em></span>
+   <a class="btn vote" href="/ricra2026/vote/">시상 투표 <span>→</span></a>
+  </nav>
  </div>
 </div>
 
