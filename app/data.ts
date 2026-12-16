@@ -164,6 +164,13 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Publication",
+    title: "Our GRAFT paper by Daum Park has been accepted to IEEE Transactions on Automation Science and Engineering.",
+    detail: "Daum Park, Sanghyun Kim†, “Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators,” IEEE Transactions on Automation Science and Engineering, 2026.",
+    href: "https://rcilab.khu.ac.kr/graft/",
+  },
+  {
+    date: "2026.12",
     category: "Lab",
     title: "Jihwan Lee, Yoonhyuck Jung (integrated M.S./Ph.D.), Jiyong Park, MinSeo Kim, and Dahan Lee (M.S.) will join RCI Lab in Spring 2027.",
   },
@@ -180,13 +187,6 @@ export const newsItems: NewsItem[] = [
     title: "Our PR-MPPI paper by Seulchan Lee has been accepted to IEEE Robotics and Automation Letters.",
     detail: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†, “Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators,” IEEE Robotics and Automation Letters, 2026.",
     href: "https://rcilab.khu.ac.kr/prmppi/",
-  },
-  {
-    date: "2026.11",
-    category: "Publication",
-    title: "Our GRAFT paper by Daum Park has been conditionally accepted to IEEE Transactions on Automation Science and Engineering.",
-    detail: "Daum Park, Sanghyun Kim†, “Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators,” IEEE Transactions on Automation Science and Engineering, 2026.",
-    href: "https://rcilab.khu.ac.kr/graft/",
   },
   {
     date: "2026.11",
@@ -741,7 +741,7 @@ export const publications: Publication[] = [
     venue: "IEEE Transactions on Automation Science and Engineering",
     title: "Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators",
     authors: "Daum Park, Sanghyun Kim†",
-    note: "Conditionally Accepted",
+    note: "Accepted",
     jcr: "10.8%",
     links: [{ label: "Project", href: "https://rcilab.khu.ac.kr/graft/" }],
   },
