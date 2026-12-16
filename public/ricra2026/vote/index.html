@@ -381,7 +381,7 @@ function askFirst(text, yes) {   /* 페이지 안 확인 상자: 앱 내 브라�
   });
 }
 function setChip(text, closed) { const c = $('#chip'); c.classList.toggle('closed', !!closed); c.querySelector('span').textContent = text; }
-function showOpen() { setChip(!ready ? '투표 준비 중' : open ? '투표 진행 중 · 16:50 시상 직전 마감' : '투표 마감됨', !ready || !open); }
+function showOpen() { setChip(!ready ? '투표 준비 중' : open ? '투표 진행 중 · 17:00 시상 직전 마감' : '투표 마감됨', !ready || !open); }
 
 async function call(body) {
   const res = await fetch(API, body ? {method:'POST', body:JSON.stringify(body)} : {});

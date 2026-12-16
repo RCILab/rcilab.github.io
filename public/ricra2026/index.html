@@ -70,6 +70,7 @@ time{font-variant-numeric:tabular-nums lining-nums}
 .k-post{background:var(--sand)}
 .k-brk{background:#f2f5f9}
 .k-open,.k-close{background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.bar .k-inv{background:var(--navy900);color:#fff;font-size:12px;padding:0}
 .ticks{position:relative;height:22px;margin-top:8px;font-size:13px;font-weight:700;color:var(--navy900);font-variant-numeric:tabular-nums}
 .ticks>span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .ticks>span:first-child{transform:none}
@@ -107,6 +108,9 @@ time{font-variant-numeric:tabular-nums lining-nums}
 .ps h4{margin:0;font-size:17px;line-height:1.35;font-weight:900;color:var(--navy900)}
 .ps p{margin:3px 0 0;font-size:14.5px;color:#6b5a3e}
 .ps>time{font-size:17px}
+.row.inv{background:var(--navy900);border:0;margin:14px 0}   /* 특별 초청 강의: 남색 바탕 + 금색 라벨 (시안 A) */
+.row.inv>time,.row.inv h3{color:#fff}
+.row.inv .lb{color:#e8cf96}
 .row.dinner{background:var(--navy900);border:0;margin-top:14px;padding-block:16px}
 .row.dinner>time,.row.dinner h3{color:#fff}
 .row.dinner p{color:var(--mist)}
@@ -200,7 +204,7 @@ time{font-variant-numeric:tabular-nums lining-nums}
     <h3>포스터 세션</h3>
     <ul>
      <li>세션 1–3 발표자 1인당 A0 한 장, ICRA 형식.</li>
-     <li>시상: 세션별 Best Poster 현장 투표. 본인 발표 세션 제외, 16:50 시상 직전 마감. <a href="/ricra2026/vote/">투표 페이지</a></li>
+     <li>시상: 세션별 Best Poster 현장 투표. 본인 발표 세션 제외, 17:00 시상 직전 마감. <a href="/ricra2026/vote/">투표 페이지</a></li>
     </ul>
    </div>
    <div class="dates">
@@ -260,6 +264,8 @@ const T = [
  ['이주찬','Fractional derivative를 이용한 고분자 물체 누름힘 모델링 기반 MPC','세션 3']
 ];
 const TALK = 4, BLOCK = 25, TUT = 10, POST = 40, BRK = 10;
+const BRK_LAST = 5;                                 /* 시상 및 폐회 앞 휴식은 5분: 시상 17:00 시작 (사용자 요청 2026-12-16) */
+const INV = 15, INV_AFTER = 1;                     /* 특별 초청 강의 15분: 세션 2 뒤 휴식 다음, 세션 3 앞 (사용자 요청 2026-12-16) */
 const DAY_END = 18*60;
 
 const segs = [];
@@ -271,7 +277,8 @@ add({k:'brk',m:BRK,t:'휴식'});
 S.forEach((s,i)=>{
  add({k:'talk',m:BLOCK,s:i});
  add({k:'post',m:POST,s:i});
- add({k:'brk',m:BRK,t:'휴식'});
+ add({k:'brk',m:i===S.length-1?BRK_LAST:BRK,t:'휴식'});
+ if(i===INV_AFTER) add({k:'inv',m:INV,t:'특별 초청 강의'});
 });
 add({k:'close',m:10,t:'시상 및 폐회',d:'Best Poster 시상(현장 투표) · 총평과 2027년 계획 — 김상현 교수'});
 add({k:'etc',m:10,t:'단체 사진',d:'전원 참석'});
@@ -291,7 +298,7 @@ segs.filter(g=>g.k!=='pre').forEach(g=>{
 });
 const T0 = day[0].a, TOT = DAY_END - T0;
 const pct = m => (m/TOT*100).toFixed(3)+'%';
-const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',close:'시상 및 폐회'};
+const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',close:'시상 및 폐회',inv:'초청'};
 document.getElementById('bar').innerHTML = day.map(g=>`<div class="k-${g.k==='tut'?'talk':g.k}" style="width:${pct(g.m)}" title="${hm(g.a)}–${hm(g.b)}">${inner[g.k]||''}</div>`).join('');
 const groups = [];
 day.forEach(g=>{
@@ -328,6 +335,7 @@ segs.forEach(g=>{
  }
  if(g.k==='post') return;
  if(g.k==='brk'){ html+=`<div class="r row brk"><time>${hm(g.a)}</time><span>Break</span></div>`; return; }
+ if(g.k==='inv'){ html+=`<div class="r row inv"><time>${hm(g.a)}</time><div><span class="lb">Special Session <em>· ${g.b-g.a}분</em></span><h3>${esc(g.t)}</h3></div></div>`; return; }
  html+=`<div class="r row${g.k==='pre'?' pre':''}"><time>${hm(g.a)}</time><div><h3>${esc(g.t)}</h3>${g.d?`<p>${esc(g.d)}</p>`:''}</div></div>`;
 });
 html+=`<div class="r row dinner"><time>${hm(DAY_END)}</time><div><h3>저녁 식사</h3></div></div>`;
