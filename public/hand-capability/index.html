@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
+<meta name="description" content="로봇 손의 형상 대신 물체가 수행할 수 있는 동작과 부하로 작업 적합도를 묻는 학생 연구 프로젝트. RCI Lab, Kyung Hee University.">
+<title>이 작업에는 어떤 로봇 손이 맞을까? · RCI Lab</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23102c40'/%3E%3Ccircle cx='16' cy='18' r='7' fill='none' stroke='%23fbfaf7' stroke-width='2.5'/%3E%3Cpath d='M6 8 L12 15 M26 8 L20 15' stroke='%23fbfaf7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#102c40; --muted:#425d6b; --sea:#00675f; --sea-deep:#004c46; --teal:#2f9e8f;
+  --amber:#a23e20; --amber-tint:#f6e1d7; --sea-tint:#e2eeea; --paper:#fbfaf7; --panel:#f2f5f2;
+  --rule:#d5e0e3; --rule-strong:#9db3bb; --cyl:#e7eeea;
+  --sans:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:ui-monospace,"SFMono-Regular","Cascadia Mono","Segoe UI Mono",Consolas,"D2Coding",monospace;
+  --math:"Cambria Math","STIX Two Math","Latin Modern Math","Times New Roman",serif;
+  --measure:40rem;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.78;
+  word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+p{margin:0 0 1em;max-width:var(--measure);text-wrap:pretty}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.015em;line-height:1.28}
+a{color:var(--sea);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--sea-deep);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--sea-deep);outline-offset:3px;border-radius:2px}
+b,strong{font-weight:700}
+sub,sup{font-size:.72em;line-height:0}
+.m,var{font-family:var(--math);font-style:italic;font-size:1.06em}
+.up{font-family:var(--math);font-style:normal;font-size:1.06em}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-4rem;background:var(--ink);color:var(--paper);padding:.6rem 1rem;z-index:50;border-radius:3px}
+.skip:focus{top:1rem}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+/* header */
+.site-head{border-bottom:1px solid var(--rule);background:var(--paper)}
+.head-inner{max-width:1200px;margin:0 auto;padding:.35rem clamp(20px,5vw,56px);display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.brand{color:var(--ink);text-decoration:none;font-weight:800;letter-spacing:.01em;white-space:nowrap;font-size:1rem;padding:.4rem 0}
+.brand span{font-weight:500;color:var(--muted);margin-left:.55em}
+.nav{flex:1 1 auto;min-width:0}
+.nav ul{display:flex;gap:.15rem;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav a{display:block;padding:.45rem .62rem;color:var(--muted);text-decoration:none;font-size:1rem;white-space:nowrap;border-radius:2px}
+.nav a:hover{color:var(--ink);background:var(--sea-tint)}
+.nav a[aria-current="location"]{color:var(--ink);box-shadow:inset 0 -2px 0 var(--sea)}
+@media (min-width:900px){.site-head{position:sticky;top:0;z-index:20;background:rgba(251,250,247,.95)}.nav ul{justify-content:flex-end}}
+@media (max-width:899px){.nav{flex-basis:100%}.nav ul{margin:0 -.6rem}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:start;padding:clamp(40px,7vw,92px) 0 clamp(48px,6vw,80px)}
+@media (max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kicker{font-family:var(--mono);font-size:.875rem;letter-spacing:.08em;color:var(--sea);margin:0}
+h1{font-size:clamp(2.3rem,5.2vw,4.3rem);font-weight:800;line-height:1.16;letter-spacing:-.035em;margin:.45em 0 .55em}
+.lede{font-size:clamp(1.125rem,1.55vw,1.28rem);line-height:1.75;max-width:34rem}
+.state{margin:2rem 0 0;padding:0;border-top:1px solid var(--ink);max-width:36rem}
+.state>div{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+.state dt{margin:0}.state dd{margin:0}
+@media (max-width:520px){.state>div{grid-template-columns:minmax(0,1fr);gap:.35rem}}
+.files{list-style:none;margin:1.6rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.6rem 2.2rem}
+.files a{font-weight:700;font-size:1.0625rem}
+.files .fn{font-family:var(--mono);font-weight:500;font-size:.9375rem;margin-left:.4em}
+.files .meta{display:block;color:var(--muted);font-size:1rem}
+.hero-fig{margin:0}
+.hero-fig>svg{display:block;width:100%;height:auto}
+.hand-svg{max-width:440px;margin:0 auto}
+.mini-svg{max-width:460px;margin:.4rem auto 0;border-top:1px solid var(--rule);padding-top:.4rem}
+@media (max-width:560px){.mini-svg{display:none}}
+.hero-fig figcaption{margin-top:1rem}
+
+/* chips */
+.chip{display:inline-flex;align-items:center;gap:.45em;font-size:.875rem;font-weight:650;padding:.12em .55em;border-radius:3px;border:1px solid;line-height:1.5;white-space:nowrap}
+.chip::before{content:"";width:.55em;height:.55em;background:currentColor;border-radius:1px;flex:none}
+.chip.done{background:var(--sea-tint);border-color:#b6d4cc;color:var(--sea-deep)}
+.chip.plan{border-color:var(--amber);color:var(--amber)}
+.chip.plan::before{background:transparent;border:1.5px solid currentColor;border-radius:50%}
+.chip.model{border-color:var(--rule-strong);color:var(--muted);border-style:dashed}
+.chip.model::before{background:transparent;border:1.5px dashed currentColor}
+
+/* sections */
+.sec{border-top:1px solid var(--rule);padding:clamp(56px,8vw,104px) 0;display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem;scroll-margin-top:72px}
+@media (min-width:1000px){.sec{grid-template-columns:190px minmax(0,1fr);column-gap:64px}.sec-head{position:sticky;top:88px;align-self:start}}
+.sec-num{display:block;font-size:clamp(2.5rem,4vw,3.4rem);font-weight:300;line-height:1;color:var(--sea);letter-spacing:-.02em}
+.sec-tag{display:block;font-family:var(--mono);font-size:.8125rem;letter-spacing:.14em;color:var(--muted);margin:.7rem 0 .9rem}
+.sec-body{min-width:0}
+h2{font-size:clamp(1.65rem,3vw,2.4rem);font-weight:800;margin:0 0 .75em;max-width:22em}
+h3{font-size:1.24rem;font-weight:750;margin:2.6em 0 .65em;max-width:30em}
+h3 .h3n{font-family:var(--mono);font-size:.8em;font-weight:500;color:var(--sea);margin-right:.6em;letter-spacing:.04em}
+.lead{font-size:1.15rem}
+.claim{border-left:3px solid var(--sea);padding:.15rem 0 .15rem 1.25rem;margin:2rem 0;max-width:var(--measure)}
+.claim .lab{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;font-weight:750;margin-bottom:.4rem}
+.claim p{margin:0}
+.caution{border-left:3px solid var(--amber);padding:.1rem 0 .1rem 1.15rem;margin:1.6rem 0;max-width:var(--measure)}
+.caution b{color:var(--amber)}
+.aside-note{color:var(--muted);font-size:1rem;max-width:var(--measure)}
+figure{margin:2.2rem 0}
+figcaption{font-size:1rem;color:var(--muted);line-height:1.65;max-width:var(--measure);margin-top:.8rem}
+figcaption b{color:var(--ink)}
+.fig-no{font-family:var(--mono);font-size:.875rem;color:var(--ink);letter-spacing:.04em;margin-right:.5em}
+.eq{font-family:var(--math);font-size:1.18rem;margin:1.1rem 0;padding:.5rem 0 .5rem 1.25rem;border-left:1px solid var(--rule-strong);overflow-x:auto;white-space:nowrap;max-width:var(--measure)}
+.eq .note{font-family:var(--sans);font-size:.9375rem;color:var(--muted);margin-left:.8rem;white-space:normal}
+.key{display:inline-block;vertical-align:middle;margin:0 .3em 0 .1em}
+ul.plain,ol.plain{padding-left:1.2rem;max-width:var(--measure)}
+ul.plain li,ol.plain li{margin:.35rem 0}
+
+/* triptych */
+.trip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin:2.2rem 0;max-width:56rem}
+.trip figure{margin:0;border-top:2px solid var(--ink);padding-top:.9rem}
+.trip svg{display:block;width:100%;max-width:230px;height:auto}
+.trip h3{margin:.6rem 0 .2rem;font-size:1.12rem}
+.trip p{font-size:1rem;margin:0;color:var(--muted)}
+.trip .unit{font-family:var(--mono);font-size:.9375rem;color:var(--ink)}
+@media (max-width:760px){.trip{grid-template-columns:minmax(0,1fr)}.trip figure{display:grid;grid-template-columns:120px minmax(0,1fr);gap:1rem;align-items:start}.trip h3{margin-top:0}}
+
+/* score table */
+.tbl-wrap{position:relative;overflow-x:auto;margin:1.6rem 0 .6rem;max-width:58rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.scores{min-width:620px;font-size:1rem}
+.scores th,.scores td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--rule)}
+.scores thead th{font-weight:700;vertical-align:bottom;border-bottom:1.5px solid var(--ink)}
+.scores thead .grp th{font-family:var(--mono);font-weight:500;font-size:.8125rem;letter-spacing:.12em;color:var(--muted);text-align:center;border-bottom:1px solid var(--rule-strong);padding-bottom:.25rem}
+.scores thead .grp th.first{text-align:left}
+.scores th[scope=row]{text-align:left;font-weight:650;white-space:nowrap}
+.scores td{color:var(--ink)}
+.scores td.max{font-weight:800;box-shadow:inset 0 -3px 0 var(--sea)}
+.scores .sortb{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:.15rem .1rem;cursor:pointer;width:100%;text-align:right;border-radius:2px}
+.scores .sortb.left{text-align:left}
+.scores .sortb:hover{color:var(--sea-deep)}
+.scores th[aria-sort=descending] .sortb{color:var(--sea-deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.mk{display:inline-block;width:10px;height:10px;margin-right:.5em;vertical-align:.05em;visibility:hidden}
+tr.sel-a .mk{visibility:visible;background:var(--ink);border-radius:50%}
+tr.sel-b .mk{visibility:visible;background:var(--teal);border-radius:1px}
+tr.sel-a.sel-b .mk{background:linear-gradient(90deg,var(--ink) 50%,var(--teal) 50%)}
+.tbl-note{font-size:1rem;color:var(--muted);max-width:var(--measure)}
+
+/* compare */
+.cmp{margin:2.4rem 0 0;max-width:56rem}
+.cmp-controls{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:end;margin:1rem 0 1.2rem}
+.cmp-controls label{display:grid;gap:.3rem;font-weight:650}
+.cmp-controls .lk{display:inline-flex;align-items:center;gap:.45rem}
+.dot-a,.dot-b{display:inline-block;width:12px;height:12px;flex:none}
+.dot-a{background:var(--ink);border-radius:50%}
+.dot-b{background:var(--teal);border-radius:1px}
+select{font:inherit;font-size:1rem;padding:.45rem .6rem;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);min-width:11rem;min-height:44px}
+.db-grp{font-family:var(--mono);font-size:.8125rem;letter-spacing:.12em;color:var(--muted);margin:1.1rem 0 .1rem}
+.db-row{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 12.5rem;align-items:center;gap:1rem;min-height:46px;border-bottom:1px solid var(--rule)}
+.db-task{font-weight:650}
+.db-track{position:relative;margin:0 8px;height:30px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--rule)}
+.db-seg{position:absolute;top:50%;height:2px;background:var(--rule-strong);transform:translateY(-50%)}
+.db-a,.db-b{position:absolute;top:50%;width:12px;height:12px;transform:translate(-50%,-50%);box-shadow:0 0 0 2px var(--paper)}
+.db-a{background:var(--ink);border-radius:50%;z-index:2}
+.db-b{background:var(--teal);border-radius:1px;z-index:1}
+.db-vals{display:flex;justify-content:flex-end;gap:.75rem;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:1rem}
+.db-vals .d{min-width:4.2em;text-align:right;font-weight:700}
+.db-scale{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 12.5rem;gap:1rem}
+.db-ticks{position:relative;margin:0 8px;height:1.6rem;font-size:.875rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.db-ticks span{position:absolute;top:.2rem;transform:translateX(-50%)}
+.db-ticks span:first-child{transform:none}.db-ticks span:last-child{transform:translateX(-100%)}
+.db-head{font-size:.875rem;color:var(--muted);text-align:right}
+@media (max-width:680px){
+  .db-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"task vals" "track track";gap:.2rem .8rem;padding:.4rem 0}
+  .db-task{grid-area:task}.db-vals{grid-area:vals}.db-track{grid-area:track}
+  .db-scale{grid-template-columns:minmax(0,1fr)}.db-scale .sp{display:none}.db-head{display:none}
+}
+#cmpSummary{margin-top:1rem}
+
+/* w-chart & small charts */
+.chart-svg{display:block;width:100%;height:auto}
+.wfig svg{max-width:560px}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:1rem;margin:.6rem 0 0;padding:0;list-style:none;color:var(--ink)}
+.legend li{display:inline-flex;align-items:center;gap:.5rem}
+.sw-line{display:inline-block;width:22px;height:0;border-top:2.5px solid}
+.sw-dash{display:inline-block;width:22px;height:0;border-top:2.5px dashed}
+
+/* tensor */
+.tensors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px);max-width:56rem;margin:2.2rem 0}
+.tensors figure{margin:0}
+.tensors svg{display:block;width:100%;max-width:380px;height:auto}
+.tensors .t-head{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;font-weight:750;border-top:2px solid var(--ink);padding-top:.7rem;margin-bottom:.4rem}
+@media (max-width:720px){.tensors{grid-template-columns:minmax(0,1fr)}}
+
+/* lab (interactive) */
+.labx{margin:2.2rem 0 1rem;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:1.4rem 0 1.6rem;max-width:64rem}
+.lab-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.5rem;align-items:baseline;margin-bottom:1rem}
+.lab-top .ttl{font-weight:750;font-size:1.08rem}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:2rem 2.4rem;align-items:start}
+@media (max-width:900px){.lab-grid{grid-template-columns:minmax(0,1fr)}}
+.ctl{margin:0 0 1.05rem}
+.ctl-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.ctl label{font-weight:650}
+.ctl output{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:1rem;font-weight:600}
+.ctl .hint{font-size:1rem;color:var(--muted);margin:.1rem 0 0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;background:transparent;margin:.15rem 0 0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--rule-strong);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink);margin-top:-9px}
+input[type=range]::-moz-range-track{height:4px;background:var(--rule-strong);border-radius:2px}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1.2rem}
+.tb{font:inherit;font-size:1rem;padding:.45rem .85rem;min-height:44px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);border-radius:3px;cursor:pointer}
+.tb:hover{background:var(--sea-tint)}
+.ro{font-size:1rem;margin:.4rem 0 0}
+.ro th,.ro td{padding:.45rem .4rem;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.ro thead th{font-size:.9375rem;color:var(--muted);font-weight:650;border-bottom:1.5px solid var(--ink)}
+.ro th[scope=row]{text-align:left;white-space:nowrap}
+.ro .neg{color:var(--amber);font-weight:750}
+.ro .pos{color:var(--sea-deep);font-weight:750}
+.ro .zero{font-weight:750}
+.live{margin:1rem 0 0;padding:.75rem 0 0;border-top:1px solid var(--rule);font-size:1.02rem}
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:1.6rem}
+.contacts figure{margin:0}
+.contacts svg{display:block;width:100%;height:auto;max-width:330px}
+.contacts figcaption{font-size:1rem;margin-top:.3rem}
+@media (max-width:560px){.contacts{grid-template-columns:minmax(0,1fr)}}
+details{max-width:var(--measure);margin:1.4rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.7rem 0}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:.6rem}
+
+/* concepts */
+.idea{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.86fr);gap:1.4rem 2.6rem;align-items:start;margin:2.4rem 0 0;padding-top:2rem;border-top:1px solid var(--rule);max-width:64rem}
+.idea:first-of-type{border-top:0;padding-top:0}
+.idea h3{margin-top:0}
+.idea figure{margin:0}
+.idea svg{display:block;width:100%;max-width:400px;height:auto}
+@media (max-width:860px){.idea{grid-template-columns:minmax(0,1fr)}}
+
+/* checks */
+.dv{max-width:56rem;margin:1.6rem 0 1rem}
+.dv-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:.6rem 1.6rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--rule)}
+.dv-label b{display:block}
+.dv-label span{display:block;color:var(--muted);font-size:1rem}
+.dv-track{position:relative;height:58px;overflow:hidden}
+.dv-zero{position:absolute;left:25%;top:28px;bottom:0;width:1.5px;background:var(--ink)}
+.dv-bar{position:absolute;top:36px;height:14px}
+.dv-bar.pos{background:var(--sea);border-radius:0 4px 4px 0}
+.dv-bar.neg{background:var(--amber);border-radius:4px 0 0 4px}
+.dv-val{position:absolute;top:0;line-height:1.6;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dv-val.end{transform:translateX(-100%)}
+.dv-axis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:1.6rem}
+.dv-ticks{position:relative;height:1.6rem;font-size:.875rem;color:var(--muted)}
+.dv-ticks span{position:absolute;top:.25rem;transform:translateX(-50%);font-variant-numeric:tabular-nums}
+@media (max-width:700px){.dv-row,.dv-axis{grid-template-columns:minmax(0,1fr)}.dv-axis .sp{display:none}}
+.chk{margin:2.4rem 0 0;max-width:var(--measure)}
+.chk-table{max-width:44rem;font-size:1rem;margin:1rem 0}
+.chk-table th,.chk-table td{padding:.5rem .5rem;border-bottom:1px solid var(--rule);text-align:right}
+.chk-table thead th{border-bottom:1.5px solid var(--ink);font-size:.9375rem}
+.chk-table th[scope=row]{text-align:left;font-weight:650}
+.chk-table tr.hl td,.chk-table tr.hl th{font-weight:800}
+.mae{max-width:44rem;margin:1.2rem 0}
+.mae-row{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem;align-items:center;min-height:42px;border-bottom:1px solid var(--rule)}
+.mae-track{position:relative;height:26px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:25% 100%}
+.mae-bar{position:absolute;left:0;top:50%;height:14px;transform:translateY(-50%);background:var(--rule-strong);border-radius:0 4px 4px 0}
+.mae-row.best .mae-bar{background:var(--ink)}
+.mae-val{position:absolute;top:50%;transform:translateY(-50%);font-weight:750;font-variant-numeric:tabular-nums;padding-left:.5rem}
+.mae-ticks{display:grid;grid-template-columns:12rem minmax(0,1fr);gap:1rem}
+@media (max-width:560px){.mae-row,.mae-ticks{grid-template-columns:minmax(0,1fr);gap:.15rem}.mae-ticks .sp{display:none}.mae-row{padding:.4rem 0}}
+
+/* plan */
+.steps{list-style:none;margin:2rem 0 0;padding:0;max-width:60rem}
+.step{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:1.4rem;padding:2.1rem 0;border-top:1px solid var(--rule)}
+.step:first-child{border-top:2px solid var(--ink)}
+.step-n{font-size:2.7rem;font-weight:300;line-height:1;color:var(--sea)}
+.step h3{margin:0 0 .4rem}
+.step .when{margin:0 0 .9rem}
+.kv{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.55rem 1.2rem;margin:1rem 0 0;max-width:46rem}
+.kv dt{font-weight:700;color:var(--muted)}
+.kv dd{margin:0}
+@media (max-width:640px){.step{grid-template-columns:minmax(0,1fr);gap:.6rem}.kv{grid-template-columns:minmax(0,1fr);gap:.1rem}.kv dd{margin-bottom:.6rem}}
+.tests{max-width:46rem;font-size:1rem;margin:1rem 0}
+.tests th,.tests td{text-align:left;padding:.5rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.tests thead th{border-bottom:1.5px solid var(--ink);font-size:.9375rem}
+.runs{display:grid;grid-template-columns:6.6rem repeat(3,minmax(0,1fr));gap:.35rem 1rem;align-items:center;max-width:44rem;margin:1.4rem 0 .4rem}
+.runs .rh{font-size:.9375rem;font-weight:700;border-bottom:1.5px solid var(--ink);padding-bottom:.25rem}
+.runs .hn{font-weight:650}
+.runs svg{display:block;width:100%;max-width:150px;height:auto}
+.verdict{border-left:3px solid var(--amber);padding:.2rem 0 .2rem 1.25rem;margin:2.4rem 0 0;max-width:var(--measure)}
+.verdict .lab{font-weight:800;margin-bottom:.35rem}
+.first{margin:2.6rem 0 0;max-width:46rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:1.2rem 0}
+.first dl{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.7rem 1.2rem;margin:0}
+.first dt{font-weight:800}
+.first dd{margin:0}
+@media (max-width:640px){.first dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.first dd{margin-bottom:.6rem}}
+
+/* materials */
+.dl-list{list-style:none;margin:1.2rem 0 0;padding:0;max-width:52rem}
+.dl-list>li{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.4rem 1.6rem;padding:1.1rem 0;border-bottom:1px solid var(--rule)}
+.dl-list>li:first-child{border-top:2px solid var(--ink)}
+.dl-list a{font-weight:750;font-size:1.06rem}
+.dl-list .fn{display:block;font-family:var(--mono);font-size:.9375rem;color:var(--muted)}
+@media (max-width:640px){.dl-list>li{grid-template-columns:minmax(0,1fr)}}
+.zip-files{list-style:none;padding:0;margin:.4rem 0 0}
+.zip-files li{display:grid;grid-template-columns:10.5rem minmax(0,1fr);gap:.8rem;padding:.25rem 0;font-size:1rem}
+.zip-files code{font-family:var(--mono);font-size:.9375rem}
+@media (max-width:520px){.zip-files li{grid-template-columns:minmax(0,1fr);gap:0;padding:.35rem 0}}
+pre{font-family:var(--mono);font-size:.9375rem;background:var(--panel);padding:.9rem 1rem;overflow-x:auto;border-left:3px solid var(--rule-strong);max-width:40rem;line-height:1.6}
+code{font-family:var(--mono);font-size:.94em}
+.refs{list-style:none;padding:0;margin:1.2rem 0 0;max-width:52rem;counter-reset:r}
+.refs li{counter-increment:r;display:grid;grid-template-columns:2.2rem minmax(0,1fr);padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.refs li::before{content:counter(r,decimal-leading-zero);font-family:var(--mono);font-size:.875rem;color:var(--muted);padding-top:.2rem}
+.refs .why{display:block;color:var(--muted);font-size:1rem}
+
+footer{border-top:1px solid var(--ink);padding:2.2rem 0 3.2rem;margin-top:0;color:var(--muted);font-size:1rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2rem}
+footer strong{color:var(--ink)}
+
+svg text{font-family:var(--sans)}
+svg .mtx{font-family:var(--math);font-style:italic}
+
+@media (forced-colors:active){
+  .db-a,.db-b,.dv-bar,.mae-bar,.mk,.dot-a,.dot-b{forced-color-adjust:none}
+}
+@media print{
+  .site-head,.btns,.skip{display:none}
+  body{background:#fff;font-size:11pt}
+  .sec{padding:28pt 0;break-inside:auto}
+  .sec-head{position:static}
+  a{color:var(--ink)}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<!-- shared SVG definitions -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#102c40"/></marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a23e20"/></marker>
+    <marker id="ah-sea" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00675f"/></marker>
+    <marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#425d6b"/></marker>
+    <symbol id="dots20" viewBox="0 0 110 24">
+      <g fill="none" stroke="#102c40" stroke-width="1.2">
+        <circle cx="5.5" cy="6" r="3.8"/><circle cx="16.5" cy="6" r="3.8"/><circle cx="27.5" cy="6" r="3.8"/><circle cx="38.5" cy="6" r="3.8"/><circle cx="49.5" cy="6" r="3.8"/><circle cx="60.5" cy="6" r="3.8"/><circle cx="71.5" cy="6" r="3.8"/><circle cx="82.5" cy="6" r="3.8"/><circle cx="93.5" cy="6" r="3.8"/><circle cx="104.5" cy="6" r="3.8"/>
+        <circle cx="5.5" cy="18" r="3.8"/><circle cx="16.5" cy="18" r="3.8"/><circle cx="27.5" cy="18" r="3.8"/><circle cx="38.5" cy="18" r="3.8"/><circle cx="49.5" cy="18" r="3.8"/><circle cx="60.5" cy="18" r="3.8"/><circle cx="71.5" cy="18" r="3.8"/><circle cx="82.5" cy="18" r="3.8"/><circle cx="93.5" cy="18" r="3.8"/><circle cx="104.5" cy="18" r="3.8"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="#top">RCI Lab<span>Kyung Hee University</span></a>
+    <nav class="nav" aria-label="페이지 목차">
+      <ul>
+        <li><a href="#question">질문</a></li>
+        <li><a href="#data">공개 표</a></li>
+        <li><a href="#hypothesis">가설</a></li>
+        <li><a href="#counterexample">원통 반례</a></li>
+        <li><a href="#concepts">세 개념</a></li>
+        <li><a href="#checks">검산</a></li>
+        <li><a href="#plan">첫 실험</a></li>
+        <li><a href="#materials">자료</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<div class="wrap" id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="page-title">
+  <div>
+    <p class="kicker">RCI LAB / ROBOTIC HANDS · 학생 연구 프로젝트 · 2026.12</p>
+    <h1 id="page-title">이 작업에는 어떤 로봇 손이 맞을까?</h1>
+    <p class="lede">손가락 수나 관절 수만으로는 답하기 어렵습니다. 이 프로젝트는 질문의 기준을 손의 형상에서 <b>물체가 할 수 있는 일</b>로 옮깁니다. 손에 쥔 물체를 얼마나 옮기고, 얼마나 돌리고, 그동안 어떤 부하를 견디는지를 공통 좌표로 재고, 그 값만으로 처음 보는 손의 작업 적합도를 고를 수 있는지 검증합니다.</p>
+    <dl class="state">
+      <div><dt><span class="chip done">이미 한 일</span></dt><dd>공개 시뮬레이션 표를 다시 계산했고, 설명용 가상 모형으로 이론을 정리했습니다.</dd></div>
+      <div><dt><span class="chip plan">다음 할 일</span></dt><dd>원통 하나로 반례를 확인한 뒤, 네 손 × 세 시험 × 시작 파지 20개 = 240회를 시험합니다. 새 시뮬레이션과 실물 시험은 아직 하지 않았습니다.</dd></div>
+    </dl>
+    <ul class="files" aria-label="내려받기">
+      <li><a href="theory.pdf" download>이론 노트<span class="fn">theory.pdf</span></a><span class="meta">PDF · 7쪽 · 가정과 증명 전체</span></li>
+      <li><a href="replication.zip" download>재현 자료<span class="fn">replication.zip</span></a><span class="meta">Python 3.10+ · NumPy · 인터넷 없이 실행</span></li>
+    </ul>
+  </div>
+
+  <figure class="hero-fig">
+    <svg class="hand-svg" viewBox="0 0 460 500" role="img" aria-labelledby="handT handD">
+      <title id="handT">고정 손목에서 원통을 마주 잡은 두 손가락의 접촉 도해</title>
+      <desc id="handD">위쪽에 고정된 손목 블록에서 세 마디 손가락 두 개가 내려와 세로로 선 원통의 양옆을 한 점씩 누른다. 각 접촉점에는 원통 안쪽으로 열린 마찰원뿔과 그 안에 놓인 접촉력 화살표가 있고, 원통 아래로 총 축방향 부하 F 화살표가 있다.</desc>
+      <!-- fixed support -->
+      <g stroke="#425d6b" stroke-width="1">
+        <line x1="104" y1="30" x2="356" y2="30"/>
+        <path d="M108,30 l9,-10 M120,30 l9,-10 M132,30 l9,-10 M144,30 l9,-10 M156,30 l9,-10 M168,30 l9,-10 M180,30 l9,-10 M192,30 l9,-10 M204,30 l9,-10 M216,30 l9,-10 M228,30 l9,-10 M240,30 l9,-10 M252,30 l9,-10 M264,30 l9,-10 M276,30 l9,-10 M288,30 l9,-10 M300,30 l9,-10 M312,30 l9,-10 M324,30 l9,-10 M336,30 l9,-10 M348,30 l9,-10"/>
+      </g>
+      <rect x="112" y="30" width="236" height="46" rx="3" fill="#102c40"/>
+      <text x="230" y="59" text-anchor="middle" fill="#fbfaf7" font-size="16" font-weight="600">고정 손목</text>
+      <!-- cylinder -->
+      <line x1="230" y1="204" x2="230" y2="414" stroke="#425d6b" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+      <path d="M180,236 L180,404 A50,12 0 0 0 280,404 L280,236" fill="#e7eeea" stroke="#102c40" stroke-width="1.5"/>
+      <g stroke="#425d6b" stroke-opacity=".38" stroke-width="1">
+        <line x1="258" y1="250" x2="258" y2="413"/><line x1="265" y1="250" x2="265" y2="412"/><line x1="271" y1="250" x2="271" y2="410"/><line x1="276" y1="250" x2="276" y2="408"/>
+      </g>
+      <ellipse cx="230" cy="236" rx="50" ry="12" fill="#f4f7f5" stroke="#102c40" stroke-width="1.5"/>
+      <line x1="230" y1="204" x2="230" y2="250" stroke="#425d6b" stroke-width="1" stroke-dasharray="12 4 2 4"/>
+      <!-- friction cones (mu = 0.5) and contact forces -->
+      <polygon points="180,320 221.1,299.4 221.1,340.6" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
+      <polygon points="280,320 238.9,299.4 238.9,340.6" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
+      <line x1="180" y1="320" x2="214" y2="309.8" stroke="#102c40" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+      <line x1="280" y1="320" x2="246" y2="309.8" stroke="#102c40" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+      <!-- fingers: outlines then fills -->
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke="#102c40" stroke-width="28">
+          <polyline points="172,78 172,84 138,164 141,244 166,320"/>
+          <polyline points="288,78 288,84 322,164 319,244 294,320"/>
+        </g>
+        <g stroke="#fbfaf7" stroke-width="25">
+          <polyline points="172,78 172,84 138,164 141,244 166,320"/>
+          <polyline points="288,78 288,84 322,164 319,244 294,320"/>
+        </g>
+        <g stroke="#9db3bb" stroke-width="1" stroke-dasharray="5 4">
+          <polyline points="172,84 138,164 141,244 166,320"/>
+          <polyline points="288,84 322,164 319,244 294,320"/>
+        </g>
+        <path d="M175,309.3 A14,14 0 0 1 175,330.7" stroke="#00675f" stroke-width="4"/>
+        <path d="M285,309.3 A14,14 0 0 0 285,330.7" stroke="#00675f" stroke-width="4"/>
+      </g>
+      <g fill="#fbfaf7" stroke="#102c40" stroke-width="1.5">
+        <circle cx="172" cy="84" r="8.5"/><circle cx="138" cy="164" r="8.5"/><circle cx="141" cy="244" r="8.5"/>
+        <circle cx="288" cy="84" r="8.5"/><circle cx="322" cy="164" r="8.5"/><circle cx="319" cy="244" r="8.5"/>
+      </g>
+      <g fill="#102c40">
+        <circle cx="172" cy="84" r="2.4"/><circle cx="138" cy="164" r="2.4"/><circle cx="141" cy="244" r="2.4"/>
+        <circle cx="288" cy="84" r="2.4"/><circle cx="322" cy="164" r="2.4"/><circle cx="319" cy="244" r="2.4"/>
+      </g>
+      <g fill="#a23e20" stroke="#fbfaf7" stroke-width="2">
+        <circle cx="180" cy="320" r="4.5"/><circle cx="280" cy="320" r="4.5"/>
+      </g>
+      <!-- axial load -->
+      <line x1="230" y1="420" x2="230" y2="474" stroke="#a23e20" stroke-width="2.6" marker-end="url(#ah-amber)"/>
+      <text x="244" y="466" font-size="19" class="mtx" fill="#102c40">F</text>
+      <text x="22" y="330" font-size="15" fill="#425d6b">접촉 1</text>
+      <text x="438" y="330" font-size="15" fill="#425d6b" text-anchor="end">접촉 2</text>
+    </svg>
+    <svg class="mini-svg" viewBox="0 0 460 172" role="img" aria-labelledby="miniT miniD">
+      <title id="miniT">두 구동 설정이 경로를 따라 지탱할 수 있는 총부하</title>
+      <desc id="miniD">μ = 0.5일 때 설정 A는 경로 전체에서 10 N, 설정 B는 양 끝 10 N에서 가운데 4 N까지 내려간다. 요구 부하 6 N 선 아래로 B가 내려가는 s 약 0.304에서 0.696 구간이 강조되어 있다.</desc>
+      <text x="44" y="14" font-size="14" fill="#425d6b">지탱 가능한 총부하 (N), μ = 0.5</text>
+      <line x1="44" y1="140" x2="444" y2="140" stroke="#9db3bb" stroke-width="1"/>
+      <polygon id="miniEx" points="165.6,80 184,87.63 204,94.27 224,98.53 244,100 264,98.53 284,94.27 304,87.63 322.4,80" fill="#a23e20" fill-opacity=".18"/>
+      <line x1="44" y1="40" x2="444" y2="40" stroke="#00675f" stroke-width="2.4"/>
+      <path id="miniB" d="M44,40 L64,41.47 L84,45.73 L104,52.37 L124,60.73 L144,70 L164,79.27 L184,87.63 L204,94.27 L224,98.53 L244,100 L264,98.53 L284,94.27 L304,87.63 L324,79.27 L344,70 L364,60.73 L384,52.37 L404,45.73 L424,41.47 L444,40" fill="none" stroke="#102c40" stroke-width="2.4" stroke-linejoin="round"/>
+      <line x1="44" y1="80" x2="444" y2="80" stroke="#a23e20" stroke-width="1.8" stroke-dasharray="6 4"/>
+      <text x="50" y="33" font-size="14" fill="#102c40">A · 10 N</text>
+      <text x="244" y="119" font-size="14" fill="#102c40" text-anchor="middle">B · 최소 4 N</text>
+      <text x="440" y="73" font-size="14" fill="#102c40" text-anchor="end">요구 F = 6 N</text>
+      <g font-size="13" fill="#425d6b" text-anchor="middle">
+        <text x="44" y="160">0</text><text x="165.6" y="160">0.304</text><text x="322.4" y="160">0.696</text><text x="444" y="160">1</text>
+      </g>
+      <g stroke="#a23e20" stroke-width="1"><line x1="165.6" y1="80" x2="165.6" y2="144"/><line x1="322.4" y1="80" x2="322.4" y2="144"/></g>
+    </svg>
+    <figcaption><span class="fig-no">그림 1</span>고정 손목에서 원통을 마주 잡은 두 점접촉 모형입니다. 손가락은 <svg class="key" width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><polygon points="1,7 15,1 15,13" fill="#00675f" fill-opacity=".2" stroke="#00675f"/></svg>마찰원뿔(반각 arctan&nbsp;<span class="m">μ</span>) 안의 <svg class="key" width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><line x1="1" y1="5" x2="14" y2="5" stroke="#102c40" stroke-width="2.2"/><path d="M13,1 L19,5 L13,9 z" fill="#102c40"/></svg>접촉력만 원통에 전할 수 있고, 두 손가락이 <svg class="key" width="20" height="10" viewBox="0 0 20 10" aria-hidden="true"><line x1="1" y1="5" x2="14" y2="5" stroke="#a23e20" stroke-width="2.4"/><path d="M13,1 L19,5 L13,9 z" fill="#a23e20"/></svg>총 축방향 부하 <span class="m">F</span>를 절반씩 지탱합니다. 아래 곡선은 끝점 한계가 같은 두 구동 설정 A, B이며, B는 경로 가운데에서 6&nbsp;N을 지탱하지 못합니다. <b>설명용 가상 모형이며 실측값이 아닙니다.</b></figcaption>
+  </figure>
+</section>
+
+<!-- ============ 01 QUESTION ============ -->
+<section class="sec" id="question" aria-labelledby="h-question">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">01</span><span class="sec-tag">RESEARCH QUESTION</span></header>
+  <div class="sec-body">
+    <h2 id="h-question">손의 모양에서, 물체가 할 수 있는 일로</h2>
+    <p class="lead">컵의 위치를 고쳐 잡는 일과 뻑뻑한 뚜껑을 돌리는 일에는 서로 다른 능력이 필요합니다. 두 손이 같은 끝점에 닿아도, 물체를 옮기는 도중에 한 손만 미끄러질 수 있습니다.</p>
+    <p>관절 수나 손가락 길이 같은 형상 정보만으로는 이 차이를 미리 알기 어렵습니다. 그래서 비교의 공통 좌표를 손이 아니라 물체에 둡니다. 손목을 고정한 채 손에 쥔 물체를 <b>얼마나 옮기고</b>, <b>얼마나 돌리고</b>, 그동안 <b>어떤 부하를 견디는지</b>를 잽니다. 관절 수와 구동 방식이 다른 손도 같은 단위로 비교할 수 있습니다.</p>
+
+    <div class="trip">
+      <figure>
+        <svg viewBox="0 0 230 170" role="img" aria-labelledby="t1T"><title id="t1T">병진 시험: 두 손끝으로 잡은 원통 단면을 옆으로 옮긴 거리</title>
+          <circle cx="132" cy="84" r="36" fill="none" stroke="#9db3bb" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <circle cx="104" cy="84" r="36" fill="#e7eeea" stroke="#102c40" stroke-width="1.5"/>
+          <circle cx="104" cy="84" r="2.5" fill="#102c40"/>
+          <circle cx="55" cy="84" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <circle cx="153" cy="84" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <line x1="104" y1="136" x2="146" y2="136" stroke="#00675f" stroke-width="2.2" marker-end="url(#ah-sea)"/>
+          <line x1="104" y1="128" x2="104" y2="144" stroke="#425d6b"/>
+          <text x="152" y="141" font-size="15" fill="#102c40">Δx</text>
+        </svg>
+        <div><h3>병진</h3><p>고정: 이동 방향, 허용 회전 오차<br><span class="unit">최대 연속 이동량 mm</span></p></div>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 230 170" role="img" aria-labelledby="t2T"><title id="t2T">회전 시험: 원통을 중심 이동을 제한한 채 돌린 각도</title>
+          <circle cx="115" cy="88" r="36" fill="#e7eeea" stroke="#102c40" stroke-width="1.5"/>
+          <line x1="115" y1="88" x2="115" y2="52" stroke="#9db3bb" stroke-width="1.2" stroke-dasharray="4 3"/>
+          <line x1="115" y1="88" x2="140.5" y2="62.5" stroke="#102c40" stroke-width="1.6"/>
+          <circle cx="115" cy="88" r="2.5" fill="#102c40"/>
+          <circle cx="66" cy="88" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <circle cx="164" cy="88" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <path d="M115,36 A52,52 0 0 1 151.8,51.2" fill="none" stroke="#00675f" stroke-width="2.2" marker-end="url(#ah-sea)"/>
+          <text x="156" y="40" font-size="15" fill="#102c40">Δθ</text>
+        </svg>
+        <div><h3>회전</h3><p>고정: 회전축, 중심 이동 허용치<br><span class="unit">최대 회전각 °</span></p></div>
+      </figure>
+      <figure>
+        <svg viewBox="0 0 230 170" role="img" aria-labelledby="t3T"><title id="t3T">부하 유지 시험: 경로를 따라 버틸 수 있는 축방향 부하</title>
+          <path d="M90,34 L90,124 A25,7 0 0 0 140,124 L140,34" fill="#e7eeea" stroke="#102c40" stroke-width="1.5"/>
+          <ellipse cx="115" cy="34" rx="25" ry="7" fill="#f4f7f5" stroke="#102c40" stroke-width="1.5"/>
+          <circle cx="77" cy="80" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <circle cx="153" cy="80" r="13" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/>
+          <line x1="115" y1="134" x2="115" y2="164" stroke="#a23e20" stroke-width="2.4" marker-end="url(#ah-amber)"/>
+          <text x="124" y="160" font-size="16" class="mtx" fill="#102c40">F</text>
+        </svg>
+        <div><h3>부하 유지</h3><p>고정: 경로, 힘·토크의 방향<br><span class="unit">경로 전체의 최소 한계 N 또는 N·m</span></p></div>
+      </figure>
+    </div>
+
+    <div class="claim">
+      <div class="lab">검증할 가설 <span class="chip plan">미검증</span></div>
+      <p>고정한 손목으로 물체를 조작할 때 손가락이 낼 수 있는 힘을 <b>경로 전체에서</b> 측정하면, 도달 범위만 측정했을 때보다 새로운 물체에 대한 손 선택 손실이 작아진다. 이 효과가 제어기를 바꿔도 유지되는지는 따로 확인한다.</p>
+    </div>
+
+    <p>비교하기 전에 물체의 크기·재질, 초기 파지 분포, 손목의 자유도, 제어기, 성공 판정과 시간 제한을 조건 <span class="m">c</span>로 고정해 기록합니다. 손 <span class="m">h</span>가 작업 <span class="m">t</span>에 성공할 확률은 파지 획득 <span class="m">A</span>와 획득 뒤 조작 완료 <span class="m">M</span>으로 나눕니다.</p>
+    <div class="eq" role="math" aria-label="p h t c 는 A 의 확률 곱하기 A 가 주어졌을 때 M 의 확률"><span class="m">p</span><sub><span class="m">htc</span></sub> = Pr(<span class="m">A</span> | <span class="m">h</span>, <span class="m">t</span>, <span class="m">c</span>) · Pr(<span class="m">M</span> | <span class="m">A</span>, <span class="m">h</span>, <span class="m">t</span>, <span class="m">c</span>)</div>
+    <p class="aside-note">미리 물체를 쥐여 준 시험은 뒤쪽 조건부 확률만 다룹니다. 실제로 파지에 성공한 사례의 분포가 다르면 두 시험에서 나온 확률을 곧바로 곱하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 02 DATA ============ -->
+<section class="sec" id="data" aria-labelledby="h-data">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">02</span><span class="sec-tag">PUBLIC TABLE</span><span class="chip done">공개 표 재정리</span></header>
+  <div class="sec-body">
+    <h2 id="h-data">공개 실험에서 보이는 손별 차이</h2>
+    <p>한 시뮬레이션 벤치마크에서 일곱 손이 여섯 작업을 수행한 성공률입니다. 각 칸은 같은 공동 정책(Being-H0.5)을 세 가지 행동 표현(Native, FAAS, DexLatent)으로 따로 학습한 결과의 단순 평균입니다. 앞 세 작업은 한 팔, 뒤 세 작업은 양팔을 씁니다.</p>
+    <div class="caution"><p><b>읽을 때 주의</b> 팔과 시연, 손마다 다른 매핑, 제어 정책의 효과가 섞인 시뮬레이션 결과입니다. 실물 손의 성능이나 기구학적 상한으로 읽지 마세요. 각 칸은 같은 학습 결과를 평가 초기 상태 50개로 세 번 시험한 평균입니다.</p></div>
+
+    <div class="tbl-wrap">
+      <table class="scores" id="scoreTable">
+        <caption class="vh">표 1. 7손 × 6작업, 세 행동 표현 평균 성공률(%). 열 제목을 누르면 그 작업의 성공률 순으로 정렬됩니다.</caption>
+        <thead>
+          <tr class="grp"><th class="first" scope="col"></th><th colspan="3" scope="colgroup">한 팔</th><th colspan="3" scope="colgroup">양팔</th></tr>
+          <tr>
+            <th scope="col" aria-sort="none"><button class="sortb left" type="button" data-col="-1">손</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="0">바구니</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="1">망치</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="2">하노이</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="3">전자레인지</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="4">iPad</button></th>
+            <th scope="col" aria-sort="none"><button class="sortb" type="button" data-col="5">사진</button></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-hand="XHand"><th scope="row"><span class="mk" aria-hidden="true"></span>XHand</th><td data-v="92.3">92.3</td><td data-v="35.7">35.7</td><td data-v="3.0">3.0</td><td data-v="14.3">14.3</td><td data-v="33.3">33.3</td><td data-v="57.3">57.3</td></tr>
+          <tr data-hand="Inspire" class="sel-a"><th scope="row"><span class="mk" aria-hidden="true"></span>Inspire</th><td data-v="96.3" class="max">96.3<span class="vh"> (열 최고)</span></td><td data-v="63.0">63.0</td><td data-v="66.7" class="max">66.7<span class="vh"> (열 최고)</span></td><td data-v="2.7">2.7</td><td data-v="24.7">24.7</td><td data-v="22.7">22.7</td></tr>
+          <tr data-hand="Wuji" class="sel-b"><th scope="row"><span class="mk" aria-hidden="true"></span>Wuji</th><td data-v="60.3">60.3</td><td data-v="72.0" class="max">72.0<span class="vh"> (열 최고)</span></td><td data-v="14.7">14.7</td><td data-v="98.0" class="max">98.0<span class="vh"> (열 최고)</span></td><td data-v="5.3">5.3</td><td data-v="17.3">17.3</td></tr>
+          <tr data-hand="LEAP"><th scope="row"><span class="mk" aria-hidden="true"></span>LEAP</th><td data-v="58.7">58.7</td><td data-v="35.0">35.0</td><td data-v="24.3">24.3</td><td data-v="3.7">3.7</td><td data-v="22.3">22.3</td><td data-v="82.0" class="max">82.0<span class="vh"> (열 최고)</span></td></tr>
+          <tr data-hand="Sharpa Wave"><th scope="row"><span class="mk" aria-hidden="true"></span>Sharpa Wave</th><td data-v="77.7">77.7</td><td data-v="49.7">49.7</td><td data-v="2.0">2.0</td><td data-v="57.3">57.3</td><td data-v="13.0">13.0</td><td data-v="72.7">72.7</td></tr>
+          <tr data-hand="LinkerHand"><th scope="row"><span class="mk" aria-hidden="true"></span>LinkerHand</th><td data-v="91.0">91.0</td><td data-v="61.0">61.0</td><td data-v="39.0">39.0</td><td data-v="37.0">37.0</td><td data-v="48.0" class="max">48.0<span class="vh"> (열 최고)</span></td><td data-v="66.3">66.3</td></tr>
+          <tr data-hand="Allegro"><th scope="row"><span class="mk" aria-hidden="true"></span>Allegro</th><td data-v="61.3">61.3</td><td data-v="23.7">23.7</td><td data-v="38.0">38.0</td><td data-v="16.7">16.7</td><td data-v="0.3">0.3</td><td data-v="27.3">27.3</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note"><span class="fig-no">표 1</span>성공률(%), 반올림된 원표로 계산. 칸이 진할수록 성공률이 높고, 밑줄 친 굵은 숫자는 열의 최고값입니다. 열 제목을 누르면 그 작업 기준으로 정렬하고, ‘손’을 누르면 원래 순서로 돌아갑니다. 작업은 바구니 들기, 못 박기, 하노이 탑, 전자레인지 조리, iPad 잠금 해제, 사진 촬영입니다. 출처 <a href="https://arxiv.org/html/2610.03278v2#S6.T1" rel="noreferrer">DexJoCo-X v2, 표 I</a>.</p>
+
+    <div class="cmp" id="compare">
+      <h3>두 손을 골라 비교하기</h3>
+      <div class="cmp-controls">
+        <label for="handA"><span class="lk"><span class="dot-a" aria-hidden="true"></span>손 1</span>
+          <select id="handA"><option>XHand</option><option selected>Inspire</option><option>Wuji</option><option>LEAP</option><option>Sharpa Wave</option><option>LinkerHand</option><option>Allegro</option></select>
+        </label>
+        <label for="handB"><span class="lk"><span class="dot-b" aria-hidden="true"></span>손 2</span>
+          <select id="handB"><option>XHand</option><option>Inspire</option><option selected>Wuji</option><option>LEAP</option><option>Sharpa Wave</option><option>LinkerHand</option><option>Allegro</option></select>
+        </label>
+      </div>
+      <div id="db" role="group" aria-label="두 손의 작업별 성공률">
+        <div class="db-scale" aria-hidden="true"><span class="sp"></span><span></span><span class="db-head">손 1 · 손 2 · 차이(1−2)</span></div>
+        <div class="db-grp" aria-hidden="true">한 팔</div>
+        <div class="db-row" data-t="0"><div class="db-task">바구니</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:60.3%;width:36%"></span><span class="db-b" style="left:60.3%"></span><span class="db-a" style="left:96.3%"></span></div><div class="db-vals"><span class="va">96.3</span><span class="vb">60.3</span><span class="d">+36.0</span></div></div>
+        <div class="db-row" data-t="1"><div class="db-task">망치</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:63%;width:9%"></span><span class="db-b" style="left:72%"></span><span class="db-a" style="left:63%"></span></div><div class="db-vals"><span class="va">63.0</span><span class="vb">72.0</span><span class="d">−9.0</span></div></div>
+        <div class="db-row" data-t="2"><div class="db-task">하노이</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:14.7%;width:52%"></span><span class="db-b" style="left:14.7%"></span><span class="db-a" style="left:66.7%"></span></div><div class="db-vals"><span class="va">66.7</span><span class="vb">14.7</span><span class="d">+52.0</span></div></div>
+        <div class="db-grp" aria-hidden="true">양팔</div>
+        <div class="db-row" data-t="3"><div class="db-task">전자레인지</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:2.7%;width:95.3%"></span><span class="db-b" style="left:98%"></span><span class="db-a" style="left:2.7%"></span></div><div class="db-vals"><span class="va">2.7</span><span class="vb">98.0</span><span class="d">−95.3</span></div></div>
+        <div class="db-row" data-t="4"><div class="db-task">iPad</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:5.3%;width:19.4%"></span><span class="db-b" style="left:5.3%"></span><span class="db-a" style="left:24.7%"></span></div><div class="db-vals"><span class="va">24.7</span><span class="vb">5.3</span><span class="d">+19.4</span></div></div>
+        <div class="db-row" data-t="5"><div class="db-task">사진</div><div class="db-track" aria-hidden="true"><span class="db-seg" style="left:17.3%;width:5.4%"></span><span class="db-b" style="left:17.3%"></span><span class="db-a" style="left:22.7%"></span></div><div class="db-vals"><span class="va">22.7</span><span class="vb">17.3</span><span class="d">+5.4</span></div></div>
+        <div class="db-scale" aria-hidden="true"><span class="sp"></span><div class="db-ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100%</span></div><span class="sp"></span></div>
+      </div>
+      <p id="cmpSummary" aria-live="polite">Inspire가 높은 작업 4개: 바구니 +36.0, 하노이 +52.0, iPad +19.4, 사진 +5.4 (%p). Wuji가 높은 작업 2개: 망치 +9.0, 전자레인지 +95.3 (%p).</p>
+      <p class="aside-note">비교 그래프의 차이는 표에 표시된 소수 첫째 자리 값끼리 뺀 결과입니다. 이 차이에는 시뮬레이션의 정책, 시연, 손별 매핑이 함께 반영되므로 손 자체의 능력 차이로 바로 읽지 않습니다.</p>
+    </div>
+
+    <h3>하나만 고른다면, 작업 비중이 답을 바꾼다</h3>
+    <p>작업이 하노이와 전자레인지 두 가지뿐이고 전자레인지의 비중을 <span class="m">w</span>라 하면, 세 표현 평균에서</p>
+    <div class="eq" role="math" aria-label="Wuji 빼기 Inspire 는 마이너스 52 곱하기 1 빼기 w 더하기 95와 3분의 1 곱하기 w 퍼센트포인트">Wuji − Inspire = −52(1 − <span class="m">w</span>) + 95⅓ <span class="m">w</span> <span class="note">(%p)</span></div>
+    <p>입니다. <span class="m">w</span>가 6/17(약 35.3%)보다 크면 Wuji, 작으면 Inspire가 앞섭니다. 같은 두 차이가 손별로 따로 학습한 정책(π<sub>0.5</sub> + Ego-Pi)에서는 −28%p와 −5%p라서, 비중과 관계없이 Inspire가 앞섭니다.</p>
+    <figure class="wfig">
+      <svg class="chart-svg" viewBox="0 0 480 260" role="img" aria-labelledby="wT wD">
+        <title id="wT">전자레인지 비중에 따른 Wuji와 Inspire의 평균 성공률 차이</title>
+        <desc id="wD">공동 정책 세 표현 평균에서는 차이가 비중 0에서 −52%p, 비중 1에서 +95⅓%p로 직선 변화하며 w = 6/17에서 0을 지난다. 손별 정책에서는 −28%p에서 −5%p로 변해 항상 0보다 작다.</desc>
+       <line x1="64" y1="150" x2="400" y2="150" stroke="#102c40" stroke-width="1.2"/>
+        <text x="58" y="155" font-size="14" fill="#425d6b" text-anchor="end">0</text>
+        <text x="70" y="48" font-size="14" fill="#425d6b">Wuji가 앞섬</text>
+        <text x="396" y="236" font-size="14" fill="#425d6b" text-anchor="end">Inspire가 앞섬</text>
+        <line x1="64" y1="183.6" x2="400" y2="156" stroke="#2f9e8f" stroke-width="2.2"/>
+        <rect x="60" y="179.6" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
+        <rect x="396" y="152" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
+        <line x1="64" y1="212.4" x2="400" y2="35.6" stroke="#102c40" stroke-width="2.2"/>
+        <circle cx="64" cy="212.4" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+        <circle cx="400" cy="35.6" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+        <circle cx="182.6" cy="150" r="5.5" fill="#fbfaf7" stroke="#102c40" stroke-width="2"/>
+        <line x1="182.6" y1="150" x2="182.6" y2="226" stroke="#102c40" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="176" y="138" font-size="14" fill="#102c40" text-anchor="end">w = 6/17 ≈ 35.3%</text>
+        <text x="58" y="217" font-size="14" fill="#102c40" text-anchor="end">−52</text>
+        <text x="58" y="188" font-size="14" fill="#102c40" text-anchor="end">−28</text>
+        <text x="410" y="40" font-size="14" fill="#102c40">+95⅓</text>
+        <text x="410" y="161" font-size="14" fill="#102c40">−5</text>
+        <g font-size="13" fill="#425d6b" text-anchor="middle"><text x="64" y="250">0%</text><text x="148" y="250">25%</text><text x="232" y="250">50%</text><text x="316" y="250">75%</text><text x="400" y="250">100%</text></g>
+      </svg>
+      <ul class="legend">
+        <li><span class="sw-line" style="border-color:#102c40" aria-hidden="true"></span>공동 정책 Being-H0.5, 세 표현 평균</li>
+        <li><span class="sw-line" style="border-color:#2f9e8f" aria-hidden="true"></span>손별 정책 π<sub>0.5</sub> + Ego-Pi</li>
+      </ul>
+      <figcaption><span class="fig-no">그림 2</span>가로축은 전자레인지 작업의 비중 <span class="m">w</span>, 세로축은 두 작업 가중평균 성공률의 차이(Wuji − Inspire, %p)입니다. 반올림된 원표 점수에서 나온 예이며 추정 불확실성을 포함하지 않습니다. 실물 손으로 일반화하지 않습니다.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 03 HYPOTHESIS ============ -->
+<section class="sec" id="hypothesis" aria-labelledby="h-hyp">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">03</span><span class="sec-tag">HYPOTHESIS</span><span class="chip plan">가설 · 미검증</span></header>
+  <div class="sec-body">
+    <h2 id="h-hyp">2014년의 질문을 다른 손으로 확장하기</h2>
+    <p>선행 연구(<a href="https://dyros.snu.ac.kr/wp-content/uploads/2014/07/Iser2014full.pdf" rel="noreferrer">Kim 외, ISER 2014</a>)는 사람마다 다른 손동작을 15관절 × 2,800시점 × 5명의 텐서에 담았습니다. 새 사용자가 몇 가지 동작만 보여 주면 그 사람의 계수를 추정하고, 자세 시너지와 근전도 기반 힘 조절을 Allegro 손에 연결했습니다.</p>
+    <p>로봇 손은 사람과 달리 손마다 관절 수와 구동 방식이 다릅니다. 그래서 관절 대신 <b>물체</b>를 공통 좌표로 씁니다. 가설은 이렇습니다. 새 손도 몇 가지 기본 시험으로 계수를 추정하면, 그 손이 어떤 작업에 맞는지를 고를 수 있다.</p>
+
+    <div class="tensors">
+      <figure>
+        <div class="t-head">2014 · 사람의 손동작</div>
+        <svg viewBox="0 0 360 300" role="img" aria-labelledby="tenAT"><title id="tenAT">관절 15 × 시점 2,800 × 사람 5의 텐서와, 몇 가지 동작만 관측한 새 사용자</title>
+          <polygon points="40,100 190,100 246,58 96,58" fill="#f2f5f2" stroke="#102c40" stroke-width="1.2"/>
+          <polygon points="190,100 246,58 246,188 190,230" fill="#f2f5f2" stroke="#102c40" stroke-width="1.2"/>
+          <g stroke="#9db3bb" stroke-width="1">
+            <line x1="51.2" y1="91.6" x2="201.2" y2="91.6"/><line x1="62.4" y1="83.2" x2="212.4" y2="83.2"/><line x1="73.6" y1="74.8" x2="223.6" y2="74.8"/><line x1="84.8" y1="66.4" x2="234.8" y2="66.4"/>
+            <line x1="201.2" y1="91.6" x2="201.2" y2="221.6"/><line x1="212.4" y1="83.2" x2="212.4" y2="213.2"/><line x1="223.6" y1="74.8" x2="223.6" y2="204.8"/><line x1="234.8" y1="66.4" x2="234.8" y2="196.4"/>
+          </g>
+          <rect x="40" y="100" width="150" height="130" fill="#e2eeea" stroke="#102c40" stroke-width="1.5"/>
+          <g stroke="#b6d4cc" stroke-width="1"><line x1="40" y1="126" x2="190" y2="126"/><line x1="40" y1="152" x2="190" y2="152"/><line x1="40" y1="178" x2="190" y2="178"/><line x1="40" y1="204" x2="190" y2="204"/><line x1="70" y1="100" x2="70" y2="230"/><line x1="100" y1="100" x2="100" y2="230"/><line x1="130" y1="100" x2="130" y2="230"/><line x1="160" y1="100" x2="160" y2="230"/></g>
+          <rect x="282" y="120" width="56" height="110" fill="none" stroke="#102c40" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <rect x="282" y="136" width="56" height="14" fill="#00675f" fill-opacity=".35"/>
+          <rect x="282" y="182" width="56" height="14" fill="#00675f" fill-opacity=".35"/>
+          <text x="310" y="110" font-size="15" fill="#102c40" text-anchor="middle">새 사용자</text>
+          <text x="115" y="252" font-size="15" fill="#102c40" text-anchor="middle">관절 15</text>
+          <text x="26" y="165" font-size="15" fill="#102c40" text-anchor="middle" transform="rotate(-90 26 165)">시점 2,800</text>
+          <text x="252" y="52" font-size="15" fill="#102c40">사람 5</text>
+          <text x="180" y="286" font-size="15" fill="#425d6b" text-anchor="middle">몇 가지 동작 → 사용자 계수</text>
+        </svg>
+      </figure>
+      <figure>
+        <div class="t-head">이번 가설 · 로봇 손 <span class="chip plan">미검증</span></div>
+        <svg viewBox="0 0 360 300" role="img" aria-labelledby="tenBT"><title id="tenBT">물체 측정 × 조건 × 손의 텐서와, 기본 시험만 관측한 새 손</title>
+          <polygon points="40,100 190,100 246,58 96,58" fill="#f2f5f2" stroke="#102c40" stroke-width="1.2"/>
+          <polygon points="190,100 246,58 246,188 190,230" fill="#f2f5f2" stroke="#102c40" stroke-width="1.2"/>
+          <g stroke="#9db3bb" stroke-width="1">
+            <line x1="54" y1="89.5" x2="204" y2="89.5"/><line x1="68" y1="79" x2="218" y2="79"/><line x1="82" y1="68.5" x2="232" y2="68.5"/>
+            <line x1="204" y1="89.5" x2="204" y2="219.5"/><line x1="218" y1="79" x2="218" y2="209"/><line x1="232" y1="68.5" x2="232" y2="198.5"/>
+          </g>
+          <rect x="40" y="100" width="150" height="130" fill="#e2eeea" stroke="#102c40" stroke-width="1.5"/>
+          <g stroke="#b6d4cc" stroke-width="1"><line x1="90" y1="100" x2="90" y2="230"/><line x1="140" y1="100" x2="140" y2="230"/><line x1="40" y1="143.3" x2="190" y2="143.3"/><line x1="40" y1="186.6" x2="190" y2="186.6"/></g>
+          <rect x="282" y="120" width="60" height="110" fill="none" stroke="#102c40" stroke-width="1.3" stroke-dasharray="5 3"/>
+          <rect x="282" y="120" width="20" height="110" fill="#00675f" fill-opacity=".35"/>
+          <rect x="302" y="120" width="20" height="110" fill="#00675f" fill-opacity=".2"/>
+          <text x="312" y="110" font-size="15" fill="#102c40" text-anchor="middle">새 손</text>
+          <text x="115" y="252" font-size="15" fill="#102c40" text-anchor="middle">이동 · 회전 · 부하</text>
+          <text x="26" y="165" font-size="15" fill="#102c40" text-anchor="middle" transform="rotate(-90 26 165)">물체 · 경로 · 파지</text>
+          <text x="252" y="52" font-size="15" fill="#102c40">손</text>
+          <text x="180" y="286" font-size="15" fill="#425d6b" text-anchor="middle">기본 시험 → 손 계수 → 작업 점수</text>
+        </svg>
+      </figure>
+    </div>
+    <p class="aside-note"><span class="fig-no">그림 3</span>왼쪽은 선행 연구에서 실제로 한 일, 오른쪽은 이번에 검증할 가설입니다. 칠한 띠는 새 개체에서 관측하는 부분입니다.</p>
+
+    <h3>확장이 성립하려면 확인할 것</h3>
+    <ol class="plain">
+      <li><b>측정 축이 손과 무관한가.</b> 관절 각도 대신 물체의 이동 mm, 회전 °, 부하 N으로 잽니다. 순수 힘과 순수 토크는 N과 N·m로 따로 보고합니다.</li>
+      <li><b>측정이 목표 작업이 의존하는 방향을 담는가.</b> 아래 05의 식별 조건으로 따집니다.</li>
+      <li><b>새 손을 정말 보지 않았는가.</b> 확장 단계에서는 손 계열과 목표 작업군을 학습과 튜닝에서 모두 뺍니다.</li>
+    </ol>
+    <p class="aside-note">공개 표만으로 한 예비 검산에서는 두 작업 점수로 나머지를 예측하는 방법이 단순한 작업 평균보다 정확하지 않았습니다(06의 검산 3). 이 결과만으로 가설을 판단할 수는 없습니다.</p>
+  </div>
+</section>
+
+<!-- ============ 04 COUNTEREXAMPLE ============ -->
+<section class="sec" id="counterexample" aria-labelledby="h-ce">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">04</span><span class="sec-tag">COUNTEREXAMPLE</span><span class="chip model">설명용 가상 모형</span></header>
+  <div class="sec-body">
+    <h2 id="h-ce">끝점이 같아도 중간에서 놓칠 수 있다</h2>
+    <p>원통을 마주 보는 두 손가락으로 대칭으로 잡고, 손목을 고정한 채 천천히 옮깁니다. 중심축을 따라 아래로 작용하는 총부하 <span class="m">F</span>에는 무게가 포함됩니다. 두 점접촉의 마찰계수 <span class="m">μ</span>는 같고 다른 외부 모멘트는 없습니다. 두 손가락이 <span class="m">F</span>/2씩 지탱하므로, 한 손가락의 법선력 상한이 <span class="m">N</span>(<span class="m">s</span>)일 때 지탱할 수 있는 최대 총부하는 <span class="m">L</span>(<span class="m">s</span>) = 2<span class="m">μN</span>(<span class="m">s</span>)입니다.</p>
+    <p>같은 손의 구동 설정 두 가지를 비교합니다. 무부하 경로와 양 끝의 법선력 한계는 같고, B만 가운데에서 힘이 약해집니다.</p>
+    <div class="eq" role="math" aria-label="L A 는 20 뮤, L B 는 2 뮤 곱하기 10 빼기 6 사인 제곱 파이 에스"><span class="m">L</span><sub>A</sub> = 20<span class="m">μ</span>,&nbsp;&nbsp;&nbsp; <span class="m">L</span><sub>B</sub>(<span class="m">s</span>) = 2<span class="m">μ</span>(10 − 6 sin²(π<span class="m">s</span>)) <span class="note">N, 경로 진행률 <span class="m">s</span> ∈ [0, 1]</span></div>
+
+    <div class="labx" id="lab">
+      <div class="lab-top"><span class="ttl">직접 바꿔 보기</span><span class="chip model">가상 모형 · 실측 아님</span></div>
+      <div class="lab-grid">
+        <div>
+          <svg class="chart-svg" id="ceChart" viewBox="0 0 640 372" role="img" aria-labelledby="ceT ceD">
+            <title id="ceT">경로 진행률에 따른 두 설정의 부하 한계와 요구 부하</title>
+            <desc id="ceD">μ = 0.5, F = 6 N에서 설정 A의 한계는 10 N으로 일정하고, 설정 B는 가운데에서 4 N까지 내려가 0.304 &lt; s &lt; 0.696에서 요구 부하를 넘는다.</desc>
+            <text x="60" y="22" font-size="15" fill="#425d6b">지탱할 수 있는 총부하 (N)</text>
+            <g id="ceGrid" stroke="#d5e0e3" stroke-width="1">
+              <line x1="60" y1="40" x2="620" y2="40"/><line x1="60" y1="110" x2="620" y2="110"/><line x1="60" y1="180" x2="620" y2="180"/><line x1="60" y1="250" x2="620" y2="250"/>
+            </g>
+            <line x1="60" y1="320" x2="620" y2="320" stroke="#9db3bb" stroke-width="1"/>
+            <g font-size="14" fill="#425d6b" text-anchor="end"><text x="52" y="45">20</text><text x="52" y="115">15</text><text x="52" y="185">10</text><text x="52" y="255">5</text><text x="52" y="325">0</text></g>
+            <g font-size="14" fill="#425d6b" text-anchor="middle"><text x="60" y="342">0</text><text x="200" y="342">0.25</text><text x="340" y="342">0.5</text><text x="480" y="342">0.75</text><text x="620" y="342">1</text></g>
+            <text x="620" y="366" font-size="14" fill="#425d6b" text-anchor="end">경로 진행률 s</text>
+            <polygon id="exA" points="" fill="#a23e20" fill-opacity=".16"/>
+            <polygon id="exB" points="" fill="#a23e20" fill-opacity=".2"/>
+            <line id="cur" x1="340" y1="40" x2="340" y2="320" stroke="#425d6b" stroke-width="1" stroke-dasharray="2 3"/>
+            <line id="lnA" x1="60" y1="180" x2="620" y2="180" stroke="#00675f" stroke-width="2.6"/>
+            <path id="lnB" d="" fill="none" stroke="#102c40" stroke-width="2.6" stroke-linejoin="round"/>
+            <line id="lnF" x1="60" y1="236" x2="620" y2="236" stroke="#a23e20" stroke-width="2" stroke-dasharray="7 5"/>
+            <g id="bnd" stroke="#a23e20" stroke-width="1.2"><line id="bnd1" x1="0" y1="0" x2="0" y2="0"/><line id="bnd2" x1="0" y1="0" x2="0" y2="0"/></g>
+            <line id="mgLine" x1="340" y1="264" x2="340" y2="236" stroke="#102c40" stroke-width="1.5"/>
+            <circle id="dotA" cx="340" cy="180" r="5" fill="#00675f" stroke="#fbfaf7" stroke-width="2"/>
+            <circle id="dotB" cx="340" cy="264" r="5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+            <text id="lbA" x="614" y="172" font-size="15" fill="#102c40" text-anchor="end">A · 10 N</text>
+            <text id="lbB" x="340" y="286" font-size="15" fill="#102c40" text-anchor="middle">B · 최소 4 N</text>
+            <text id="lbF" x="66" y="228" font-size="15" fill="#102c40">요구 F = 6 N</text>
+            <text id="lbM" x="350" y="254" font-size="15" fill="#102c40" font-weight="700">여유 −2 N</text>
+            <text id="lbS" x="340" y="34" font-size="13" fill="#425d6b" text-anchor="middle">s = 0.50</text>
+          </svg>
+          <ul class="legend" aria-hidden="true">
+            <li><span class="sw-line" style="border-color:#00675f"></span>A · 일정한 힘</li>
+            <li><span class="sw-line" style="border-color:#102c40"></span>B · 가운데에서 약화</li>
+            <li><span class="sw-dash" style="border-color:#a23e20"></span>요구 부하 F</li>
+          </ul>
+        </div>
+        <div>
+          <div class="ctl">
+            <div class="ctl-top"><label for="mu">마찰계수 <span class="m">μ</span></label><output id="muOut" for="mu">0.50</output></div>
+            <input type="range" id="mu" min="0.2" max="1" step="0.05" value="0.5" aria-valuetext="0.50">
+          </div>
+          <div class="ctl">
+            <div class="ctl-top"><label for="load">총 축방향 부하 <span class="m">F</span></label><output id="loadOut" for="load">6 N</output></div>
+            <input type="range" id="load" min="0" max="16" step="0.5" value="6" aria-valuetext="6 N">
+          </div>
+          <div class="ctl">
+            <div class="ctl-top"><label for="prog">경로 진행률 <span class="m">s</span></label><output id="progOut" for="prog">0.50</output></div>
+            <input type="range" id="prog" min="0" max="1" step="0.01" value="0.5" aria-valuetext="0.50">
+            <p class="hint">아래 접촉 그림의 위치를 바꿉니다.</p>
+          </div>
+          <div class="btns">
+            <button class="tb" type="button" id="btnReset">기본값 (μ 0.5, F 6 N)</button>
+            <button class="tb" type="button" id="btnEdge">경계 사례 (μ 0.75)</button>
+          </div>
+          <table class="ro" id="readout">
+            <caption class="vh">두 설정의 한계와 여유</caption>
+            <thead><tr><th scope="col">설정</th><th scope="col">양 끝</th><th scope="col">평형 한계 (최솟값)</th><th scope="col">최소 여유</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">A</th><td id="roAend">10 N</td><td id="roAmin">10 N</td><td id="roAmg" class="pos">+4 N</td></tr>
+              <tr><th scope="row">B</th><td id="roBend">10 N</td><td id="roBmin">4 N</td><td id="roBmg" class="neg">−2 N</td></tr>
+            </tbody>
+          </table>
+          <p class="live" id="ceLive" aria-live="polite">A는 경로 전체에서 정적 평형이 가능합니다(최소 여유 +4 N). B는 0.304 &lt; s &lt; 0.696에서 요구 부하가 한계를 넘습니다(최소 여유 −2 N).</p>
+        </div>
+      </div>
+
+      <div class="contacts">
+        <figure>
+          <svg id="cpA" viewBox="0 0 300 220" role="img" aria-labelledby="cpAT"><title id="cpAT">설정 A의 접촉 1에서 마찰원뿔과 필요한 접촉력</title>
+            <text x="10" y="22" font-size="16" font-weight="700" fill="#102c40">A · 일정한 힘</text>
+            <rect x="150" y="36" width="150" height="176" fill="#e7eeea"/>
+            <line x1="150" y1="36" x2="150" y2="212" stroke="#102c40" stroke-width="1.5"/>
+            <polygon class="cone" points="150,125 261.8,69.1 261.8,180.9" fill="#00675f" fill-opacity=".14" stroke="#00675f" stroke-width="1.2"/>
+            <line x1="70" y1="52" x2="136" y2="125" stroke="#102c40" stroke-width="28" stroke-linecap="round"/>
+            <line x1="70" y1="52" x2="136" y2="125" stroke="#fbfaf7" stroke-width="25" stroke-linecap="round"/>
+            <line class="cN" x1="150" y1="125" x2="240" y2="125" stroke="#425d6b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line class="cT" x1="240" y1="125" x2="240" y2="98" stroke="#425d6b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line class="cap" x1="232" y1="80" x2="248" y2="80" stroke="#00675f" stroke-width="2.5"/>
+            <line class="vec" x1="150" y1="125" x2="240" y2="98" stroke="#102c40" stroke-width="2.6" marker-end="url(#ah-ink)"/>
+            <circle cx="150" cy="125" r="4.5" fill="#a23e20" stroke="#fbfaf7" stroke-width="2"/>
+            <text class="tN" x="195" y="144" font-size="14" fill="#102c40" text-anchor="middle">N(s)</text>
+            <text class="tT" x="248" y="116" font-size="14" fill="#102c40">F/2</text>
+            <text class="tC" x="252" y="78" font-size="14" fill="#00675f">μN</text>
+          </svg>
+          <figcaption id="cpAcap">s = 0.50 · N = 10 N, μN = 5 N ≥ F/2 = 3 N. 원뿔 안: 정적 해 있음.</figcaption>
+        </figure>
+        <figure>
+          <svg id="cpB" viewBox="0 0 300 220" role="img" aria-labelledby="cpBT"><title id="cpBT">설정 B의 접촉 1에서 마찰원뿔과 필요한 접촉력</title>
+            <text x="10" y="22" font-size="16" font-weight="700" fill="#102c40">B · 가운데에서 약화</text>
+            <rect x="150" y="36" width="150" height="176" fill="#e7eeea"/>
+            <line x1="150" y1="36" x2="150" y2="212" stroke="#102c40" stroke-width="1.5"/>
+            <polygon class="cone" points="150,125 261.8,69.1 261.8,180.9" fill="#00675f" fill-opacity=".14" stroke="#00675f" stroke-width="1.2"/>
+            <line x1="70" y1="52" x2="136" y2="125" stroke="#102c40" stroke-width="28" stroke-linecap="round"/>
+            <line x1="70" y1="52" x2="136" y2="125" stroke="#fbfaf7" stroke-width="25" stroke-linecap="round"/>
+            <line class="cN" x1="150" y1="125" x2="186" y2="125" stroke="#425d6b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line class="cT" x1="186" y1="125" x2="186" y2="98" stroke="#425d6b" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line class="cap" x1="178" y1="107" x2="194" y2="107" stroke="#00675f" stroke-width="2.5"/>
+            <line class="vec" x1="150" y1="125" x2="186" y2="98" stroke="#a23e20" stroke-width="2.6" marker-end="url(#ah-amber)"/>
+            <circle cx="150" cy="125" r="4.5" fill="#a23e20" stroke="#fbfaf7" stroke-width="2"/>
+            <text class="tN" x="168" y="144" font-size="14" fill="#102c40" text-anchor="middle">N(s)</text>
+            <text class="tT" x="194" y="94" font-size="14" fill="#102c40">F/2</text>
+            <text class="tC" x="198" y="112" font-size="14" fill="#00675f">μN</text>
+          </svg>
+          <figcaption id="cpBcap">s = 0.50 · N = 4 N, μN = 2 N &lt; F/2 = 3 N. 원뿔 밖: 이 위치에서 정적 해 없음.</figcaption>
+        </figure>
+      </div>
+      <p class="aside-note"><span class="fig-no">그림 4</span>대칭이므로 접촉 1만 그렸습니다. 손가락이 낼 수 있는 법선력 상한 <span class="m">N</span>(<span class="m">s</span>)를 모두 쓴다고 보고, 원통을 받쳐야 하는 접선력 <span class="m">F</span>/2가 마찰 한계 <span class="m">μN</span>(<span class="m">s</span>)를 넘으면 화살표가 원뿔 밖으로 나갑니다. 여유는 한계에서 요구 부하를 뺀 값이며, 한계와 정확히 같으면 여유 0 N인 경계입니다.</p>
+    </div>
+
+    <h3>첫 반증 시험에서 어디를 볼까</h3>
+    <p>기본값(<span class="m">μ</span> = 0.5, <span class="m">F</span> = 6 N)에서 B가 처음 <span class="m">L</span>(<span class="m">s</span>) = <span class="m">F</span>가 되는 위치는 <span class="m">s</span> = arcsin(√(2/3))/π ≈ 0.304이고, 그 직후부터 약 0.696까지 요구 부하가 한계를 넘습니다. 마찰계수를 0.75로 올리면 B도 가운데에서 정확히 6 N을 지탱하는 경계에 놓이고 최소 여유는 0 N입니다.</p>
+    <p><b>양 끝과 무부하 기록만으로는 A와 B를 구분할 수 없다</b>는 점이 이 예의 핵심입니다. 실제 미끄럼 시작점은 변형, 관성, 제어 지연에도 영향을 받습니다. 재현 자료의 <code>theory_check.py</code>가 같은 임계점과 최솟값을 계산합니다.</p>
+    <details>
+      <summary>모형의 일반형 보기 (이론 노트 2쪽)</summary>
+      <p>진행률 <span class="m">s</span>에 따라 원하는 물체 자세 <span class="m">g</span>(<span class="m">s</span>) ∈ SE(3)가 주어지고, 손목은 고정합니다. 접촉 모드 <span class="m">m</span>에서 준정적 평형과 쿨롱 마찰 조건은 다음과 같습니다.</p>
+      <div class="eq" role="math" aria-label="평형, 구동, 마찰 조건"><span class="m">G<sub>m</sub> f</span> + <span class="m">w</span><sub>0</sub> + <span class="m">α d</span> = 0,&nbsp;&nbsp; <span class="m">B</span>(<span class="m">q</span>)<span class="m">u</span> + <span class="m">τ</span><sub>pass</sub> = <span class="m">b<sub>h</sub></span>(<span class="m">q</span>) + <span class="m">J<sub>m</sub></span><sup>⊤</sup><span class="m">f</span>,<br><span class="m">u</span> ∈ <span class="m">U</span>(<span class="m">q</span>),&nbsp;&nbsp; <span class="m">f</span><sub><span class="m">n,i</span></sub> ≥ 0,&nbsp;&nbsp; ‖<span class="m">f</span><sub><span class="m">t,i</span></sub>‖<sub>2</sub> ≤ <span class="m">μ<sub>i</sub> f</span><sub><span class="m">n,i</span></sub></div>
+      <p class="aside-note"><span class="m">G<sub>m</sub></span>는 접촉력을 물체 중심의 힘·모멘트로 바꾸는 파지 행렬, <span class="m">w</span><sub>0</sub>는 중력 등 기본 외력, <span class="m">α</span>는 지정 방향 <span class="m">d</span>로 더하는 부하입니다. 정적 평형 해가 있어도 미끄럼에 대한 안정성이나 동적 추종 성능은 따로 검증해야 합니다. 배경: <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/" rel="noreferrer">Modern Robotics §12.2.1 마찰</a>, <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" rel="noreferrer">§12.2.3 힘 닫힘</a>.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 05 CONCEPTS ============ -->
+<section class="sec" id="concepts" aria-labelledby="h-con">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">05</span><span class="sec-tag">THREE IDEAS</span><span class="chip model">이론 · 노트의 가정 아래</span></header>
+  <div class="sec-body">
+    <h2 id="h-con">가장 약한 지점, 측정 가능한 방향, 선택 손실</h2>
+    <p>세 개념은 실험 설계와 결과 해석에 바로 쓰입니다. 여기서는 뜻과 조건만 정리하고, 증명은 <a href="theory.pdf">이론 노트</a> 3·5·6쪽에 있습니다.</p>
+
+    <div class="idea">
+      <div>
+        <h3><span class="h3n">05.1</span>경로의 한계는 가장 약한 지점이 정한다</h3>
+        <p>물체 경로의 각 진행률마다 여러 손 자세 후보가 있습니다. 후보 <span class="m">x</span>에서 버틸 수 있는 최대 부하를 <span class="m">r<sub>x</sub></span>라 하면, 경로 <span class="m">π</span>의 한계는 그 경로에서 가장 약한 값입니다. 시작에서 목표까지의 최선은 이 최솟값이 가장 큰 경로입니다.</p>
+        <div class="eq" role="math" aria-label="R of pi equals min over x in pi of r x, R star equals max over paths of R of pi"><span class="m">R</span>(<span class="m">π</span>) = min<sub><span class="m">x</span>∈<span class="m">π</span></sub> <span class="m">r<sub>x</sub></span>,&nbsp;&nbsp; <span class="m">R</span>* = max<sub><span class="m">π</span></sub> <span class="m">R</span>(<span class="m">π</span>)</div>
+        <p>층마다 <span class="m">D</span>(<span class="m">v</span>) = min(<span class="m">r<sub>v</sub></span>, max<sub><span class="m">u</span>→<span class="m">v</span></sub> min(<span class="m">D</span>(<span class="m">u</span>), <span class="m">r<sub>uv</sub></span>))로 갱신하면 주어진 유한 그래프에서 <span class="m">R</span>*를 정확히 구합니다(명제 1). 각 지점에서 힘과 구동 입력을 새로 고를 수 있고, 힘 변화율이나 이력 제약이 없다고 가정합니다.</p>
+        <p class="aside-note">간선 안을 표본으로만 확인하면 표본 사이의 더 약한 지점을 놓칠 수 있습니다. 후보나 시간이 부족해 경로를 찾지 못한 경우는 ‘불가능’이 아니라 ‘미발견’으로 남깁니다. 재파지, 의도적 미끄럼, 충격은 후속 문제입니다.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 400 236" role="img" aria-labelledby="pgT pgD"><title id="pgT">두 경로의 구간별 한계 예</title>
+          <desc id="pgD">위 경로의 구간 한계는 9, 3, 9 N이고 아래 경로는 7, 6, 7 N이다. 요구 부하 5 N을 지탱할 수 있는 것은 아래 경로뿐이다.</desc>
+          <g fill="none" stroke-width="1.6" stroke="#9db3bb"><polyline points="24,118 110,62 200,62 290,62 376,118"/></g>
+          <g fill="none" stroke-width="3" stroke="#00675f"><polyline points="24,118 110,174 200,174 290,174 376,118"/></g>
+          <rect x="12" y="106" width="24" height="24" fill="#102c40"/><rect x="364" y="106" width="24" height="24" fill="#102c40"/>
+          <text x="24" y="150" font-size="14" fill="#425d6b" text-anchor="middle">시작</text><text x="376" y="150" font-size="14" fill="#425d6b" text-anchor="middle">목표</text>
+          <g font-size="17" font-weight="700" text-anchor="middle">
+            <circle cx="110" cy="62" r="19" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/><text x="110" y="68" fill="#102c40">9</text>
+            <circle cx="200" cy="62" r="19" fill="#f6e1d7" stroke="#a23e20" stroke-width="2"/><text x="200" y="68" fill="#a23e20">3</text>
+            <circle cx="290" cy="62" r="19" fill="#fbfaf7" stroke="#102c40" stroke-width="1.5"/><text x="290" y="68" fill="#102c40">9</text>
+            <circle cx="110" cy="174" r="19" fill="#e2eeea" stroke="#00675f" stroke-width="2"/><text x="110" y="180" fill="#102c40">7</text>
+            <circle cx="200" cy="174" r="19" fill="#e2eeea" stroke="#00675f" stroke-width="2"/><text x="200" y="180" fill="#102c40">6</text>
+            <circle cx="290" cy="174" r="19" fill="#e2eeea" stroke="#00675f" stroke-width="2"/><text x="290" y="180" fill="#102c40">7</text>
+          </g>
+          <text x="200" y="28" font-size="15" fill="#102c40" text-anchor="middle">R = min(9, 3, 9) = 3 N</text>
+          <text x="200" y="222" font-size="15" fill="#102c40" text-anchor="middle" font-weight="700">R = min(7, 6, 7) = 6 N ≥ 5 N</text>
+        </svg>
+        <figcaption><span class="fig-no">그림 5</span>요구 부하 5 N. 두 경로의 끝점과 다른 구간이 더 강해도, 위 경로는 가운데 한 구간 때문에 지탱하지 못합니다. 리타게팅에서는 요구 부하 이상인 후보만 잇고, 남은 경로들을 시연과의 오차나 관절 이동량으로 비교합니다.</figcaption>
+      </figure>
+    </div>
+
+    <div class="idea">
+      <div>
+        <h3><span class="h3n">05.2</span>측정하지 않은 방향은 예측할 수 없다</h3>
+        <p>기본 시험값을 <span class="m">x</span>, 예측할 작업 점수를 <span class="m">y</span>, 손의 잠재 특성을 <span class="m">z</span>로 놓고 선형 모형부터 봅니다.</p>
+        <div class="eq" role="math" aria-label="x equals P z plus e, y equals beta plus b transpose z plus delta"><span class="m">x</span> = <span class="m">Pz</span> + <span class="m">e</span>,&nbsp;&nbsp; <span class="m">y</span> = <span class="m">β</span> + <span class="m">b</span><sup>⊤</sup><span class="m">z</span> + <span class="m">δ</span></div>
+        <p><b>명제 2</b> 잡음이 없으면 측정 <span class="m">x</span>만으로 <span class="m">y</span>가 정해질 필요충분조건은 <span class="m">b</span> ∈ row(<span class="m">P</span>)입니다. 목표 방향이 측정의 행공간 밖에 있으면, 측정값은 같고 목표값만 다른 두 손이 존재합니다. 04의 A와 B가 바로 그런 예입니다.</p>
+        <p>잡음이 있으면 예측 <span class="m">ŷ</span> = <span class="m">β</span> + <span class="m">a</span><sup>⊤</sup><span class="m">x</span>의 오차가 세 항으로 나뉩니다.</p>
+        <div class="eq" role="math" aria-label="오차 상한">|<span class="m">y</span> − <span class="m">ŷ</span>| ≤ <span class="m">R</span>‖<span class="m">b</span> − <span class="m">P</span><sup>⊤</sup><span class="m">a</span>‖<sub>2</sub> + <span class="m">η</span>‖<span class="m">a</span>‖<sub>2</sub> + <span class="m">D</span></div>
+        <p>첫 항은 놓친 방향, 둘째 항은 잡음 증폭, 마지막 항은 모형 오차입니다. 새 작업의 <span class="m">b</span>를 모르면, 작업 요구량으로 <span class="m">b</span>를 정하는 규칙부터 따로 학습하고 검증해야 합니다.</p>
+        <p class="aside-note">PCA와 Tucker 분해는 관측값에서 낮은 차원의 기저를 추정하는 후보 방법입니다. 산술 텐서 기하학(ATG)에서 말하는 제한에 대한 단조성은 이와 다른 성질이며, 그 단조량만으로 손을 고를 수는 없습니다. 이 연구는 ATG 정리를 손 선택에 직접 적용하지 않습니다.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 400 260" role="img" aria-labelledby="idT idD"><title id="idT">같은 측정값을 주지만 목표값이 다른 두 상태</title>
+          <desc id="idD">가로축은 무부하 이동량 z1, 세로축은 중간 지지 한계 z2이다. 같은 z1 위에 A(10 N)와 B(4 N)가 놓여 측정 x = z1로는 구분되지 않는다.</desc>
+          <line x1="60" y1="220" x2="380" y2="220" stroke="#102c40" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+          <line x1="60" y1="220" x2="60" y2="24" stroke="#102c40" stroke-width="1.5" marker-end="url(#ah-ink)"/>
+          <text x="376" y="244" font-size="15" fill="#102c40" text-anchor="end">z₁ 무부하 이동량 (측정함)</text>
+          <text x="68" y="22" font-size="15" fill="#102c40">z₂ 중간 지지 한계 (측정 안 함)</text>
+          <line x1="230" y1="220" x2="230" y2="44" stroke="#9db3bb" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <line x1="226" y1="220" x2="234" y2="220" stroke="#102c40" stroke-width="2"/>
+          <text x="230" y="244" font-size="15" fill="#102c40" text-anchor="middle" class="mtx">x</text>
+          <line x1="262" y1="150" x2="262" y2="70" stroke="#a23e20" stroke-width="1.8" marker-end="url(#ah-amber)"/>
+          <text x="270" y="114" font-size="14" fill="#102c40">측정이 못 보는</text><text x="270" y="132" font-size="14" fill="#102c40">방향 v</text>
+          <circle cx="230" cy="60" r="7" fill="#00675f" stroke="#fbfaf7" stroke-width="2"/>
+          <circle cx="230" cy="156" r="7" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+          <text x="216" y="65" font-size="15" fill="#102c40" text-anchor="end">A · 10 N</text>
+          <text x="216" y="161" font-size="15" fill="#102c40" text-anchor="end">B · 4 N</text>
+        </svg>
+        <figcaption><span class="fig-no">그림 6</span><span class="m">z</span> = (무부하 이동량, 중간 지지 한계)이고 <span class="m">x</span> = <span class="m">z</span><sub>1</sub>만 잰다면, <span class="m">y</span> = <span class="m">z</span><sub>1</sub>은 정확히 알 수 있지만 <span class="m">y</span> = <span class="m">z</span><sub>2</sub>는 알 수 없습니다.</figcaption>
+      </figure>
+    </div>
+
+    <div class="idea">
+      <div>
+        <h3><span class="h3n">05.3</span>선택 손실: 최선의 손을 놓친 만큼</h3>
+        <p>작업별 비중 <span class="m">w<sub>t</sub></span>의 합을 1로 두고, 후보 집합 <span class="m">H</span> 안에서 예측값이 가장 높은 손을 <span class="m">ĥ</span>(<span class="m">t</span>)라 합니다. 같은 조건에서 실제 최고 성공률에 비해 얼마나 놓쳤는지를 잽니다.</p>
+        <div class="eq" role="math" aria-label="선택 손실의 정의"><span class="up">ℛ</span> = Σ<sub><span class="m">t</span></sub> <span class="m">w<sub>t</sub></span> ( max<sub><span class="m">h</span>∈<span class="m">H</span></sub> <span class="m">p<sub>ht</sub></span> − <span class="m">p</span><sub><span class="m">ĥ</span>(<span class="m">t</span>), <span class="m">t</span></sub> )</div>
+        <p>모든 후보의 예측 오차가 작업마다 <span class="m">ε</span> 이하이면 선택 손실은 2<span class="m">ε</span> 이하입니다. 실제 최선과 예측 최선에서 각각 최대 <span class="m">ε</span>씩 잃고, 두 예측값의 차이는 고른 손에 유리하기 때문입니다. 그러나 평균 절대 오차(MAE)가 작아도 이 최악 오차 조건은 따로 확인해야 합니다. 결과는 공통 손 대비 이득과 최선 손 대비 손실을 각각 보고합니다.</p>
+      </div>
+      <figure>
+        <svg viewBox="0 0 400 250" role="img" aria-labelledby="slT slD"><title id="slT">선택 손실의 정의를 보이는 예시</title>
+          <desc id="slD">세 손의 실제 성공률은 70, 55, 40이고 예측값은 60, 72, 45이다. 예측이 가장 높은 손 2를 고르면 실제 최고 70에 비해 15를 놓친다. 설명용 예시 수치이다.</desc>
+          <line x1="40" y1="200" x2="380" y2="200" stroke="#9db3bb" stroke-width="1"/>
+          <line x1="40" y1="88" x2="380" y2="88" stroke="#00675f" stroke-width="1.2" stroke-dasharray="5 4"/>
+          <text x="380" y="80" font-size="14" fill="#102c40" text-anchor="end">실제 최고 70</text>
+          <path d="M78,200 L78,92 Q78,88 82,88 L98,88 Q102,88 102,92 L102,200 Z" fill="#9db3bb"/>
+          <path d="M178,200 L178,116 Q178,112 182,112 L198,112 Q202,112 202,116 L202,200 Z" fill="#102c40"/>
+          <path d="M278,200 L278,140 Q278,136 282,136 L298,136 Q302,136 302,140 L302,200 Z" fill="#9db3bb"/>
+          <g stroke="#a23e20" stroke-width="3" stroke-linecap="round"><line x1="70" y1="104" x2="110" y2="104"/><line x1="170" y1="76.8" x2="210" y2="76.8"/><line x1="270" y1="128" x2="310" y2="128"/></g>
+          <line x1="222" y1="88" x2="222" y2="112" stroke="#102c40" stroke-width="1.6"/>
+          <line x1="216" y1="88" x2="228" y2="88" stroke="#102c40" stroke-width="1.6"/><line x1="216" y1="112" x2="228" y2="112" stroke="#102c40" stroke-width="1.6"/>
+          <text x="234" y="106" font-size="15" fill="#102c40" font-weight="700">손실 15</text>
+          <g font-size="15" fill="#102c40" text-anchor="middle"><text x="90" y="222">손 1</text><text x="190" y="222">손 2 (선택)</text><text x="290" y="222">손 3</text></g>
+          <text x="190" y="68" font-size="13" fill="#425d6b" text-anchor="middle">예측 최고</text>
+        </svg>
+        <ul class="legend" aria-hidden="true">
+          <li><span class="sw-line" style="border-color:#9db3bb;border-top-width:10px;width:12px"></span>실제 성공률</li>
+          <li><span class="sw-line" style="border-color:#a23e20;border-top-width:3px"></span>예측값</li>
+        </ul>
+        <figcaption><span class="fig-no">그림 7</span>설명용 예시 수치입니다. 예측이 가장 높은 손 2를 골랐지만 실제 최고는 손 1이므로 이 작업의 선택 손실은 70 − 55 = 15입니다.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 06 CHECKS ============ -->
+<section class="sec" id="checks" aria-labelledby="h-chk">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">06</span><span class="sec-tag">CHECKS DONE</span><span class="chip done">이미 한 일</span></header>
+  <div class="sec-body">
+    <h2 id="h-chk">이미 한 검산: 공개 표를 다시 계산한 결과</h2>
+    <p>아래 세 검산은 모두 공개된 성공률 표(<a href="https://arxiv.org/html/2610.03278v2#S6.T1" rel="noreferrer">DexJoCo-X v2, 표 I</a>)를 다시 계산한 것입니다. 새 시뮬레이션이나 실물 시험이 아니며, 새 손에 대한 검증이나 원인 규명으로 읽을 수 없습니다. 두 검산은 조건이 달라 서로 빼거나 평균하지 않습니다.</p>
+
+    <div class="dv" role="group" aria-label="공통 손 대비 작업별 선택의 차이">
+      <div class="dv-row">
+        <div class="dv-label"><b>검산 1 · 같은 공동 정책 안에서 표현을 바꾸면</b><span>Being-H0.5의 두 표현으로 고르고 남은 표현에서 채점. 일곱 종 중 작업별 선택 − 한 종 공통.</span></div>
+        <div class="dv-track" role="img" aria-label="검산 1, 공통 손 대비 플러스 19.78 퍼센트포인트"><span class="dv-zero"></span><span class="dv-bar pos" style="left:25%;width:49.45%"></span><span class="dv-val end" style="left:74.45%">+19.78%p</span></div>
+      </div>
+      <div class="dv-row">
+        <div class="dv-label"><b>검산 2 · 학습 방식도 바뀌면</b><span>세 표현 평균으로 고른 손을 손별 개별 정책 π<sub>0.5</sub> + Ego-Pi(Native)에 적용. 작업별 34.17% − 공통 37.67%.</span></div>
+        <div class="dv-track" role="img" aria-label="검산 2, 공통 손 대비 마이너스 3.50 퍼센트포인트"><span class="dv-zero"></span><span class="dv-bar neg" style="left:16.25%;width:8.75%"></span><span class="dv-val" style="left:16.25%">−3.50%p</span></div>
+      </div>
+      <div class="dv-axis" aria-hidden="true"><span class="sp"></span><div class="dv-ticks"><span style="left:0;transform:none">−10</span><span style="left:25%">0</span><span style="left:50%">+10</span><span style="left:75%">+20</span><span style="left:100%;transform:translateX(-100%)">+30 %p</span></div></div>
+    </div>
+
+    <div class="chk">
+      <h3>검산 1 · 공동 정책 안에서 행동 표현을 바꾸면</h3>
+      <p>Native, FAAS, DexLatent 중 두 표현의 평균으로 손을 고르고 나머지 하나에서 채점했습니다. 허용한 손 종수 안에서 작업별로 배정한 평균이 가장 높은 조합을 고릅니다. 세 번의 평가와 여섯 작업은 같은 비중으로 두었고, 동점은 균등하게 나누었으며, 손 교체 비용은 0으로 가정했습니다.</p>
+      <div class="tbl-wrap" style="margin:1rem 0">
+        <table class="chk-table">
+          <caption class="vh">표 2. 가린 표현에서의 평균 성공률</caption>
+          <thead><tr><th scope="col" style="text-align:left">사용 가능한 손</th><th scope="col">Native</th><th scope="col">FAAS</th><th scope="col">DexLatent</th><th scope="col">평균</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">한 종 공통</th><td>62.33%</td><td>64.00%</td><td>44.83%</td><td><b>57.06%</b></td></tr>
+            <tr><th scope="row">두 종 중 작업별 선택</th><td>74.67%</td><td>76.33%</td><td>56.17%</td><td><b>69.06%</b></td></tr>
+            <tr class="hl"><th scope="row">일곱 종 중 작업별 선택</th><td>81.17%</td><td>84.67%</td><td>64.67%</td><td>76.83%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>공통 손은 매번 LinkerHand, 두 종은 매번 Wuji와 LinkerHand였습니다. 일곱 종에서 고를 때 공통 손 대비 <b>이득은 +19.78%p</b>이고, 평가표를 본 뒤 고른 최고값 78.39%와 비교한 <b>선택 손실은 1.56%p</b>입니다. 전자레인지 작업을 선택과 평가 양쪽에서 빼면 이득은 11.53%p로 줄어듭니다. 차이는 반올림 전에 계산했습니다.</p>
+      <p class="aside-note">이 결과는 한 공동 정책 안에서 작업별 손 차이가 행동 표현을 바꿔도 남는다는 서술입니다. 공동 정책은 일곱 손을 모두 학습했으므로 새 손 검증이 아닙니다.</p>
+
+      <h3>검산 2 · 학습 방식도 바뀌면</h3>
+      <p>세 표현 평균으로 고른 작업별 손(바구니 Inspire, 망치 Wuji, 하노이 Inspire, 전자레인지 Wuji, iPad LinkerHand, 사진 LEAP)과 공통 손 LinkerHand를 같은 표의 손별 개별 정책(π<sub>0.5</sub> + Ego-Pi, Native)에 대입했습니다. 작업별 34.17%, 공통 37.67%로 차이는 <b>−3.50%p</b>입니다.</p>
+      <p class="aside-note">정책 구조, 학습 자료의 범위, 학습량이 함께 달라지므로 원인을 하나로 좁힐 수 없습니다. 한 정책에서 보인 손별 강점이 다른 정책에서는 그대로 유지되지 않을 수 있다는 점만 보여 줍니다.</p>
+
+      <h3>검산 3 · 표에서 한 손을 가리면</h3>
+      <p>여섯 손으로 기저를 추정하고, 남은 손의 한 표현에서 두 작업 점수만 공개해 나머지 네 점수를 예측했습니다. 낮을수록 좋습니다.</p>
+      <div class="mae" role="group" aria-label="평균 절대 오차 비교">
+        <div class="mae-row best"><div><b>작업 평균</b></div><div class="mae-track" role="img" aria-label="작업 평균 23.29 퍼센트포인트"><span class="mae-bar" style="width:58.225%"></span><span class="mae-val" style="left:58.225%">23.29%p</span></div></div>
+        <div class="mae-row"><div>PCA</div><div class="mae-track" role="img" aria-label="PCA 26.99 퍼센트포인트"><span class="mae-bar" style="width:67.475%"></span><span class="mae-val" style="left:67.475%">26.99</span></div></div>
+        <div class="mae-row"><div>HOSVD</div><div class="mae-track" role="img" aria-label="HOSVD 26.98 퍼센트포인트"><span class="mae-bar" style="width:67.45%"></span><span class="mae-val" style="left:67.45%">26.98</span></div></div>
+        <div class="mae-ticks" aria-hidden="true"><span class="sp"></span><div class="dv-ticks"><span style="left:0;transform:none">0</span><span style="left:25%">10</span><span style="left:50%">20</span><span style="left:75%">30</span><span style="left:100%;transform:translateX(-100%)">40 %p</span></div></div>
+      </div>
+      <p>두 작업 점수를 이용한 PCA와 HOSVD는 다른 손들의 단순 작업 평균보다 오차가 컸습니다. 이 결과는 새 손을 예측하는 데 필요한 측정이 충분하다는 근거가 되지 않습니다.</p>
+      <p class="aside-note">재현 조건: PCA 차원 2, HOSVD 순위 (2, 3, 2), 릿지 계수 0.2. 7손 × 3표현 × 15쌍 × 4목표의 1,260개 오차는 원표 126칸을 반복해 씁니다. 공동 정책은 일곱 손을 모두 보았고, 셀당 3회 × 50번의 평가는 하나의 학습 결과를 반복 시험한 것입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 PLAN ============ -->
+<section class="sec" id="plan" aria-labelledby="h-plan">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">07</span><span class="sec-tag">FIRST EXPERIMENT</span><span class="chip plan">제안 · 아직 수행 전</span></header>
+  <div class="sec-body">
+    <h2 id="h-plan">학생이 먼저 확인할 세 가지</h2>
+    <p>아래는 제안한 실험 계획입니다. 새 로봇 시뮬레이션이나 실물 시험은 아직 하지 않았습니다. 수치와 후보 손은 사전 점검 뒤 실험 전에 확정합니다. 범위는 원통 하나의 반례에서 시작해, 다음 단계에서 네 손 × 세 시험 × 시작 파지 20개로 좁혔습니다. 조건 확대는 그 뒤의 일입니다.</p>
+
+    <div class="first">
+      <dl>
+        <dt>첫 질문</dt><dd>같은 경로에서 중간 부하 한계만 바꾸면 결과가 갈리는가?</dd>
+        <dt>첫 산출물</dt><dd>두 설정의 한계 곡선과 요구 부하를 겹친 그림 한 장, 그리고 최초 미끄럼 위치, 접촉 이탈, 목표 도달 여부와 예측과 달라진 이유를 적은 짧은 설명.</dd>
+        <dt>먼저 할 일</dt><dd>04의 예제를 손으로 풀고 <code>theory_check.py</code>의 결과와 대조합니다.</dd>
+      </dl>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <span class="step-n" aria-hidden="true">1</span>
+        <div>
+          <h3>같은 경로에서 중간 부하만 바꾸면 결과가 갈리는가?</h3>
+          <p class="when"><span class="chip plan">지금</span> 원통 하나의 반례</p>
+          <dl class="kv">
+            <dt>할 일</dt><dd>같은 손 모델, 원통, 초기 파지, 진행 속도, 제어기를 두고 B의 경로 중간 구동 한계만 낮춥니다. 무부하와 총부하 6 N에서 각각 시험하고, 손끝의 실제 법선력 상한이 의도한 곡선과 맞는지 확인합니다.</dd>
+            <dt>기록</dt><dd>최초 미끄럼 위치(정규화된 진행률), 접촉 이탈, 목표 도달 여부. 수행하지 않은 칸은 비워 두고 0으로 채우지 않습니다.</dd>
+            <dt>점검 기준</dt><dd>0.304는 정적 평형의 첫 경계입니다. 관측이 다르면 제어 오차, 접촉 변형, 관성, 마찰과 힘 전달부터 점검합니다.</dd>
+          </dl>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">2</span>
+        <div>
+          <h3>어떤 손이 유리한지가 물체나 제어기에 따라 바뀌는가?</h3>
+          <p class="when"><span class="chip plan">다음</span> 네 손 × 세 시험 × 시작 파지 20개 = 240회 · 지름 하나 · 마찰 하나</p>
+          <div class="runs" role="img" aria-label="Allegro, LEAP, Inspire, Wuji 네 손마다 병진, 회전, 부하 유지 시험을 시작 파지 20개로 한 번씩, 모두 240회. 아직 수행하지 않음.">
+            <span></span><span class="rh">병진 mm</span><span class="rh">회전 °</span><span class="rh">부하 유지 N</span>
+            <span class="hn">Allegro</span><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg>
+            <span class="hn">LEAP</span><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg>
+            <span class="hn">Inspire</span><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg>
+            <span class="hn">Wuji</span><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg><svg viewBox="0 0 110 24" aria-hidden="true"><use href="#dots20"/></svg>
+          </div>
+          <p class="aside-note"><span class="fig-no">그림 8</span>빈 원 하나가 아직 수행하지 않은 시행 1회입니다. 240회는 손 4개에 속하므로 독립적인 손 표본 240개로 해석하지 않습니다. 같은 번호의 시작 파지를 한 손의 세 시험에 똑같이 씁니다.</p>
+          <div class="tbl-wrap" style="margin:1rem 0">
+            <table class="tests">
+              <caption class="vh">세 가지 기본 시험</caption>
+              <thead><tr><th scope="col">기본 시험</th><th scope="col">고정할 조건</th><th scope="col">기록할 값</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">병진</th><td>방향과 허용 회전 오차</td><td>최대 연속 이동량 mm</td></tr>
+                <tr><th scope="row">회전</th><td>회전축과 중심 이동 허용치</td><td>최대 회전각 °</td></tr>
+                <tr><th scope="row">부하 유지</th><td>경로와 축방향 힘의 방향</td><td>경로 전체의 최소 한계 N</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <dl class="kv">
+            <dt>사전 고정</dt><dd>손 모델의 버전과 구동 결합·한계, 엔진과 접촉 설정, 손목 고정, 제어기, 하중 방향, 속도, 탐색 시간, 성공·미끄럼 허용 오차를 실험 전에 문서로 고정합니다.</dd>
+            <dt>비교</dt><dd>이동 범위만 쓴 예측과 경로 부하 한계를 더한 예측을 미리 고정하고, 따로 남겨 둔 사각기둥 자세 보정과 저항이 있는 뚜껑 회전에서 비교합니다. 준정적 계산과 동적 추종 시험을 분리하고, 서로 다른 두 제어기에서도 우열이 유지되는지 봅니다.</dd>
+            <dt>후속</dt><dd>지름 30·50·70 mm와 마찰계수 0.4·0.8로 넓히는 것은 그다음입니다. 손 크기에 맞춰 물체를 조절한 시험은 별도로 보고합니다.</dd>
+          </dl>
+        </div>
+      </li>
+      <li class="step">
+        <span class="step-n" aria-hidden="true">3</span>
+        <div>
+          <h3>보지 못한 손과 작업에서도 선택 손실이 줄어드는가?</h3>
+          <p class="when"><span class="chip plan">확장</span> 손 계열을 늘린 뒤</p>
+          <p>네 손은 측정 절차를 점검하는 데 씁니다. 확장 단계에서는 손 계열과 목표 작업군을 학습과 튜닝에서 모두 제외합니다. 새 손은 기본 시험값과 작업 명세만 공개하고, 비교할 후보 손을 같은 평가 집합에 둡니다. 정책 학습까지 분리하지 못하면 어느 단계에서 새 손을 보았는지 명시합니다.</p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="verdict">
+      <div class="lab">가설이 틀렸다고 볼 기준</div>
+      <p>작업 평균, 자유도, 기구학 범위를 기준선으로 비교합니다. 공통 손 대비 이득과 최선 손 대비 손실은 각각 보고합니다. 독립된 손 계열과 물체 단위의 불확실성까지 고려해 손실 감소가 확인되지 않으면, 예측 주장을 보류하고 측정 조건별 한계와 실패 원인을 결과로 남깁니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 08 MATERIALS ============ -->
+<section class="sec" id="materials" aria-labelledby="h-mat">
+  <header class="sec-head"><span class="sec-num" aria-hidden="true">08</span><span class="sec-tag">MATERIALS</span></header>
+  <div class="sec-body">
+    <h2 id="h-mat">자료와 출처</h2>
+    <ul class="dl-list">
+      <li>
+        <div><a href="theory.pdf" download>이론 노트 내려받기</a><span class="fn">theory.pdf · PDF · 7쪽</span></div>
+        <div>1 질문과 공개 표 · 2 모형 · 3 경로와 리타게팅 · 4 원통 반례 · 5 식별 조건 · 6 검산 · 7 실험 계획. 이 페이지의 모든 식과 수치의 가정, 증명이 들어 있습니다.</div>
+      </li>
+      <li>
+        <div><a href="replication.zip" download>재현 자료 내려받기</a><span class="fn">replication.zip</span></div>
+        <div>
+          <ul class="zip-files">
+            <li><code>README_KO.md</code><span>실행 순서와 확인값</span></li>
+            <li><code>theory_check.py</code><span>원통 반례의 임계점·최솟값, 작은 경로 그래프에서 동적 계획법과 전수 탐색 비교</span></li>
+            <li><code>selection_check.py</code><span>검산 1·2, 하노이·전자레인지 비중 예</span></li>
+            <li><code>reanalyze.py</code><span>검산 3, 손 하나를 가린 예측 오차</span></li>
+            <li><code>verify_scores.py</code><span>CSV와 코드의 점수 배열 일치 확인</span></li>
+            <li><code>hand_scores.csv</code><span>원표 점수 168개(정책 조건 4 × 손 7 × 작업 6)</span></li>
+            <li><code>pilot_template.csv</code><span>결과가 비어 있는 240행 실험 기록 양식</span></li>
+          </ul>
+        </div>
+      </li>
+    </ul>
+    <p style="margin-top:1.4rem">ZIP을 푼 폴더에서 Python 3.10 이상과 NumPy로 실행합니다. 인터넷 없이 동작합니다.</p>
+<pre><code>python theory_check.py
+python selection_check.py
+python reanalyze.py</code></pre>
+
+    <h3>핵심 출처</h3>
+    <ol class="refs">
+      <li><div><a href="https://dyros.snu.ac.kr/wp-content/uploads/2014/07/Iser2014full.pdf" rel="noreferrer">Kim 외, Robot Hand Synergy Mapping Using Multi-factor Model and EMG Signal, ISER 2014</a><span class="why">다중요인 텐서와 새 사용자 계수 추정 (§3.2, 그림 7·10)</span></div></li>
+      <li><div><a href="https://arxiv.org/html/2610.03278v2#S6.T1" rel="noreferrer">DexJoCo-X v2, 표 I</a><span class="why">7손 × 6작업 성공률, 공동 정책 세 표현과 손별 정책</span></div></li>
+      <li><div><a href="https://arxiv.org/html/2605.15548v2" rel="noreferrer">KaRMA v2, 표 I·II</a><span class="why">두 손가락 구름 접촉의 운동 범위 비교, 기구학 기준선</span></div></li>
+      <li><div><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/" rel="noreferrer">Modern Robotics §12.2.1 마찰</a>, <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/" rel="noreferrer">§12.2.3 힘 닫힘</a><span class="why">마찰원뿔과 접촉 평형의 배경</span></div></li>
+      <li><div><a href="https://arxiv.org/abs/1701.07569" rel="noreferrer">Manohar 외, 저차원 기저를 이용한 측정 위치 선택</a><span class="why">어떤 시험을 더할지 고르는 문제의 참고</span></div></li>
+      <li><div><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex" rel="noreferrer">OpenAI, Arithmetic Tensor Geometry</a><span class="why">텐서 제한의 정의. 이 연구에서 직접 적용하지 않음</span></div></li>
+      <li><div><a href="https://srl-ethz.github.io/POMDAR/" rel="noreferrer">POMDAR</a> · <a href="https://arxiv.org/html/2505.24853v1" rel="noreferrer">DexMachina</a> · <a href="https://github.com/dexjoco-x/DexJoCo-X-public" rel="noreferrer">DexJoCo-X 공개 자산</a><span class="why">함께 읽기. 연구마다 물체와 지표가 달라 점수를 하나의 순위로 합산하지 않습니다</span></div></li>
+    </ol>
+  </div>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><strong>RCI Lab</strong> · Kyung Hee University · 연구 노트 2026.12</p>
+    <p style="margin:0;max-width:36rem">이 페이지의 수치는 공개 표의 재계산과 설명용 가상 모형입니다. 실물 로봇 손의 성능을 뜻하지 않습니다.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var MINUS = '−';
+  var EPS = 1e-9;
+
+  function trimNum(v, d) {
+    var r = Number(v.toFixed(d));
+    if (Math.abs(r) < EPS) r = 0;
+    var s = String(Math.abs(r));
+    return { neg: r < 0, text: s };
+  }
+  function fmt(v, d) { var t = trimNum(v, d === undefined ? 2 : d); return (t.neg ? MINUS : '') + t.text; }
+  function fmtSigned(v, d) { var t = trimNum(v, d === undefined ? 2 : d); if (t.text === '0') return '0'; return (t.neg ? MINUS : '+') + t.text; }
+  function fixed(v, d) { var r = Number(v.toFixed(d)); if (Math.abs(r) < EPS) r = 0; return (r < 0 ? MINUS : '') + Math.abs(r).toFixed(d); }
+  function signedFixed(v, d) { var r = Number(v.toFixed(d)); if (Math.abs(r) < EPS) return (0).toFixed(d); return (r < 0 ? MINUS : '+') + Math.abs(r).toFixed(d); }
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- score table ---------- */
+  var TASKS = ['바구니', '망치', '하노이', '전자레인지', 'iPad', '사진'];
+  var S = {
+    'XHand': [92.3, 35.7, 3.0, 14.3, 33.3, 57.3],
+    'Inspire': [96.3, 63.0, 66.7, 2.7, 24.7, 22.7],
+    'Wuji': [60.3, 72.0, 14.7, 98.0, 5.3, 17.3],
+    'LEAP': [58.7, 35.0, 24.3, 3.7, 22.3, 82.0],
+    'Sharpa Wave': [77.7, 49.7, 2.0, 57.3, 13.0, 72.7],
+    'LinkerHand': [91.0, 61.0, 39.0, 37.0, 48.0, 66.3],
+    'Allegro': [61.3, 23.7, 38.0, 16.7, 0.3, 27.3]
+  };
+  var table = $('scoreTable');
+  if (table) {
+    var lo = [246, 248, 246], hi = [128, 192, 179];
+    Array.prototype.forEach.call(table.querySelectorAll('tbody td'), function (td) {
+      var t = Math.max(0, Math.min(1, parseFloat(td.getAttribute('data-v')) / 100));
+      var c = lo.map(function (a, i) { return Math.round(a + (hi[i] - a) * t); });
+      td.style.backgroundColor = 'rgb(' + c.join(',') + ')';
+    });
+    var tbody = table.tBodies[0];
+    var original = Array.prototype.slice.call(tbody.rows);
+    var heads = table.querySelectorAll('thead tr:last-child th');
+    Array.prototype.forEach.call(table.querySelectorAll('.sortb'), function (btn) {
+      btn.addEventListener('click', function () {
+        var col = parseInt(btn.getAttribute('data-col'), 10);
+        var rows = original.slice();
+        if (col >= 0) {
+          rows.sort(function (a, b) {
+            return parseFloat(b.cells[col + 1].getAttribute('data-v')) - parseFloat(a.cells[col + 1].getAttribute('data-v'));
+          });
+        }
+        rows.forEach(function (r) { tbody.appendChild(r); });
+        Array.prototype.forEach.call(heads, function (th) { th.setAttribute('aria-sort', 'none'); });
+        if (col >= 0) btn.parentNode.setAttribute('aria-sort', 'descending');
+      });
+    });
+  }
+
+  /* ---------- two-hand comparison ---------- */
+  var selA = $('handA'), selB = $('handB'), sumEl = $('cmpSummary');
+  function renderCompare() {
+    if (!selA || !selB) return;
+    var a = selA.value, b = selB.value;
+    var winsA = [], winsB = [], ties = [];
+    for (var i = 0; i < 6; i++) {
+      var va = S[a][i], vb = S[b][i];
+      var row = document.querySelector('.db-row[data-t="' + i + '"]');
+      if (!row) continue;
+      var seg = row.querySelector('.db-seg');
+      seg.style.left = Math.min(va, vb) + '%';
+      seg.style.width = Math.abs(va - vb) + '%';
+      row.querySelector('.db-a').style.left = va + '%';
+      row.querySelector('.db-b').style.left = vb + '%';
+      row.querySelector('.va').textContent = va.toFixed(1);
+      row.querySelector('.vb').textContent = vb.toFixed(1);
+      var d = va - vb;
+      row.querySelector('.d').textContent = signedFixed(d, 1);
+      if (Math.abs(d) < 0.05) ties.push(TASKS[i]);
+      else if (d > 0) winsA.push(TASKS[i] + ' +' + d.toFixed(1));
+      else winsB.push(TASKS[i] + ' +' + (-d).toFixed(1));
+    }
+    Array.prototype.forEach.call(document.querySelectorAll('#scoreTable tbody tr'), function (tr) {
+      var h = tr.getAttribute('data-hand');
+      tr.classList.toggle('sel-a', h === a);
+      tr.classList.toggle('sel-b', h === b);
+    });
+    var text;
+    if (a === b) {
+      text = '같은 손을 두 번 골랐습니다. 다른 손을 고르면 작업별 차이를 보여 줍니다.';
+    } else {
+      text = a + '가 높은 작업 ' + winsA.length + '개' + (winsA.length ? ': ' + winsA.join(', ') + ' (%p)' : '') + '. ' +
+             b + '가 높은 작업 ' + winsB.length + '개' + (winsB.length ? ': ' + winsB.join(', ') + ' (%p)' : '') + '.' +
+             (ties.length ? ' 같은 작업: ' + ties.join(', ') + '.' : '');
+    }
+    sumEl.textContent = text;
+  }
+  if (selA && selB) {
+    selA.addEventListener('change', renderCompare);
+    selB.addEventListener('change', renderCompare);
+    renderCompare();
+  }
+
+  /* ---------- hero mini chart: smoother curve ---------- */
+  var miniB = $('miniB');
+  if (miniB) {
+    var pts = [];
+    for (var k = 0; k <= 100; k++) {
+      var s0 = k / 100, q0 = Math.sin(Math.PI * s0);
+      pts.push((44 + 400 * s0).toFixed(1) + ',' + (140 - 10 * (10 - 6 * q0 * q0)).toFixed(2));
+    }
+    miniB.setAttribute('d', 'M' + pts.join(' L'));
+    var ex = [];
+    var s1 = Math.asin(Math.sqrt(2 / 3)) / Math.PI;
+    ex.push((44 + 400 * s1).toFixed(2) + ',80');
+    for (var k2 = 0; k2 <= 60; k2++) {
+      var ss = s1 + (1 - 2 * s1) * k2 / 60, qq = Math.sin(Math.PI * ss);
+      ex.push((44 + 400 * ss).toFixed(2) + ',' + (140 - 10 * (10 - 6 * qq * qq)).toFixed(2));
+    }
+    ex.push((44 + 400 * (1 - s1)).toFixed(2) + ',80');
+    $('miniEx').setAttribute('points', ex.join(' '));
+  }
+
+  /* ---------- counterexample lab ---------- */
+  var muIn = $('mu'), fIn = $('load'), sIn = $('prog');
+  if (muIn && fIn && sIn) {
+    var X0 = 60, X1 = 620, Y0 = 320, KY = 14;
+    var xs = function (s) { return X0 + (X1 - X0) * s; };
+    var yl = function (L) { return Y0 - KY * L; };
+    var LB = function (s, mu) { var q = Math.sin(Math.PI * s); return 2 * mu * (10 - 6 * q * q); };
+    var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+    var liveTimer = null;
+
+    function overloadB(mu, F) {
+      if (F <= 8 * mu + EPS) return null;
+      if (F > 20 * mu + EPS) return [0, 1, true];
+      var k = clamp((10 - F / (2 * mu)) / 6, 0, 1);
+      var st = Math.asin(Math.sqrt(k)) / Math.PI;
+      return [st, 1 - st, false];
+    }
+    function intervalText(iv) {
+      if (!iv) return '없음';
+      if (iv[2]) return '경로 전체 (0 ≤ s ≤ 1)';
+      return iv[0].toFixed(3) + ' < s < ' + iv[1].toFixed(3);
+    }
+    function marginClass(m) { return Math.abs(m) < EPS ? 'zero' : (m > 0 ? 'pos' : 'neg'); }
+    function marginText(m) { return Math.abs(m) < EPS ? '0 N (경계)' : fmtSigned(m, 2) + ' N'; }
+
+    function panel(id, N, mu, F, s) {
+      var svg = $(id);
+      var th = Math.atan(mu), L = 132;
+      var ex = 150 + L * Math.cos(th), ey = L * Math.sin(th);
+      svg.querySelector('.cone').setAttribute('points', '150,125 ' + ex.toFixed(1) + ',' + (125 - ey).toFixed(1) + ' ' + ex.toFixed(1) + ',' + (125 + ey).toFixed(1));
+      var k = 9, tx = 150 + k * N, ty = 125 - k * F / 2, cy = 125 - k * mu * N;
+      var need = F / 2, cap = mu * N, diff = cap - need;
+      var inside = diff > EPS, edge = Math.abs(diff) <= EPS;
+      var vec = svg.querySelector('.vec');
+      vec.setAttribute('x2', tx.toFixed(1)); vec.setAttribute('y2', ty.toFixed(1));
+      var bad = !inside && !edge;
+      vec.setAttribute('stroke', bad ? '#a23e20' : '#102c40');
+      vec.setAttribute('marker-end', bad ? 'url(#ah-amber)' : 'url(#ah-ink)');
+      var cN = svg.querySelector('.cN'), cT = svg.querySelector('.cT'), capL = svg.querySelector('.cap');
+      cN.setAttribute('x2', tx.toFixed(1));
+      cT.setAttribute('x1', tx.toFixed(1)); cT.setAttribute('x2', tx.toFixed(1)); cT.setAttribute('y2', ty.toFixed(1));
+      capL.setAttribute('x1', (tx - 8).toFixed(1)); capL.setAttribute('x2', (tx + 8).toFixed(1));
+      capL.setAttribute('y1', cy.toFixed(1)); capL.setAttribute('y2', cy.toFixed(1));
+      svg.querySelector('.tN').setAttribute('x', ((150 + tx) / 2).toFixed(1));
+      var tT = svg.querySelector('.tT'), tC = svg.querySelector('.tC');
+      tT.setAttribute('x', (tx + 8).toFixed(1)); tT.setAttribute('y', (ty - 4).toFixed(1));
+      tC.setAttribute('x', (tx + 12).toFixed(1)); tC.setAttribute('y', (cy + (Math.abs(cy - ty) < 16 ? (cy > ty ? 16 : -6) : 5)).toFixed(1));
+      var verdict = edge ? '원뿔 경계: 여유 0 N' : (inside ? '원뿔 안: 정적 해 있음' : '원뿔 밖: 이 위치에서 정적 해 없음');
+      var rel = edge ? '=' : (inside ? '≥' : '<');
+      $(id + 'cap').textContent = 's = ' + s.toFixed(2) + ' · N = ' + fmt(N, 2) + ' N, μN = ' + fmt(cap, 2) + ' N ' + rel + ' F/2 = ' + fmt(need, 2) + ' N. ' + verdict + '.';
+    }
+
+    function render(announce) {
+      var mu = parseFloat(muIn.value), F = parseFloat(fIn.value), s = parseFloat(sIn.value);
+      var LA = 20 * mu, LBmin = 8 * mu;
+      $('muOut').textContent = mu.toFixed(2);
+      $('loadOut').textContent = fmt(F, 1) + ' N';
+      $('progOut').textContent = s.toFixed(2);
+      muIn.setAttribute('aria-valuetext', mu.toFixed(2));
+      fIn.setAttribute('aria-valuetext', fmt(F, 1) + ' N');
+      sIn.setAttribute('aria-valuetext', s.toFixed(2));
+
+      // curves
+      var pts = [], ex = [];
+      for (var i = 0; i <= 200; i++) {
+        var si = i / 200, L = LB(si, mu);
+        pts.push(xs(si).toFixed(1) + ',' + yl(L).toFixed(2));
+        ex.push(xs(si).toFixed(1) + ',' + yl(Math.min(L, F)).toFixed(2));
+      }
+      $('lnB').setAttribute('d', 'M' + pts.join(' L'));
+      var yA = yl(LA), yF = yl(F);
+      $('lnA').setAttribute('y1', yA); $('lnA').setAttribute('y2', yA);
+      $('lnF').setAttribute('y1', yF); $('lnF').setAttribute('y2', yF);
+      if (F > LBmin + EPS) {
+        ex.push(X1 + ',' + yF.toFixed(2)); ex.push(X0 + ',' + yF.toFixed(2));
+        $('exB').setAttribute('points', ex.join(' '));
+      } else { $('exB').setAttribute('points', ''); }
+      if (F > LA + EPS) {
+        $('exA').setAttribute('points', X0 + ',' + yA + ' ' + X1 + ',' + yA + ' ' + X1 + ',' + yF + ' ' + X0 + ',' + yF);
+      } else { $('exA').setAttribute('points', ''); }
+      var iv = overloadB(mu, F);
+      var b1 = $('bnd1'), b2 = $('bnd2');
+      if (iv && !iv[2]) {
+        [[b1, iv[0]], [b2, iv[1]]].forEach(function (p) {
+          var x = xs(p[1]).toFixed(1);
+          p[0].setAttribute('x1', x); p[0].setAttribute('x2', x);
+          p[0].setAttribute('y1', yF.toFixed(1)); p[0].setAttribute('y2', Y0 + 4);
+        });
+      } else {
+        [b1, b2].forEach(function (l) { l.setAttribute('x1', 0); l.setAttribute('x2', 0); l.setAttribute('y1', 0); l.setAttribute('y2', 0); });
+      }
+      // margin marker at s = 0.5 for B
+      var xm = xs(0.5), yBm = yl(LBmin), mB = LBmin - F, mA = LA - F;
+      $('mgLine').setAttribute('x1', xm); $('mgLine').setAttribute('x2', xm);
+      $('mgLine').setAttribute('y1', yBm); $('mgLine').setAttribute('y2', yF);
+      var lbM = $('lbM');
+      lbM.textContent = '여유 ' + marginText(mB);
+      lbM.setAttribute('x', xm + 10);
+      lbM.setAttribute('y', clamp((yBm + yF) / 2 + 5, 52, 314));
+      var lbB = $('lbB');
+      lbB.textContent = 'B · 최소 ' + fmt(LBmin, 2) + ' N';
+      lbB.setAttribute('x', xm - 12);
+      lbB.setAttribute('text-anchor', 'end');
+      lbB.setAttribute('y', clamp(F < LBmin - EPS ? yBm - 10 : yBm + 22, 52, 314));
+      var lbA = $('lbA');
+      lbA.textContent = 'A · 20μ = ' + fmt(LA, 2) + ' N';
+      lbA.setAttribute('y', clamp(yA - 9, 52, 314));
+      var lbF = $('lbF');
+      lbF.textContent = '요구 F = ' + fmt(F, 1) + ' N';
+      lbF.setAttribute('y', clamp(Math.abs(yF - yA) < 18 && yF >= yA ? yF + 20 : yF - 9, 52, 314));
+      // cursor
+      var xc = xs(s);
+      $('cur').setAttribute('x1', xc); $('cur').setAttribute('x2', xc);
+      $('dotA').setAttribute('cx', xc); $('dotA').setAttribute('cy', yA);
+      $('dotB').setAttribute('cx', xc); $('dotB').setAttribute('cy', yl(LB(s, mu)));
+      var lbS = $('lbS');
+      lbS.textContent = 's = ' + s.toFixed(2);
+      lbS.setAttribute('x', clamp(xc, X0 + 22, X1 - 22));
+
+      // readout
+      $('roAend').textContent = fmt(LA, 2) + ' N';
+      $('roAmin').textContent = fmt(LA, 2) + ' N';
+      $('roBend').textContent = fmt(LA, 2) + ' N';
+      $('roBmin').textContent = fmt(LBmin, 2) + ' N (s = 0.5)';
+      var ra = $('roAmg'), rb = $('roBmg');
+      ra.textContent = marginText(mA); ra.className = marginClass(mA);
+      rb.textContent = marginText(mB); rb.className = marginClass(mB);
+
+      // sentence
+      var aTxt, bTxt;
+      if (Math.abs(mA) < EPS) aTxt = 'A는 경로 전체에서 요구 부하가 한계와 정확히 같은 경계입니다(최소 여유 0 N).';
+      else if (mA > 0) aTxt = 'A는 경로 전체에서 정적 평형이 가능합니다(최소 여유 ' + marginText(mA) + ').';
+      else aTxt = 'A는 경로 전체에서 요구 부하가 한계를 넘습니다(최소 여유 ' + marginText(mA) + ').';
+      if (Math.abs(mB) < EPS) bTxt = 'B는 s = 0.5에서 한계와 정확히 같은 경계입니다(최소 여유 0 N).';
+      else if (mB > 0) bTxt = 'B도 경로 전체에서 정적 평형이 가능합니다(최소 여유 ' + marginText(mB) + ').';
+      else bTxt = 'B는 ' + intervalText(iv) + '에서 요구 부하가 한계를 넘습니다(최소 여유 ' + marginText(mB) + ').';
+      var sentence = aTxt + ' ' + bTxt;
+      $('ceD').textContent = 'μ = ' + mu.toFixed(2) + ', F = ' + fmt(F, 1) + ' N. ' + sentence;
+      var liveEl = $('ceLive');
+      if (announce) {
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(function () { liveEl.textContent = sentence; }, 350);
+      } else { liveEl.textContent = sentence; }
+
+      // contact panels
+      var q = Math.sin(Math.PI * s);
+      panel('cpA', 10, mu, F, s);
+      panel('cpB', 10 - 6 * q * q, mu, F, s);
+    }
+
+    [muIn, fIn, sIn].forEach(function (el) { el.addEventListener('input', function () { render(true); }); });
+    $('btnReset').addEventListener('click', function () { muIn.value = 0.5; fIn.value = 6; sIn.value = 0.5; render(true); });
+    $('btnEdge').addEventListener('click', function () { muIn.value = 0.75; fIn.value = 6; sIn.value = 0.5; render(true); });
+    render(false);
+  }
+
+  /* ---------- nav: current section ---------- */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  if ('IntersectionObserver' in window && links.length) {
+    var map = {};
+    links.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting && map[e.target.id]) {
+          links.forEach(function (l) { l.removeAttribute('aria-current'); });
+          map[e.target.id].setAttribute('aria-current', 'location');
+        }
+      });
+    }, { rootMargin: '-35% 0px -60% 0px' });
+    Object.keys(map).forEach(function (id) { var el = $(id); if (el) io.observe(el); });
+  }
+})();
+</script>
+</body>
+</html>
