@@ -103,7 +103,7 @@ h3 .h3n{font-family:var(--mono);font-size:.8em;font-weight:500;color:var(--sea);
 figure{margin:2.2rem 0}
 figcaption{font-size:1rem;color:var(--muted);line-height:1.65;max-width:var(--measure);margin-top:.8rem}
 figcaption b{color:var(--ink)}
-.fig-no{font-family:var(--mono);font-size:.875rem;color:var(--ink);letter-spacing:.04em;margin-right:.5em}
+.fig-no{font-weight:700;color:var(--ink);margin-right:.6em}
 .eq{font-family:var(--math);font-size:1.18rem;margin:1.1rem 0;padding:.5rem 0 .5rem 1.25rem;border-left:1px solid var(--rule-strong);overflow-x:auto;white-space:nowrap;max-width:var(--measure)}
 .eq .note{font-family:var(--sans);font-size:.9375rem;color:var(--muted);margin-left:.8rem;white-space:normal}
 .key{display:inline-block;vertical-align:middle;margin:0 .3em 0 .1em}
@@ -116,7 +116,7 @@ ul.plain li,ol.plain li{margin:.35rem 0}
 .trip svg{display:block;width:100%;max-width:230px;height:auto}
 .trip h3{margin:.6rem 0 .2rem;font-size:1.12rem}
 .trip p{font-size:1rem;margin:0;color:var(--muted)}
-.trip .unit{font-family:var(--mono);font-size:.9375rem;color:var(--ink)}
+.trip .unit{font-weight:650;color:var(--ink)}
 @media (max-width:760px){.trip{grid-template-columns:minmax(0,1fr)}.trip figure{display:grid;grid-template-columns:120px minmax(0,1fr);gap:1rem;align-items:start}.trip h3{margin-top:0}}
 
 /* score table */
@@ -125,7 +125,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .scores{min-width:620px;font-size:1rem}
 .scores th,.scores td{padding:.5rem .55rem;text-align:right;border-bottom:1px solid var(--rule)}
 .scores thead th{font-weight:700;vertical-align:bottom;border-bottom:1.5px solid var(--ink)}
-.scores thead .grp th{font-family:var(--mono);font-weight:500;font-size:.8125rem;letter-spacing:.12em;color:var(--muted);text-align:center;border-bottom:1px solid var(--rule-strong);padding-bottom:.25rem}
+.scores thead .grp th{font-weight:600;font-size:.875rem;color:var(--muted);text-align:center;border-bottom:1px solid var(--rule-strong);padding-bottom:.25rem}
 .scores thead .grp th.first{text-align:left}
 .scores th[scope=row]{text-align:left;font-weight:650;white-space:nowrap}
 .scores td{color:var(--ink)}
@@ -149,7 +149,7 @@ tr.sel-a.sel-b .mk{background:linear-gradient(90deg,var(--ink) 50%,var(--teal) 5
 .dot-a{background:var(--ink);border-radius:50%}
 .dot-b{background:var(--teal);border-radius:1px}
 select{font:inherit;font-size:1rem;padding:.45rem .6rem;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);min-width:11rem;min-height:44px}
-.db-grp{font-family:var(--mono);font-size:.8125rem;letter-spacing:.12em;color:var(--muted);margin:1.1rem 0 .1rem}
+.db-grp{font-size:.875rem;font-weight:600;color:var(--muted);margin:1.1rem 0 .1rem}
 .db-row{display:grid;grid-template-columns:6.5rem minmax(0,1fr) 12.5rem;align-items:center;gap:1rem;min-height:46px;border-bottom:1px solid var(--rule)}
 .db-task{font-weight:650}
 .db-track{position:relative;margin:0 8px;height:30px;background-image:linear-gradient(to right,var(--rule) 1px,transparent 1px);background-size:25% 100%;border-right:1px solid var(--rule)}
@@ -173,7 +173,7 @@ select{font:inherit;font-size:1rem;padding:.45rem .6rem;border:1px solid var(--i
 
 /* w-chart & small charts */
 .chart-svg{display:block;width:100%;height:auto}
-.wfig svg{max-width:560px}
+.wfig svg{max-width:480px}
 .legend{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem;font-size:1rem;margin:.6rem 0 0;padding:0;list-style:none;color:var(--ink)}
 .legend li{display:inline-flex;align-items:center;gap:.5rem}
 .sw-line{display:inline-block;width:22px;height:0;border-top:2.5px solid}
@@ -216,6 +216,7 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem;margin-top:1.6rem}
 .contacts figure{margin:0}
 .contacts svg{display:block;width:100%;height:auto;max-width:330px}
+.contacts + .aside-note{margin-top:1.4rem}
 .contacts figcaption{font-size:1rem;margin-top:.3rem}
 @media (max-width:560px){.contacts{grid-template-columns:minmax(0,1fr)}}
 details{max-width:var(--measure);margin:1.4rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.7rem 0}
@@ -281,11 +282,11 @@ details[open] summary{margin-bottom:.6rem}
 .runs svg{display:block;width:100%;max-width:150px;height:auto}
 .verdict{border-left:3px solid var(--amber);padding:.2rem 0 .2rem 1.25rem;margin:2.4rem 0 0;max-width:var(--measure)}
 .verdict .lab{font-weight:800;margin-bottom:.35rem}
-.first{margin:2.6rem 0 0;max-width:46rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:1.2rem 0}
-.first dl{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.7rem 1.2rem;margin:0}
-.first dt{font-weight:800}
-.first dd{margin:0}
-@media (max-width:640px){.first dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.first dd{margin-bottom:.6rem}}
+.firstq{margin:2.6rem 0 0;max-width:46rem;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:1.2rem 0}
+.firstq dl{display:grid;grid-template-columns:7.2rem minmax(0,1fr);gap:.7rem 1.2rem;margin:0}
+.firstq dt{font-weight:800}
+.firstq dd{margin:0}
+@media (max-width:640px){.firstq dl{grid-template-columns:minmax(0,1fr);gap:.15rem}.firstq dd{margin-bottom:.6rem}}
 
 /* materials */
 .dl-list{list-style:none;margin:1.2rem 0 0;padding:0;max-width:52rem}
@@ -367,7 +368,7 @@ svg .mtx{font-family:var(--math);font-style:italic}
 <!-- ============ HERO ============ -->
 <section class="hero" aria-labelledby="page-title">
   <div>
-    <p class="kicker">RCI LAB / ROBOTIC HANDS · 학생 연구 프로젝트 · 2026.12</p>
+    <p class="kicker">RCI LAB / ROBOTIC HANDS · STUDENT RESEARCH · 2026.12</p>
     <h1 id="page-title">이 작업에는 어떤 로봇 손이 맞을까?</h1>
     <p class="lede">손가락 수나 관절 수만으로는 답하기 어렵습니다. 이 프로젝트는 질문의 기준을 손의 형상에서 <b>물체가 할 수 있는 일</b>로 옮깁니다. 손에 쥔 물체를 얼마나 옮기고, 얼마나 돌리고, 그동안 어떤 부하를 견디는지를 공통 좌표로 재고, 그 값만으로 처음 보는 손의 작업 적합도를 고를 수 있는지 검증합니다.</p>
     <dl class="state">
@@ -400,10 +401,10 @@ svg .mtx{font-family:var(--math);font-style:italic}
       <ellipse cx="230" cy="236" rx="50" ry="12" fill="#f4f7f5" stroke="#102c40" stroke-width="1.5"/>
       <line x1="230" y1="204" x2="230" y2="250" stroke="#425d6b" stroke-width="1" stroke-dasharray="12 4 2 4"/>
       <!-- friction cones (mu = 0.5) and contact forces -->
-      <polygon points="180,320 221.1,299.4 221.1,340.6" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
-      <polygon points="280,320 238.9,299.4 238.9,340.6" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
-      <line x1="180" y1="320" x2="214" y2="309.8" stroke="#102c40" stroke-width="2.2" marker-end="url(#ah-ink)"/>
-      <line x1="280" y1="320" x2="246" y2="309.8" stroke="#102c40" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+      <polygon points="180,320 224.7,297.6 224.7,342.4" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
+      <polygon points="280,320 235.3,297.6 235.3,342.4" fill="#00675f" fill-opacity=".15" stroke="#00675f" stroke-width="1.2"/>
+      <line x1="180" y1="320" x2="222" y2="307.4" stroke="#102c40" stroke-width="2.4" marker-end="url(#ah-ink)"/>
+      <line x1="280" y1="320" x2="238" y2="307.4" stroke="#102c40" stroke-width="2.4" marker-end="url(#ah-ink)"/>
       <!-- fingers: outlines then fills -->
       <g fill="none" stroke-linecap="round" stroke-linejoin="round">
         <g stroke="#102c40" stroke-width="28">
@@ -435,8 +436,8 @@ svg .mtx{font-family:var(--math);font-style:italic}
       <!-- axial load -->
       <line x1="230" y1="420" x2="230" y2="474" stroke="#a23e20" stroke-width="2.6" marker-end="url(#ah-amber)"/>
       <text x="244" y="466" font-size="19" class="mtx" fill="#102c40">F</text>
-      <text x="22" y="330" font-size="15" fill="#425d6b">접촉 1</text>
-      <text x="438" y="330" font-size="15" fill="#425d6b" text-anchor="end">접촉 2</text>
+      <text x="148" y="358" font-size="15" fill="#425d6b" text-anchor="end">접촉 1</text>
+      <text x="312" y="358" font-size="15" fill="#425d6b">접촉 2</text>
     </svg>
     <svg class="mini-svg" viewBox="0 0 460 172" role="img" aria-labelledby="miniT miniD">
       <title id="miniT">두 구동 설정이 경로를 따라 지탱할 수 있는 총부하</title>
@@ -585,31 +586,31 @@ svg .mtx{font-family:var(--math);font-style:italic}
     <div class="eq" role="math" aria-label="Wuji 빼기 Inspire 는 마이너스 52 곱하기 1 빼기 w 더하기 95와 3분의 1 곱하기 w 퍼센트포인트">Wuji − Inspire = −52(1 − <span class="m">w</span>) + 95⅓ <span class="m">w</span> <span class="note">(%p)</span></div>
     <p>입니다. <span class="m">w</span>가 6/17(약 35.3%)보다 크면 Wuji, 작으면 Inspire가 앞섭니다. 같은 두 차이가 손별로 따로 학습한 정책(π<sub>0.5</sub> + Ego-Pi)에서는 −28%p와 −5%p라서, 비중과 관계없이 Inspire가 앞섭니다.</p>
     <figure class="wfig">
-      <svg class="chart-svg" viewBox="0 0 480 260" role="img" aria-labelledby="wT wD">
+      <svg class="chart-svg" viewBox="0 0 390 260" role="img" aria-labelledby="wT wD">
         <title id="wT">전자레인지 비중에 따른 Wuji와 Inspire의 평균 성공률 차이</title>
         <desc id="wD">공동 정책 세 표현 평균에서는 차이가 비중 0에서 −52%p, 비중 1에서 +95⅓%p로 직선 변화하며 w = 6/17에서 0을 지난다. 손별 정책에서는 −28%p에서 −5%p로 변해 항상 0보다 작다.</desc>
-       <line x1="64" y1="150" x2="400" y2="150" stroke="#102c40" stroke-width="1.2"/>
-        <text x="58" y="155" font-size="14" fill="#425d6b" text-anchor="end">0</text>
-        <text x="70" y="48" font-size="14" fill="#425d6b">Wuji가 앞섬</text>
-        <text x="396" y="236" font-size="14" fill="#425d6b" text-anchor="end">Inspire가 앞섬</text>
-        <line x1="64" y1="183.6" x2="400" y2="156" stroke="#2f9e8f" stroke-width="2.2"/>
-        <rect x="60" y="179.6" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
-        <rect x="396" y="152" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
-        <line x1="64" y1="212.4" x2="400" y2="35.6" stroke="#102c40" stroke-width="2.2"/>
-        <circle cx="64" cy="212.4" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
-        <circle cx="400" cy="35.6" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
-        <circle cx="182.6" cy="150" r="5.5" fill="#fbfaf7" stroke="#102c40" stroke-width="2"/>
-        <line x1="182.6" y1="150" x2="182.6" y2="226" stroke="#102c40" stroke-width="1" stroke-dasharray="3 3"/>
-        <text x="176" y="138" font-size="14" fill="#102c40" text-anchor="end">w = 6/17 ≈ 35.3%</text>
-        <text x="58" y="217" font-size="14" fill="#102c40" text-anchor="end">−52</text>
-        <text x="58" y="188" font-size="14" fill="#102c40" text-anchor="end">−28</text>
-        <text x="410" y="40" font-size="14" fill="#102c40">+95⅓</text>
-        <text x="410" y="161" font-size="14" fill="#102c40">−5</text>
-        <g font-size="13" fill="#425d6b" text-anchor="middle"><text x="64" y="250">0%</text><text x="148" y="250">25%</text><text x="232" y="250">50%</text><text x="316" y="250">75%</text><text x="400" y="250">100%</text></g>
+        <line x1="56" y1="150" x2="330" y2="150" stroke="#102c40" stroke-width="1.2"/>
+        <text x="50" y="155" font-size="14" fill="#425d6b" text-anchor="end">0</text>
+        <text x="62" y="48" font-size="14" fill="#425d6b">Wuji가 앞섬</text>
+        <text x="326" y="208" font-size="14" fill="#425d6b" text-anchor="end">Inspire가 앞섬</text>
+        <line x1="56" y1="183.6" x2="330" y2="156" stroke="#2f9e8f" stroke-width="2.2"/>
+        <rect x="52" y="179.6" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
+        <rect x="326" y="152" width="8" height="8" fill="#2f9e8f" stroke="#fbfaf7" stroke-width="2"/>
+        <line x1="56" y1="212.4" x2="330" y2="35.6" stroke="#102c40" stroke-width="2.2"/>
+        <circle cx="56" cy="212.4" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+        <circle cx="330" cy="35.6" r="4.5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
+        <line x1="152.7" y1="150" x2="152.7" y2="228" stroke="#102c40" stroke-width="1" stroke-dasharray="3 3"/>
+        <circle cx="152.7" cy="150" r="5.5" fill="#fbfaf7" stroke="#102c40" stroke-width="2"/>
+        <text x="146" y="137" font-size="14" fill="#102c40" text-anchor="end">w = 6/17 ≈ 35.3%</text>
+        <text x="48" y="217" font-size="14" fill="#102c40" text-anchor="end">−52</text>
+        <text x="48" y="188" font-size="14" fill="#102c40" text-anchor="end">−28</text>
+        <text x="340" y="40" font-size="14" fill="#102c40">+95⅓</text>
+        <text x="340" y="161" font-size="14" fill="#102c40">−5</text>
+        <g font-size="14" fill="#425d6b" text-anchor="middle"><text x="56" y="250">0%</text><text x="124.5" y="250">25%</text><text x="193" y="250">50%</text><text x="261.5" y="250">75%</text><text x="330" y="250">100%</text></g>
       </svg>
       <ul class="legend">
-        <li><span class="sw-line" style="border-color:#102c40" aria-hidden="true"></span>공동 정책 Being-H0.5, 세 표현 평균</li>
-        <li><span class="sw-line" style="border-color:#2f9e8f" aria-hidden="true"></span>손별 정책 π<sub>0.5</sub> + Ego-Pi</li>
+        <li><span class="sw-line" style="border-color:#102c40" aria-hidden="true"></span><span>공동 정책 Being-H0.5, 세 표현 평균</span></li>
+        <li><span class="sw-line" style="border-color:#2f9e8f" aria-hidden="true"></span><span>손별 정책 π<sub>0.5</sub> + Ego-Pi</span></li>
       </ul>
       <figcaption><span class="fig-no">그림 2</span>가로축은 전자레인지 작업의 비중 <span class="m">w</span>, 세로축은 두 작업 가중평균 성공률의 차이(Wuji − Inspire, %p)입니다. 반올림된 원표 점수에서 나온 예이며 추정 불확실성을 포함하지 않습니다. 실물 손으로 일반화하지 않습니다.</figcaption>
     </figure>
@@ -696,29 +697,29 @@ svg .mtx{font-family:var(--math);font-style:italic}
           <svg class="chart-svg" id="ceChart" viewBox="0 0 640 372" role="img" aria-labelledby="ceT ceD">
             <title id="ceT">경로 진행률에 따른 두 설정의 부하 한계와 요구 부하</title>
             <desc id="ceD">μ = 0.5, F = 6 N에서 설정 A의 한계는 10 N으로 일정하고, 설정 B는 가운데에서 4 N까지 내려가 0.304 &lt; s &lt; 0.696에서 요구 부하를 넘는다.</desc>
-            <text x="60" y="22" font-size="15" fill="#425d6b">지탱할 수 있는 총부하 (N)</text>
+            <text x="48" y="22" font-size="15" fill="#425d6b">지탱할 수 있는 총부하 (N)</text>
             <g id="ceGrid" stroke="#d5e0e3" stroke-width="1">
-              <line x1="60" y1="40" x2="620" y2="40"/><line x1="60" y1="110" x2="620" y2="110"/><line x1="60" y1="180" x2="620" y2="180"/><line x1="60" y1="250" x2="620" y2="250"/>
+              <line x1="48" y1="40" x2="620" y2="40"/><line x1="48" y1="110" x2="620" y2="110"/><line x1="48" y1="180" x2="620" y2="180"/><line x1="48" y1="250" x2="620" y2="250"/>
             </g>
-            <line x1="60" y1="320" x2="620" y2="320" stroke="#9db3bb" stroke-width="1"/>
-            <g font-size="14" fill="#425d6b" text-anchor="end"><text x="52" y="45">20</text><text x="52" y="115">15</text><text x="52" y="185">10</text><text x="52" y="255">5</text><text x="52" y="325">0</text></g>
-            <g font-size="14" fill="#425d6b" text-anchor="middle"><text x="60" y="342">0</text><text x="200" y="342">0.25</text><text x="340" y="342">0.5</text><text x="480" y="342">0.75</text><text x="620" y="342">1</text></g>
-            <text x="620" y="366" font-size="14" fill="#425d6b" text-anchor="end">경로 진행률 s</text>
+            <line id="ceAxis" x1="48" y1="320" x2="620" y2="320" stroke="#9db3bb" stroke-width="1"/>
+            <g font-size="14" fill="#425d6b" text-anchor="end"><text x="40" y="45">20</text><text x="40" y="115">15</text><text x="40" y="185">10</text><text x="40" y="255">5</text><text x="40" y="325">0</text></g>
+            <g id="ceXt" font-size="14" fill="#425d6b" text-anchor="middle"><text x="48" y="342">0</text><text x="191" y="342">0.25</text><text x="334" y="342">0.5</text><text x="477" y="342">0.75</text><text x="620" y="342">1</text></g>
+            <text id="ceXl" x="620" y="366" font-size="14" fill="#425d6b" text-anchor="end">경로 진행률 s</text>
             <polygon id="exA" points="" fill="#a23e20" fill-opacity=".16"/>
             <polygon id="exB" points="" fill="#a23e20" fill-opacity=".2"/>
             <line id="cur" x1="340" y1="40" x2="340" y2="320" stroke="#425d6b" stroke-width="1" stroke-dasharray="2 3"/>
             <line id="lnA" x1="60" y1="180" x2="620" y2="180" stroke="#00675f" stroke-width="2.6"/>
             <path id="lnB" d="" fill="none" stroke="#102c40" stroke-width="2.6" stroke-linejoin="round"/>
             <line id="lnF" x1="60" y1="236" x2="620" y2="236" stroke="#a23e20" stroke-width="2" stroke-dasharray="7 5"/>
-            <g id="bnd" stroke="#a23e20" stroke-width="1.2"><line id="bnd1" x1="0" y1="0" x2="0" y2="0"/><line id="bnd2" x1="0" y1="0" x2="0" y2="0"/></g>
+            <g id="bnd" stroke="#a23e20" stroke-width="2"><line id="bnd1" x1="0" y1="0" x2="0" y2="0"/><line id="bnd2" x1="0" y1="0" x2="0" y2="0"/></g>
             <line id="mgLine" x1="340" y1="264" x2="340" y2="236" stroke="#102c40" stroke-width="1.5"/>
             <circle id="dotA" cx="340" cy="180" r="5" fill="#00675f" stroke="#fbfaf7" stroke-width="2"/>
             <circle id="dotB" cx="340" cy="264" r="5" fill="#102c40" stroke="#fbfaf7" stroke-width="2"/>
             <text id="lbA" x="614" y="172" font-size="15" fill="#102c40" text-anchor="end">A · 10 N</text>
             <text id="lbB" x="340" y="286" font-size="15" fill="#102c40" text-anchor="middle">B · 최소 4 N</text>
             <text id="lbF" x="66" y="228" font-size="15" fill="#102c40">요구 F = 6 N</text>
-            <text id="lbM" x="350" y="254" font-size="15" fill="#102c40" font-weight="700">여유 −2 N</text>
-            <text id="lbS" x="340" y="34" font-size="13" fill="#425d6b" text-anchor="middle">s = 0.50</text>
+            <text id="lbM" x="350" y="286" font-size="15" fill="#102c40" font-weight="700">여유 −2 N</text>
+            <text id="lbS" x="340" y="34" font-size="14" fill="#425d6b" text-anchor="middle">s = 0.50</text>
           </svg>
           <ul class="legend" aria-hidden="true">
             <li><span class="sw-line" style="border-color:#00675f"></span>A · 일정한 힘</li>
@@ -974,7 +975,7 @@ svg .mtx{font-family:var(--math);font-style:italic}
     <h2 id="h-plan">학생이 먼저 확인할 세 가지</h2>
     <p>아래는 제안한 실험 계획입니다. 새 로봇 시뮬레이션이나 실물 시험은 아직 하지 않았습니다. 수치와 후보 손은 사전 점검 뒤 실험 전에 확정합니다. 범위는 원통 하나의 반례에서 시작해, 다음 단계에서 네 손 × 세 시험 × 시작 파지 20개로 좁혔습니다. 조건 확대는 그 뒤의 일입니다.</p>
 
-    <div class="first">
+    <div class="firstq">
       <dl>
         <dt>첫 질문</dt><dd>같은 경로에서 중간 부하 한계만 바꾸면 결과가 갈리는가?</dd>
         <dt>첫 산출물</dt><dd>두 설정의 한계 곡선과 요구 부하를 겹친 그림 한 장, 그리고 최초 미끄럼 위치, 접촉 이탈, 목표 도달 여부와 예측과 달라진 이유를 적은 짧은 설명.</dd>
@@ -1219,7 +1220,21 @@ python reanalyze.py</code></pre>
   /* ---------- counterexample lab ---------- */
   var muIn = $('mu'), fIn = $('load'), sIn = $('prog');
   if (muIn && fIn && sIn) {
-    var X0 = 60, X1 = 620, Y0 = 320, KY = 14;
+    var X0 = 48, X1 = 620, Y0 = 320, KY = 14, chart = $('ceChart'), lastW = 0;
+    function layout() {
+      var w = Math.round(chart.parentNode.getBoundingClientRect().width) || 640;
+      w = Math.max(280, Math.min(w, 960));
+      if (w === lastW) return false;
+      lastW = w; X1 = w - 14;
+      chart.setAttribute('viewBox', '0 0 ' + w + ' 372');
+      Array.prototype.forEach.call(chart.querySelectorAll('#ceGrid line'), function (l) { l.setAttribute('x2', X1); });
+      ['ceAxis', 'lnA', 'lnF'].forEach(function (id) { $(id).setAttribute('x1', X0); $(id).setAttribute('x2', X1); });
+      Array.prototype.forEach.call(chart.querySelectorAll('#ceXt text'), function (tx, i) { tx.setAttribute('x', (X0 + (X1 - X0) * i / 4).toFixed(1)); });
+      $('ceXl').setAttribute('x', X1);
+      $('lbA').setAttribute('x', X1 - 6);
+      $('lbF').setAttribute('x', X0 + 6);
+      return true;
+    }
     var xs = function (s) { return X0 + (X1 - X0) * s; };
     var yl = function (L) { return Y0 - KY * L; };
     var LB = function (s, mu) { var q = Math.sin(Math.PI * s); return 2 * mu * (10 - 6 * q * q); };
@@ -1261,8 +1276,11 @@ python reanalyze.py</code></pre>
       capL.setAttribute('y1', cy.toFixed(1)); capL.setAttribute('y2', cy.toFixed(1));
       svg.querySelector('.tN').setAttribute('x', ((150 + tx) / 2).toFixed(1));
       var tT = svg.querySelector('.tT'), tC = svg.querySelector('.tC');
-      tT.setAttribute('x', (tx + 8).toFixed(1)); tT.setAttribute('y', (ty - 4).toFixed(1));
-      tC.setAttribute('x', (tx + 12).toFixed(1)); tC.setAttribute('y', (cy + (Math.abs(cy - ty) < 16 ? (cy > ty ? 16 : -6) : 5)).toFixed(1));
+      var yT, yC;
+      if (ty > cy + EPS) { yT = ty + 17; yC = cy - 5; }
+      else { yC = cy + 5; yT = Math.min(ty - 6, yC - 17); }
+      tT.setAttribute('x', (tx + 10).toFixed(1)); tT.setAttribute('y', Math.max(16, yT).toFixed(1));
+      tC.setAttribute('x', (tx + 12).toFixed(1)); tC.setAttribute('y', Math.max(30, yC).toFixed(1));
       var verdict = edge ? '원뿔 경계: 여유 0 N' : (inside ? '원뿔 안: 정적 해 있음' : '원뿔 밖: 이 위치에서 정적 해 없음');
       var rel = edge ? '=' : (inside ? '≥' : '<');
       $(id + 'cap').textContent = 's = ' + s.toFixed(2) + ' · N = ' + fmt(N, 2) + ' N, μN = ' + fmt(cap, 2) + ' N ' + rel + ' F/2 = ' + fmt(need, 2) + ' N. ' + verdict + '.';
@@ -1302,7 +1320,7 @@ python reanalyze.py</code></pre>
         [[b1, iv[0]], [b2, iv[1]]].forEach(function (p) {
           var x = xs(p[1]).toFixed(1);
           p[0].setAttribute('x1', x); p[0].setAttribute('x2', x);
-          p[0].setAttribute('y1', yF.toFixed(1)); p[0].setAttribute('y2', Y0 + 4);
+          p[0].setAttribute('y1', Y0 - 10); p[0].setAttribute('y2', Y0);
         });
       } else {
         [b1, b2].forEach(function (l) { l.setAttribute('x1', 0); l.setAttribute('x2', 0); l.setAttribute('y1', 0); l.setAttribute('y2', 0); });
@@ -1314,12 +1332,12 @@ python reanalyze.py</code></pre>
       var lbM = $('lbM');
       lbM.textContent = '여유 ' + marginText(mB);
       lbM.setAttribute('x', xm + 10);
-      lbM.setAttribute('y', clamp((yBm + yF) / 2 + 5, 52, 314));
+      lbM.setAttribute('y', clamp(Math.max(yBm, yF) + 22, 52, 306));
       var lbB = $('lbB');
       lbB.textContent = 'B · 최소 ' + fmt(LBmin, 2) + ' N';
       lbB.setAttribute('x', xm - 12);
       lbB.setAttribute('text-anchor', 'end');
-      lbB.setAttribute('y', clamp(F < LBmin - EPS ? yBm - 10 : yBm + 22, 52, 314));
+      lbB.setAttribute('y', clamp(F < LBmin - EPS ? yBm - 10 : yBm + 22, 52, 306));
       var lbA = $('lbA');
       lbA.textContent = 'A · 20μ = ' + fmt(LA, 2) + ' N';
       lbA.setAttribute('y', clamp(yA - 9, 52, 314));
@@ -1355,10 +1373,9 @@ python reanalyze.py</code></pre>
       var sentence = aTxt + ' ' + bTxt;
       $('ceD').textContent = 'μ = ' + mu.toFixed(2) + ', F = ' + fmt(F, 1) + ' N. ' + sentence;
       var liveEl = $('ceLive');
-      if (announce) {
-        clearTimeout(liveTimer);
-        liveTimer = setTimeout(function () { liveEl.textContent = sentence; }, 350);
-      } else { liveEl.textContent = sentence; }
+      var setLive = function () { if (liveEl.textContent !== sentence) liveEl.textContent = sentence; };
+      clearTimeout(liveTimer);
+      if (announce) liveTimer = setTimeout(setLive, 350); else setLive();
 
       // contact panels
       var q = Math.sin(Math.PI * s);
@@ -1369,7 +1386,13 @@ python reanalyze.py</code></pre>
     [muIn, fIn, sIn].forEach(function (el) { el.addEventListener('input', function () { render(true); }); });
     $('btnReset').addEventListener('click', function () { muIn.value = 0.5; fIn.value = 6; sIn.value = 0.5; render(true); });
     $('btnEdge').addEventListener('click', function () { muIn.value = 0.75; fIn.value = 6; sIn.value = 0.5; render(true); });
+    layout();
     render(false);
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () { if (layout()) render(false); }, 120);
+    });
   }
 
   /* ---------- nav: current section ---------- */
