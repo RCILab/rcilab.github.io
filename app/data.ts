@@ -167,7 +167,7 @@ export const newsItems: NewsItem[] = [
     category: "Publication",
     title: "Our FIRe paper by Bohyeong Pak and Hyunho Cho has been accepted to IEEE Robotics and Automation Letters.",
     detail: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†, “FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models,” IEEE Robotics and Automation Letters, 2026.",
-    href: "https://rcilab.github.io/FIRe/",
+    href: "https://rcilab.khu.ac.kr/FIRe/",
   },
   {
     date: "2026.12",
@@ -728,7 +728,10 @@ export const publications: Publication[] = [
     title: "FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models",
     authors: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†",
     note: "Accepted",
-    links: [{ label: "Project", href: "https://rcilab.github.io/FIRe/" }],
+    links: [
+      { label: "Paper", href: "https://rcilab.khu.ac.kr/FIRe/paper.pdf" },
+      { label: "Project", href: "https://rcilab.khu.ac.kr/FIRe/" },
+    ],
   },
   {
     year: "2026",
