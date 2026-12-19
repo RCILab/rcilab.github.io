@@ -165,8 +165,8 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Publication",
-    title: "Our FIRe paper by Bohyeong Pak has been accepted to IEEE Robotics and Automation Letters.",
-    detail: "Bohyeong Pak, Hyunho Cho, Haeseong Lee†, Sanghyun Kim†, “FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models,” IEEE Robotics and Automation Letters, 2026.",
+    title: "Our FIRe paper by Bohyeong Pak and Hyunho Cho has been accepted to IEEE Robotics and Automation Letters.",
+    detail: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†, “FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models,” IEEE Robotics and Automation Letters, 2026.",
     href: "https://rcilab.github.io/FIRe/",
   },
   {
@@ -726,7 +726,7 @@ export const publications: Publication[] = [
     type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
     title: "FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models",
-    authors: "Bohyeong Pak, Hyunho Cho, Haeseong Lee†, Sanghyun Kim†",
+    authors: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†",
     note: "Accepted",
     links: [{ label: "Project", href: "https://rcilab.github.io/FIRe/" }],
   },
