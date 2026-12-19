@@ -738,7 +738,10 @@ export const publications: Publication[] = [
     authors: "Daum Park, Sanghyun Kim†",
     note: "Accepted",
     jcr: "10.8%",
-    links: [{ label: "Project", href: "https://rcilab.khu.ac.kr/graft/" }],
+    links: [
+      { label: "Paper", href: "https://rcilab.khu.ac.kr/graft/paper.pdf" },
+      { label: "Project", href: "https://rcilab.khu.ac.kr/graft/" },
+    ],
   },
   {
     year: "2026",
