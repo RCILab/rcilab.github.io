@@ -729,8 +729,8 @@ export const publications: Publication[] = [
     authors: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†",
     note: "Accepted",
     links: [
-      { label: "Paper", href: "https://rcilab.khu.ac.kr/FIRe/paper.pdf" },
       { label: "Project", href: "https://rcilab.khu.ac.kr/FIRe/" },
+      { label: "Paper", href: "https://rcilab.khu.ac.kr/FIRe/paper.pdf" },
     ],
   },
   {
@@ -742,8 +742,8 @@ export const publications: Publication[] = [
     note: "Accepted",
     jcr: "10.8%",
     links: [
-      { label: "Paper", href: "https://rcilab.khu.ac.kr/graft/paper.pdf" },
       { label: "Project", href: "https://rcilab.khu.ac.kr/graft/" },
+      { label: "Paper", href: "https://rcilab.khu.ac.kr/graft/paper.pdf" },
     ],
   },
   {
