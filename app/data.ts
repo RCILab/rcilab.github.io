@@ -165,6 +165,13 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Publication",
+    title: "Our FIRe paper by Bohyeong Pak has been accepted to IEEE Robotics and Automation Letters.",
+    detail: "Bohyeong Pak, Hyunho Cho, Haeseong Lee†, Sanghyun Kim†, “FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models,” IEEE Robotics and Automation Letters, 2026.",
+    href: "https://rcilab.github.io/FIRe/",
+  },
+  {
+    date: "2026.12",
+    category: "Publication",
     title: "Our GRAFT paper by Daum Park has been accepted to IEEE Transactions on Automation Science and Engineering.",
     detail: "Daum Park, Sanghyun Kim†, “Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators,” IEEE Transactions on Automation Science and Engineering, 2026.",
     href: "https://rcilab.khu.ac.kr/graft/",
@@ -615,15 +622,6 @@ export const inProgressPublications: Publication[] = [
   {
     year: "2026",
     type: "International Journal",
-    venue: "IEEE Robotics and Automation Letters",
-    title: "Title Withheld (Force-Informed VLA Residual Policy)",
-    authors: "Bohyeong Pak, Hyunho Cho, Haeseong Lee†, Sanghyun Kim†",
-    note: "In Revision",
-    links: [{ label: "Project", href: "https://rcilab.github.io/FIRe/" }],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
     venue: "Simulation Modelling Practice and Theory",
     title: "Fidelity Is Not Identification: Structure-Aware Calibration of Robot Digital Twins",
     authors: "Suhwan Park, Jihwan Lee, Jiyong Park, Sanghyun Kim†",
@@ -723,6 +721,15 @@ export const inProgressPublications: Publication[] = [
 ];
 
 export const publications: Publication[] = [
+  {
+    year: "2026",
+    type: "International Journal",
+    venue: "IEEE Robotics and Automation Letters",
+    title: "FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models",
+    authors: "Bohyeong Pak, Hyunho Cho, Haeseong Lee†, Sanghyun Kim†",
+    note: "Accepted",
+    links: [{ label: "Project", href: "https://rcilab.github.io/FIRe/" }],
+  },
   {
     year: "2026",
     type: "International Journal",
