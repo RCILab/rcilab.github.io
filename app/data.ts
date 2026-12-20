@@ -164,6 +164,13 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Grant",
+    title: "RCI Lab completed a technology transfer to Blue Robin.",
+    detail: "기술명: 양팔 로봇의 제약조건을 고려한 양팔 모션 플래닝 (PR-MPPI) · 구분: 기술이전(노하우) · 이전기업: 블루로빈",
+    href: "https://rcilab.khu.ac.kr/prmppi/",
+  },
+  {
+    date: "2026.12",
     category: "Publication",
     title: "Our FIRe paper by Bohyeong Pak and Hyunho Cho has been accepted to IEEE Robotics and Automation Letters.",
     detail: "Bohyeong Pak*, Hyunho Cho*, Haeseong Lee†, Sanghyun Kim†, “FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models,” IEEE Robotics and Automation Letters, 2026.",
