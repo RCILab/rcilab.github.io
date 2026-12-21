@@ -164,6 +164,13 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Media",
+    title: "Our RMRRT research by Minhyeong Kang (IEEE Transactions on Robotics) was featured in JoongAng Ilbo and Veritas Alpha.",
+    detail: "경희대 김상현 교수팀, 기존 대표 기법보다 135배 빠른 로봇 경로계획 기술 'RMRRT' 개발 — 중앙일보·베리타스알파 보도",
+    href: "https://www.joongang.co.kr/article/25489367",
+  },
+  {
+    date: "2026.12",
     category: "Grant",
     title: "RCI Lab completed a technology transfer to Blue Robin.",
     detail: "기술명: 양팔 로봇의 제약조건을 고려한 양팔 모션 플래닝 (PR-MPPI) · 구분: 기술이전(노하우) · 이전기업: 블루로빈",
