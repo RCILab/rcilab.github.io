@@ -736,6 +736,31 @@ export const inProgressPublications: Publication[] = [
 
 export const publications: Publication[] = [
   {
+    year: "2027",
+    type: "International Journal",
+    venue: "IEEE Robotics and Automation Letters",
+    title: "GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Mean Estimation",
+    authors: "Leesai Park*, Jiho Hong*, Sanghyun Kim†",
+    links: [
+      { label: "DOI", href: "https://doi.org/10.1109/LRA.2026.3761632" },
+      { label: "Project", href: "https://rcilab.khu.ac.kr/grace/" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2607.21661" },
+    ],
+  },
+  {
+    year: "2027",
+    type: "International Journal",
+    venue: "IEEE Transactions on Robotics",
+    title: "RMRRT: Riemannian Barrier Metric RRT for Inequality-Aware Steering on Equality Manifolds",
+    authors: "Minhyeong Kang, Sanghyun Kim†",
+    jcr: "9.4%",
+    links: [
+      { label: "DOI", href: "https://doi.org/10.1109/TRO.2026.3758139" },
+      { label: "Project", href: "https://rcilab.khu.ac.kr/rmrrt/" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2610.06863" },
+    ],
+  },
+  {
     year: "2026",
     type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
@@ -753,9 +778,9 @@ export const publications: Publication[] = [
     venue: "IEEE Transactions on Automation Science and Engineering",
     title: "Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators",
     authors: "Daum Park, Sanghyun Kim†",
-    note: "Accepted",
     jcr: "10.8%",
     links: [
+      { label: "DOI", href: "https://doi.org/10.1109/TASE.2026.3765777" },
       { label: "Project", href: "https://rcilab.khu.ac.kr/graft/" },
       { label: "Paper", href: "https://rcilab.khu.ac.kr/graft/paper.pdf" },
     ],
@@ -770,31 +795,6 @@ export const publications: Publication[] = [
       { label: "DOI", href: "https://doi.org/10.1109/LRA.2026.3761676" },
       { label: "Project", href: "https://rcilab.khu.ac.kr/prmppi/" },
       { label: "arXiv", href: "https://arxiv.org/abs/2608.07573" },
-    ],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "IEEE Robotics and Automation Letters",
-    title: "GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Mean Estimation",
-    authors: "Leesai Park*, Jiho Hong*, Sanghyun Kim†",
-    links: [
-      { label: "DOI", href: "https://doi.org/10.1109/LRA.2026.3761632" },
-      { label: "Project", href: "https://rcilab.khu.ac.kr/grace/" },
-      { label: "arXiv", href: "https://arxiv.org/abs/2607.21661" },
-    ],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "IEEE Transactions on Robotics",
-    title: "RMRRT: Riemannian Barrier Metric RRT for Inequality-Aware Steering on Equality Manifolds",
-    authors: "Minhyeong Kang, Sanghyun Kim†",
-    jcr: "9.4%",
-    links: [
-      { label: "DOI", href: "https://doi.org/10.1109/TRO.2026.3758139" },
-      { label: "Project", href: "https://rcilab.khu.ac.kr/rmrrt/" },
-      { label: "arXiv", href: "https://arxiv.org/abs/2610.06863" },
     ],
   },
   {
