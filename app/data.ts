@@ -761,6 +761,15 @@ export const publications: Publication[] = [
     ],
   },
   {
+    year: "2027",
+    type: "International Journal",
+    venue: "Information Sciences",
+    title: "High-Performance Fixed-Time Active Fault-Tolerant Control of Robotic Manipulators via Sparse Physics-Informed Dynamics Learning",
+    authors: "Thanh Nguyen Truong, Sanghyun Kim†",
+    jcr: "18.2%",
+    links: [{ label: "DOI", href: "https://doi.org/10.1016/j.ins.2026.124001" }],
+  },
+  {
     year: "2026",
     type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
@@ -825,15 +834,6 @@ export const publications: Publication[] = [
     title: "유계 참조 보상과 조향률 제약을 통한 이중 조향 이동로봇의 정밀 도킹 성능 개선",
     authors: "손재락, 심재훈†, 김상현†",
     note: "Accepted",
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "Information Sciences",
-    title: "High-Performance Fixed-Time Active Fault-Tolerant Control of Robotic Manipulators via Sparse Physics-Informed Dynamics Learning",
-    authors: "Thanh Nguyen Truong, Sanghyun Kim†",
-    jcr: "18.2%",
-    links: [{ label: "DOI", href: "https://doi.org/10.1016/j.ins.2026.124001" }],
   },
   {
     year: "2026",
