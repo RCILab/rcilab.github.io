@@ -172,6 +172,12 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Grant",
+    title: "RCI Lab won a follow-up grant from Roboe Technologies.",
+    detail: "과제명: MGR-XL 플랫폼 기반 박스 상차 자동화 기술 개발 · 과제형태: 산학협력 · 지원기관: 로보에 테크놀로지 · 수행기간: 2026–2027",
+  },
+  {
+    date: "2026.12",
+    category: "Grant",
     title: "RCI Lab completed a technology transfer to Blue Robin.",
     detail: "기술명: 양팔 로봇의 제약조건을 고려한 양팔 모션 플래닝 (PR-MPPI) · 구분: 기술이전(노하우) · 이전기업: 블루로빈",
     href: "https://rcilab.khu.ac.kr/prmppi/",
