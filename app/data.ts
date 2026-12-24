@@ -164,6 +164,13 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Lab",
+    title: "RCI Lab delivered Christmas gifts to the children of Dong Kwang Won.",
+    detail: "RCI Lab 일동이 사회복지법인 동광원을 방문해 아동들에게 크리스마스 선물 44개(약 400만 원 상당)를 전달했습니다. 사진은 Pictures에서 확인할 수 있습니다.",
+    href: "/picture/#dongkwangwon-donation",
+  },
+  {
+    date: "2026.12",
     category: "Media",
     title: "Our RMRRT research by Minhyeong Kang (IEEE Transactions on Robotics) was featured in JoongAng Ilbo and Veritas Alpha.",
     detail: "경희대 김상현 교수팀, 기존 대표 기법보다 135배 빠른 로봇 경로계획 기술 'RMRRT' 개발 — 중앙일보·베리타스알파 보도",

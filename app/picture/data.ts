@@ -30,6 +30,14 @@ export const pictureYears: PictureYear[] = [
     ],
     photos: [
       {
+        src: "/pictures/2026/dongkwangwon-donation.jpg",
+        width: 1600,
+        height: 1010,
+        id: "dongkwangwon-donation",
+        alt: "RCI Lab members and a Dong Kwang Won staff member with wrapped Christmas gifts in front of Dong Kwang Won",
+        caption: "사회복지법인 동광원 후원물품 전달식 (2026.12.24). RCI Lab 일동이 동광원 아동들에게 크리스마스 선물 44개(약 400만 원 상당)를 전달했습니다.",
+      },
+      {
         src: "/pictures/2026/drama-consultation-credits.png",
         width: 1142,
         height: 674,
