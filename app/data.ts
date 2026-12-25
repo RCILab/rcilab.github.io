@@ -245,6 +245,12 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.11",
     category: "Grant",
+    title: "RCI Lab won a grant from the Korea Institute of Science and Technology.",
+    detail: "과제명: 휴머노이드 전신을 활용한 학습론 분석 및 전신 데이터 수집 · 과제형태: 연구용역 · 지원기관: 한국과학기술연구원 · 수행기간: 2026–2027",
+  },
+  {
+    date: "2026.11",
+    category: "Grant",
     title: "RCI Lab won a grant from Wonik Robotics.",
     detail: "과제명: 시뮬레이션 상 AGV(QD·SD 타입) 자율주행 환경 구축 및 SLAM·주행계획 개발 · 과제형태: 산학협력 · 지원기관: 원익로보틱스 · 수행기간: 2026",
   },
@@ -336,7 +342,7 @@ export const newsItems: NewsItem[] = [
     date: "2026.07",
     category: "Grant",
     title: "RCI Lab won a grant from ENOZ.",
-    detail: "과제명: 휴머노이드 교육 자문 용역 · 과제형태: 산학협력 · 지원기관: 이앤오즈 · 수행기간: 2026",
+    detail: "과제명: 휴머노이드 교육 프로그램을 위한 자문 용역 · 과제형태: 산학협력 · 지원기관: 이앤오즈 · 수행기간: 2026",
   },
   {
     date: "2026.07",
@@ -362,7 +368,7 @@ export const newsItems: NewsItem[] = [
     date: "2026.07",
     category: "Grant",
     title: "RCI Lab won a grant from the Korea Institute of Machinery & Materials.",
-    detail: "과제명: 이동형 휴머노이드 동작제어 SW · 과제형태: 연구용역 · 지원기관: 한국기계연구원 · 수행기간: 2026",
+    detail: "과제명: 이동형 휴머노이드 동작제어 SW 학술 용역 · 과제형태: 연구용역 · 지원기관: 한국기계연구원 · 수행기간: 2026",
   },
   {
     date: "2026.06",
@@ -380,7 +386,7 @@ export const newsItems: NewsItem[] = [
     date: "2026.05",
     category: "Grant",
     title: "RCI Lab won a grant from the Korea Research Institute of Ships and Ocean Engineering.",
-    detail: "과제명: 피지컬 AI 기반 해양 다자유도 로봇의 통합 제어 기법 연구 · 과제형태: 정부·연구소과제(학연공동연구사업) · 지원기관: 선박해양플랜트연구소 · 수행기간: 2026",
+    detail: "과제명: 피지컬 AI 기반 해양 다자유도 로봇의 전신제어 기법 연구 · 과제형태: 정부·연구소과제(학연공동연구사업) · 지원기관: 선박해양플랜트연구소 · 수행기간: 2026",
   },
   {
     date: "2026.05",

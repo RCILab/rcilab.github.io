@@ -72,7 +72,7 @@ export const archiveNewsByYear: ArchiveYear[] = [
       { date: "2024.07", category: "Lab", title: "RCI Lab filed a patent on whole-body control of a hybrid cable-driven robot with a manipulator." },
       { date: "2024.07", category: "Publication", title: "Whole-body Control of Redundant Hybrid Cable-Driven Robot with Manipulator was accepted to Nonlinear Dynamics." },
       { date: "2024.07", category: "Lab", title: "RCI Lab registered lunar-rover autonomous-driving simulation software." },
-      { date: "2024.06", category: "Grant", title: "RCI Lab developed traversability estimation for outdoor patrol robots with HL Mando." },
+      { date: "2024.06", category: "Grant", title: "RCI Lab developed traversability estimation for outdoor mobile robots with HL Mando." },
       { date: "2024.06", category: "Lab", title: "Prof. Sanghyun Kim visited Stanford University for research collaboration with Prof. Oussama Khatib." },
       { date: "2024.05", category: "Grant", title: "RCI Lab began an autonomous battery-swapping robot project supported by the Ministry of SMEs and Startups." },
       { date: "2024.05", category: "Grant", title: "RCI Lab began bridge-inspection robot control-system development with KICT." },
