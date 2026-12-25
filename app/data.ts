@@ -179,6 +179,12 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Grant",
+    title: "RCI Lab won a grant from the Agency for Defense Development, in collaboration with Inha University.",
+    detail: "과제명: 휴대용(플랫폼탑재용) 동시적 위치추정 및 지도작성 모듈 구현 용역 중 맵핑 데이터 시뮬레이션 연계 용역 · 과제형태: 정부·연구소과제(위탁연구, 주관: 인하대학교) · 지원기관: 국방과학연구소 · 수행기간: 2026–2028",
+  },
+  {
+    date: "2026.12",
+    category: "Grant",
     title: "RCI Lab won a follow-up grant from Roboe Technologies.",
     detail: "과제명: MGR-XL 플랫폼 기반 박스 상차 자동화 기술 개발 · 과제형태: 산학협력 · 지원기관: 로보에 테크놀로지 · 수행기간: 2026–2027",
   },
