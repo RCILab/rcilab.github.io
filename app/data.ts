@@ -545,7 +545,7 @@ export const inProgressPublications: Publication[] = [
     year: "2026",
     type: "International Journal",
     venue: "SLAS Technology",
-    title: "LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation",
+    title: "From Natural-Language Instructions to Physical Execution: Constrained Task and Motion Planning with Tool Changing for Self-Driving Chemistry Laboratories",
     authors: "Bohyeong Pak*, Hyunho Cho*, Sanghyun Kim†",
     note: "Under Review",
     links: [{ label: "Project", href: "http://rcilab.khu.ac.kr/auto_chem" }],
