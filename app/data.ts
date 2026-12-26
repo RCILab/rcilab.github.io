@@ -542,6 +542,15 @@ export const inProgressPublications: Publication[] = [
     note: "In Preparation",
   },
   {
+    year: "2026",
+    type: "International Journal",
+    venue: "SLAS Technology",
+    title: "LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation",
+    authors: "Bohyeong Pak*, Hyunho Cho*, Sanghyun Kim†",
+    note: "Under Review",
+    links: [{ label: "Project", href: "http://rcilab.khu.ac.kr/auto_chem" }],
+  },
+  {
     year: "2027",
     type: "International Conference",
     venue: "Robotics: Science and Systems",
@@ -747,15 +756,6 @@ export const inProgressPublications: Publication[] = [
       { label: "Project", href: "https://rcilab.khu.ac.kr/bkmbd/" },
       { label: "arXiv", href: "https://arxiv.org/abs/2609.28920" },
     ],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "IEEE Access",
-    title: "LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation",
-    authors: "Bohyeong Pak*, Hyunho Cho*, Sanghyun Kim†",
-    note: "In Revision",
-    links: [{ label: "Project", href: "http://rcilab.khu.ac.kr/auto_chem" }],
   },
 ];
 
