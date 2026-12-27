@@ -506,6 +506,17 @@ showOpen();
   try { const r = await call(); open = r.open !== false; showOpen(); if (step === 3) renderBallot(); else update(); }
   catch (e) { setChip('서버에 연결하지 못함', true); }
 })();
+
+/* 브라우저가 저장해 둔 옛 페이지로 열렸으면(후보 번호가 달라 표가 다른 사람에게 감) 한 번 새로고침. 확인에 실패하면 그대로 씀 */
+(async src => {
+  try {
+    const r = await fetch(location.pathname, {cache: 'no-store'}), t = await r.text();
+    if (!r.ok || !t.includes('const CATS') || t.includes(src)) return;
+    if (Date.now() - (+sessionStorage.getItem('ricra26-fresh') || 0) < 60000) return;   /* 새로고침 반복 방지 */
+    sessionStorage.setItem('ricra26-fresh', Date.now());
+    location.reload();
+  } catch (e) {}
+})(document.currentScript.textContent);
 }
 </script>
 </body>
