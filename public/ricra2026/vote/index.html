@@ -257,26 +257,27 @@ const API = 'https://script.google.com/macros/s/AKfycby8hcq41fm_Bu1DQ1hQKJLqkgsZ
 
 const CATS = [
  {k:'s1', no:1, title:'Constrained Optimal Control & Motion Planning', c:[
-  ['P11','박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Estimation'],
-  ['P12','이슬찬','Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators'],
+  ['P11','박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Mean Estimation'],
+  ['P12','박보형','Diffeomorphic Transforms of Stable Dynamical Systems on the Closed-Chain Manifold'],
   ['P13','박수환','HiP-MPPI: Hierarchical Projection for Prioritized Constraint Handling in Model Predictive Path Integral Control'],
   ['P14','이강민','Linear or Bilinear: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control'],
-  ['P15','강민형','Walking on a Geometry of Its Own: Finsler Motion Generation for Asymmetric Robots'],
+  ['P15','김민서','Convex Sets for Robot Motion Planning: Integrating IRIS-Based Region Generation with GCS Trajectory Optimization'],
   ['P16','박다움','Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators']]},
  {k:'s2', no:2, title:'Autonomous Navigation & Field Robotics', c:[
   ['P21','박성산','TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds'],
-  ['P22','정은빈','From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses'],
-  ['P23','정태현','Precision-Driven Active Sensing for Robotic Radiation Source-Strength Estimation under Exposure Constraints'],
+  ['P22','정은빈','Belief-Triggered Global Replanning for Lunar Rovers Using Spatial Correlation in Terrain Cost Estimation'],
+  ['P23','정태현','Precision-Driven Adaptive Measurement Planning for Estimating Radiation Source Strengths under Exposure Constraints'],
   ['P24','박찬진','Vision-Language-Guided Harvestability Assessment and Amodal 3D Localization of Greenhouse Tomatoes'],
-  ['P25','조민재','Quad Drive 기반 AGV의 배치 구조별 역기구학 해석 및 주행 제어 로직 구현']]},
+  ['P25','조민재','Kinematic Analysis and Mode Transition Control for Diagonal Configuration Quad-Drive AGV']]},
  {k:'s3', no:3, title:'Manipulation, VLA & AI-based Robot Applications', c:[
-  ['P31','박보형','DIVAS: Diffeomorphic Imitation via Augmentation from a Single Demonstration'],
+  ['P31','이슬찬','Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators'],
   ['P32','홍지호','FACE: Contact-Aware Imitation Learning Through Contact Factorization'],
-  ['P33','조현호','LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation'],
+  ['P33','조현호','FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models'],
   ['P34','유현준','SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model'],
-  ['P35','임진환','A VLA Model for Crop-Harvesting Robots in Unstructured Environments']]}
+  ['P35','임진환','Toward Vision-Language-Action Based Strawberry Harvesting in Unstructured Environments'],
+  ['P36','강민형','Walking on a Geometry of Its Own: Finsler Motion Generation from Capabilities']]}
 ];
-const OTHERS = ['정윤혁','박지용','이지환','이주찬','김민서','이다한'];   /* 포스터 발표가 없는 투표자(튜토리얼 발표자 포함). 교수님은 투표하지 않음 */
+const OTHERS = ['정윤혁','박지용','이지환','이주찬','이다한'];   /* 포스터 발표가 없는 투표자(튜토리얼 발표자 포함). 교수님은 투표하지 않음 */
 const ADMIN = '관리자';
 const BY = {}; CATS.forEach(c => BY[c.k] = c);
 const NAME = {}; CATS.forEach(c => c.c.forEach(x => NAME[x[0]] = x[1]));

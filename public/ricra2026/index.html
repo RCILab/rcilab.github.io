@@ -169,8 +169,7 @@ time{font-variant-numeric:tabular-nums lining-nums}
  <div class="sub">
   <nav class="acts" aria-label="바로가기">
    <a class="btn ghost" href="/ricra2026/RICRA2026_program.pdf">프로그램 요약 PDF <span>↓</span></a>
-   <!-- 포스터 모음 PDF: 파일이 오면 이 span을 <a class="btn ghost" href="/ricra2026/RICRA2026_posters.pdf">포스터 모음 PDF <span>↓</span></a> 로 바꿈 -->
-   <span class="btn ghost off" aria-disabled="true">포스터 모음 PDF <em>준비 중</em></span>
+   <a class="btn ghost" href="/ricra2026/RICRA2026_posters.pdf">포스터 모음 PDF <span>↓</span></a>
    <a class="btn vote" href="/ricra2026/vote/">시상 투표 <span>→</span></a>
   </nav>
  </div>
@@ -234,32 +233,33 @@ ricraKV(document.getElementById('kv'), document.getElementById('kvTop'));
    시간은 아래 길이 설정으로 12:00부터 자동 계산됨. 마지막 '포스터 정리 · 식당 이동'이 18:00 저녁까지 남는 시간을 채움. */
 const S = [
  {name:'Constrained Optimal Control & Motion Planning', ko:'제약 최적 제어·모션 플래닝', p:[
-  ['박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Estimation','IEEE RAL',1,''],
-  ['이슬찬','Projection-Retraction MPPI: Exact Constraint-Manifold Control for Manipulators','IEEE RAL',1,'Manifold-Constrained MPPI (IJCAS) · VAE-MPPI (JKROS)'],
+  ['박이새','GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Mean Estimation','IEEE RAL',1,''],
+  ['박보형','Diffeomorphic Transforms of Stable Dynamical Systems on the Closed-Chain Manifold','',-1,'Koopman-Accelerated Model-Based Diffusion (ICRA 2027) · 대한기계학회 종합'],
   ['박수환','HiP-MPPI: Hierarchical Projection for Prioritized Constraint Handling in Model Predictive Path Integral Control','ICRA 2027',0,'Fidelity Is Not Identification (SIMPAT) · 대한기계학회 춘계'],
   ['이강민','Linear or Bilinear: A Criterion for Koopman Rollouts in Sampling-Based Predictive Control','IJCAS',0,'로봇과 인간 기고 (체화 지능 기반 휴머노이드 기술 동향)'],
-  ['강민형','Walking on a Geometry of Its Own: Finsler Motion Generation for Asymmetric Robots','RSS 2027',0,'RMRRT (IEEE TRO) · CAMP-MPPI (ICRA 2027)'],
+  ['김민서','Convex Sets for Robot Motion Planning: Integrating IRIS-Based Region Generation with GCS Trajectory Optimization','',-1,''],
   ['박다움','Unified Prescribed-Path Planning and Feasibility Checking Across Redundant Manipulators','IEEE TASE',0,'Wrench-Feasible Whole-Body Planning (ICRA 2026 LBR) · 대한기계학회 춘계 우수논문상']
  ]},
  {name:'Autonomous Navigation & Field Robotics', ko:'자율주행·필드 로보틱스', p:[
   ['박성산','TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds','ICRA 2027',0,'POSSE (IEEE RAL) · Socially Aware Navigation Review (AIR)'],
-  ['정은빈','From Orbital DEMs to Onboard Decisions: Belief-Triggered Replanning for Long-Range Lunar Rover Traverses','AST',0,''],
-  ['정태현','Precision-Driven Active Sensing for Robotic Radiation Source-Strength Estimation under Exposure Constraints','JCDE',0,'Seek, Don’t Avoid (SSRR 2026, 공저)'],
+  ['정은빈','Belief-Triggered Global Replanning for Lunar Rovers Using Spatial Correlation in Terrain Cost Estimation','AST',0,''],
+  ['정태현','Precision-Driven Adaptive Measurement Planning for Estimating Radiation Source Strengths under Exposure Constraints','JCDE',0,'Seek, Don’t Avoid (SSRR 2026, 공저)'],
   ['박찬진','Vision-Language-Guided Harvestability Assessment and Amodal 3D Localization of Greenhouse Tomatoes','ICRA 2027 (공저)',0,''],
-  ['조민재','Quad Drive 기반 AGV의 배치 구조별 역기구학 해석 및 주행 제어 로직 구현','대한기계학회 춘계',1,'INTACT (Autonomous Robots, 공저)']
+  ['조민재','Kinematic Analysis and Mode Transition Control for Diagonal Configuration Quad-Drive AGV','대한기계학회 춘계',1,'INTACT (Autonomous Robots, 공저)']
  ]},
  {name:'Manipulation, VLA & AI-based Robot Applications', ko:'조작·VLA·AI 기반 응용', p:[
-  ['박보형','DIVAS: Diffeomorphic Imitation via Augmentation from a Single Demonstration','IEEE RAL',0,'Koopman-Accelerated Model-Based Diffusion (ICRA 2027) · 대한기계학회 종합'],
+  ['이슬찬','Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators','IEEE RAL',1,'Manifold-Constrained MPPI (IJCAS) · VAE-MPPI (JKROS)'],
   ['홍지호','FACE: Contact-Aware Imitation Learning Through Contact Factorization','ICRA 2027',0,'Instance-Enriched Semantic Maps for VLN (EAAI)'],
-  ['조현호','LLM-Guided Tool-Aware Task and Motion Planning for Chemistry Lab Automation','IEEE Access',0,'INTACT (Autonomous Robots) · 특허 등록 10-3033149'],
+  ['조현호','FIRe: Force-Informed Residual Policy for Contact-Rich Manipulation with Vision-Language-Action Models','IEEE RAL',1,'INTACT (Autonomous Robots) · 특허 등록 10-3033149'],
   ['유현준','SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model','',-1,'Finsler Motion Generation (RSS 2027, 공저) · 로봇과 인간 기고 (공저)'],
-  ['임진환','A VLA Model for Crop-Harvesting Robots in Unstructured Environments','',-1,'']
+  ['임진환','Toward Vision-Language-Action Based Strawberry Harvesting in Unstructured Environments','',-1,''],
+  ['강민형','Walking on a Geometry of Its Own: Finsler Motion Generation from Capabilities','RSS 2027',0,'RMRRT (IEEE TRO) · CAMP-MPPI (ICRA 2027)']
  ]},
 ];
 const T = [
  ['정윤혁','MPPI의 개념 정리','세션 1'],
  ['박지용','Diffusion Policy의 개념 정리','세션 1, 3'],
- ['이지환','Impedance·Admittance 제어의 최신 동향','세션 3'],
+ ['이지환','강화학습 기반 Online 3D Bin Packing의 연구 동향 및 로봇 시스템으로의 확장','세션 3'],
  ['이주찬','Fractional derivative를 이용한 고분자 물체 누름힘 모델링 기반 MPC','세션 3']
 ];
 const TALK = 4, BLOCK = 25, TUT = 10, POST = 40, BRK = 10;
