@@ -765,6 +765,18 @@ export const publications: Publication[] = [
     year: "2027",
     type: "International Journal",
     venue: "IEEE Robotics and Automation Letters",
+    title: "Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators",
+    authors: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†",
+    links: [
+      { label: "DOI", href: "https://doi.org/10.1109/LRA.2026.3761676" },
+      { label: "Project", href: "https://rcilab.khu.ac.kr/prmppi/" },
+      { label: "arXiv", href: "https://arxiv.org/abs/2608.07573" },
+    ],
+  },
+  {
+    year: "2027",
+    type: "International Journal",
+    venue: "IEEE Robotics and Automation Letters",
     title: "GRACE: Gradient-Free Robot Action Generation via Combined Diffusion-MPPI Posterior Mean Estimation",
     authors: "Leesai Park*, Jiho Hong*, Sanghyun Kim†",
     links: [
@@ -818,18 +830,6 @@ export const publications: Publication[] = [
       { label: "DOI", href: "https://doi.org/10.1109/TASE.2026.3765777" },
       { label: "Project", href: "https://rcilab.khu.ac.kr/graft/" },
       { label: "Paper", href: "https://rcilab.khu.ac.kr/graft/paper.pdf" },
-    ],
-  },
-  {
-    year: "2026",
-    type: "International Journal",
-    venue: "IEEE Robotics and Automation Letters",
-    title: "Projection-Retraction MPPI: Exact Command-Space Constraint-Manifold Control for Manipulators",
-    authors: "Seulchan Lee, Leesai Park, Minhyeong Kang, Sanghyun Kim†",
-    links: [
-      { label: "DOI", href: "https://doi.org/10.1109/LRA.2026.3761676" },
-      { label: "Project", href: "https://rcilab.khu.ac.kr/prmppi/" },
-      { label: "arXiv", href: "https://arxiv.org/abs/2608.07573" },
     ],
   },
   {
