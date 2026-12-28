@@ -66,7 +66,7 @@ time{font-variant-numeric:tabular-nums lining-nums}
 .bar{height:50px}
 .bar div{display:flex;align-items:center;justify-content:center;padding:0 3px;border-right:2px solid #fff;font-size:13.5px;font-weight:900;color:var(--navy900);white-space:nowrap;overflow:hidden}
 .bar .k-open{font-size:12.5px}
-.bar .k-photo{font-size:12px;line-height:1;padding:0;writing-mode:vertical-rl}   /* 10분 칸은 좁아서 세로 글자 */
+.bar .k-photo{font-size:12px;line-height:1.05;padding:0;text-align:center}   /* 10분 칸은 좁아서 두 줄 */
 .k-talk{background:var(--tint)}
 .k-post{background:var(--sand)}
 .k-brk{background:#f2f5f9}
@@ -299,7 +299,7 @@ segs.filter(g=>g.k!=='pre').forEach(g=>{
 });
 const T0 = day[0].a, TOT = DAY_END - T0;
 const pct = m => (m/TOT*100).toFixed(3)+'%';
-const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',photo:'사진',close:'시상 및 폐회',inv:'초청'};
+const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',photo:'<span>사<br>진</span>',close:'시상 및 폐회',inv:'초청'};
 document.getElementById('bar').innerHTML = day.map(g=>`<div class="k-${g.k==='tut'?'talk':g.k}" style="width:${pct(g.m)}" title="${hm(g.a)}–${hm(g.b)}">${inner[g.k]||''}</div>`).join('');
 const groups = [];
 day.forEach(g=>{
