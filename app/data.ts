@@ -654,6 +654,7 @@ export const inProgressPublications: Publication[] = [
     title: "Amortized Trajectory Operators for Environment-Aware Manipulator Collision Avoidance",
     authors: "Dongjo Kim, Sanghyun Kim, Jeongsu Lee†",
     note: "Under Review",
+    links: [{ label: "Preprint", href: "https://doi.org/10.2139/ssrn.7824480" }],
   },
   {
     year: "2026",
