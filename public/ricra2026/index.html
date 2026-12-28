@@ -66,10 +66,11 @@ time{font-variant-numeric:tabular-nums lining-nums}
 .bar{height:50px}
 .bar div{display:flex;align-items:center;justify-content:center;padding:0 3px;border-right:2px solid #fff;font-size:13.5px;font-weight:900;color:var(--navy900);white-space:nowrap;overflow:hidden}
 .bar .k-open{font-size:12.5px}
+.bar .k-photo{font-size:12px;line-height:1;padding:0;writing-mode:vertical-rl}   /* 10분 칸은 좁아서 세로 글자 */
 .k-talk{background:var(--tint)}
 .k-post{background:var(--sand)}
 .k-brk{background:#f2f5f9}
-.k-open,.k-close{background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
+.k-open,.k-photo,.k-close{background:#fff;box-shadow:inset 0 0 0 1px var(--rule)}
 .bar .k-inv{background:var(--navy900);color:#fff;font-size:12px;padding:0}
 .ticks{position:relative;height:22px;margin-top:8px;font-size:13px;font-weight:700;color:var(--navy900);font-variant-numeric:tabular-nums}
 .ticks>span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -203,7 +204,7 @@ time{font-variant-numeric:tabular-nums lining-nums}
     <h3>포스터 세션</h3>
     <ul>
      <li>세션 1–3 발표자 1인당 A0 한 장, ICRA 형식.</li>
-     <li>시상: 세션별 Best Poster 현장 투표. 본인 발표 세션 제외, 17:00 시상 직전 마감. <a href="/ricra2026/vote/">투표 페이지</a></li>
+     <li>시상: 세션별 Best Poster 현장 투표. 본인 발표 세션 제외, 17:05 시상 직전 마감. <a href="/ricra2026/vote/">투표 페이지</a></li>
     </ul>
    </div>
    <div class="dates">
@@ -259,11 +260,12 @@ const S = [
 const T = [
  ['정윤혁','MPPI의 개념 정리','세션 1'],
  ['박지용','Diffusion Policy의 개념 정리','세션 1, 3'],
- ['이지환','강화학습 기반 Online 3D Bin Packing의 연구 동향 및 로봇 시스템으로의 확장','세션 3'],
+ ['이지환','로봇 상차 자동화를 위한 3차원 적재 기술 연구 동향','세션 3'],
  ['이주찬','Fractional derivative를 이용한 고분자 물체 누름힘 모델링 기반 MPC','세션 3']
 ];
 const TALK = 4, BLOCK = 25, TUT = 10, POST = 40, BRK = 10;
-const BRK_LAST = 5;                                 /* 시상 및 폐회 앞 휴식은 5분: 시상 17:00 시작 (사용자 요청 2026-12-16) */
+const BRK_LAST = 5;                                 /* 시상 및 폐회 앞 휴식은 5분 (사용자 요청 2026-12-16) */
+const PHOTO = 10, BRK_FIRST = 5;                    /* 단체 사진은 튜토리얼 직후, 그다음 휴식 5분 (사용자 요청 2026-12-28) */
 const INV = 15, INV_AFTER = 1;                     /* 특별 초청 강의 15분: 세션 2 뒤 휴식 다음, 세션 3 앞 (사용자 요청 2026-12-16) */
 const DAY_END = 18*60;
 
@@ -272,7 +274,8 @@ let clock = 12*60;
 const add = g => { g.a = clock; clock += g.m; g.b = clock; segs.push(g); };
 add({k:'open',m:15,t:'개회',d:'개회사 · 2026 RCI Lab 돌아보기 · 진행 안내 — 김상현 교수'});
 add({k:'tut',m:T.length*TUT});
-add({k:'brk',m:BRK,t:'휴식'});
+add({k:'photo',m:PHOTO,t:'단체 사진',d:'전원 참석'});
+add({k:'brk',m:BRK_FIRST,t:'휴식'});
 S.forEach((s,i)=>{
  add({k:'talk',m:BLOCK,s:i});
  add({k:'post',m:POST,s:i});
@@ -280,7 +283,6 @@ S.forEach((s,i)=>{
  if(i===INV_AFTER) add({k:'inv',m:INV,t:'특별 초청 강의'});
 });
 add({k:'close',m:10,t:'시상 및 폐회',d:'Best Poster 시상(현장 투표) · 총평과 2027년 계획 — 김상현 교수'});
-add({k:'etc',m:10,t:'단체 사진',d:'전원 참석'});
 add({k:'etc',m:Math.max(10, DAY_END-clock),t:'포스터 정리 · 식당 이동'});
 
 const hm = m => Math.floor(m/60)+':'+String(m%60).padStart(2,'0');
@@ -289,7 +291,7 @@ const code = [];                                    /* poster boards: P + sessio
 S.forEach((s,i)=>{ code[i] = s.p.map((_,j)=> 'P'+(i+1)+(j+1)); });
 
 /* at a glance: 12:00–18:00 */
-const day = [];                                   /* awards, photo and teardown shown as one Closing block */
+const day = [];                                   /* awards and teardown shown as one Closing block */
 segs.filter(g=>g.k!=='pre').forEach(g=>{
  const k = g.k==='etc' ? 'close' : g.k, last = day[day.length-1];
  if(k==='close' && last && last.k==='close'){ last.m+=g.m; last.b=g.b; }
@@ -297,7 +299,7 @@ segs.filter(g=>g.k!=='pre').forEach(g=>{
 });
 const T0 = day[0].a, TOT = DAY_END - T0;
 const pct = m => (m/TOT*100).toFixed(3)+'%';
-const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',close:'시상 및 폐회',inv:'초청'};
+const inner = {talk:'발표',tut:'발표',post:'포스터',open:'개회',photo:'사진',close:'시상 및 폐회',inv:'초청'};
 document.getElementById('bar').innerHTML = day.map(g=>`<div class="k-${g.k==='tut'?'talk':g.k}" style="width:${pct(g.m)}" title="${hm(g.a)}–${hm(g.b)}">${inner[g.k]||''}</div>`).join('');
 const groups = [];
 day.forEach(g=>{
