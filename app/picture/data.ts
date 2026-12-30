@@ -30,6 +30,22 @@ export const pictureYears: PictureYear[] = [
     ],
     photos: [
       {
+        src: "/pictures/2026/ricra2026-group.jpg",
+        width: 1600,
+        height: 1200,
+        id: "ricra2026",
+        alt: "Group photo of RCI Lab members in front of the RICRA 2026 title slide",
+        caption: "RICRA 2026 (RCI Internal Conference on Robotics and Automation, 2026.12.30) 단체 사진. 한 해의 연구를 발표하고 토론하는 연구실 자체 학술대회입니다.",
+      },
+      {
+        src: "/pictures/2026/ricra2026-poster-session.jpg",
+        width: 1600,
+        height: 1200,
+        id: "ricra2026-poster-session",
+        alt: "RCI Lab members discussing research posters during the RICRA 2026 poster session",
+        caption: "RICRA 2026 포스터 세션 (2026.12.30).",
+      },
+      {
         src: "/pictures/2026/dongkwangwon-donation.jpg",
         width: 1600,
         height: 1010,
