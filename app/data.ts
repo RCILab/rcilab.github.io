@@ -165,6 +165,13 @@ export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
     category: "Lab",
+    title: "RCI Lab held RICRA 2026, its internal conference on robotics and automation.",
+    detail: "2026년 12월 30일 연구실 자체 학술대회 RICRA 2026을 열고, 튜토리얼과 하이라이트 발표, 포스터 세션으로 한 해의 연구를 공유했습니다. 사진은 Pictures에서 확인할 수 있습니다.",
+    href: "/picture/#ricra2026",
+  },
+  {
+    date: "2026.12",
+    category: "Lab",
     title: "RCI Lab delivered Christmas gifts to the children of Dong Kwang Won.",
     detail: "RCI Lab 일동이 사회복지법인 동광원을 방문해 아동들에게 크리스마스 선물 44개(약 400만 원 상당)를 전달했습니다. 사진은 Pictures에서 확인할 수 있습니다.",
     href: "/picture/#dongkwangwon-donation",
