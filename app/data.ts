@@ -164,6 +164,11 @@ export const researchAreas: ResearchArea[] = [
 export const newsItems: NewsItem[] = [
   {
     date: "2026.12",
+    category: "Service",
+    title: "Sanghyun Kim will serve as an Associate Editor for IEEE/RSJ IROS 2027.",
+  },
+  {
+    date: "2026.12",
     category: "Lab",
     title: "RCI Lab held RICRA 2026, its internal conference on robotics and automation.",
     detail: "2026년 12월 30일 연구실 자체 학술대회 RICRA 2026을 열고, 튜토리얼과 하이라이트 발표, 포스터 세션으로 한 해의 연구를 공유했습니다. 사진은 Pictures에서 확인할 수 있습니다.",
