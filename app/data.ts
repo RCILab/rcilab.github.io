@@ -163,7 +163,7 @@ export const researchAreas: ResearchArea[] = [
 
 export const newsItems: NewsItem[] = [
   {
-    date: "2026.12",
+    date: "2027.01",
     category: "Service",
     title: "Sanghyun Kim will serve as an Associate Editor for IEEE/RSJ IROS 2027.",
   },
